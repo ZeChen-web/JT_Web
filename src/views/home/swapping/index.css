@@ -1,0 +1,310 @@
+.content {
+  height: calc(100vh - 100px);
+  box-sizing: border-box;
+}
+.title_header {
+  background: #fff;
+  height: 120px;
+  border-radius: 5px;
+  box-shadow: 2px 2px 2px #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  box-sizing: border-box;
+}
+.title_header .left_tit {
+  display: flex;
+  flex-direction: column;
+  color: #1f34d5;
+}
+.title_header .left_tit span:first-child {
+  width: 300px;
+  height: 60px;
+  background: url('../../../assets/imgs/换电数据监控大屏.png') no-repeat center;
+  background-size: 100% 100%;
+}
+.title_header .right_info {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.title_header .right_info .bot_item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.title_header .right_info .check_radio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-items: center;
+  margin-left: 15px;
+}
+.title_header .right_info .check_radio .el-radio {
+  margin-right: unset;
+}
+.title_header .btn_swap {
+  height: 35px;
+}
+.public_flex {
+  display: flex;
+  align-items: center;
+}
+.bot_maininfo {
+  height: calc(100% - 130px);
+  margin-top: 10px;
+}
+.bot_maininfo .el-col {
+  height: 100%;
+}
+.bot_maininfo .left_order {
+  height: 100%;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 2px 2px 2px #ccc;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.bot_maininfo .left_order .first_title {
+  line-height: 35px;
+  padding-left: 10px;
+  color: #fff;
+  background: #1c3dc2;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.bot_maininfo .left_order .swapper_order {
+  margin-top: 10px;
+  height: calc(100% - 45px);
+  display: flex;
+  flex-direction: column;
+}
+.bot_maininfo .left_order .swapper_order > div {
+  width: 100%;
+  flex: 1;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+.bot_maininfo .left_order .swapper_order > div span:last-child {
+  color: black;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bot_maininfo .right_status {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.bot_maininfo .right_status .first_power {
+  height: 20%;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 2px 2px 2px #ccc;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 20px;
+  box-sizing: border-box;
+}
+.bot_maininfo .right_status .first_power .bleth_status {
+  display: flex;
+  flex-direction: column;
+  margin-right: 15px;
+}
+.bot_maininfo .right_status .first_power .bleth_status > div {
+  flex: 1;
+  width: 100%;
+  display: flex;
+}
+.bot_maininfo .right_status .first_power .bleth_status > div .content_status {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.bot_maininfo .right_status .first_power .bleth_status > div .content_status > div {
+  justify-content: space-evenly;
+}
+.bot_maininfo .right_status .first_power .bleth_status > div .content_status > div span {
+  color: #ccc;
+}
+.bot_maininfo .right_status .first_power .bleth_status > div .content_status > span {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  text-align: center;
+}
+.bot_maininfo .right_status .first_power .batter_nums {
+  display: flex;
+  flex-direction: column;
+}
+.bot_maininfo .right_status .first_power .batter_nums > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+.bot_maininfo .right_status .first_power .batter_nums .power_three span {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.bot_maininfo .right_status .first_power .batter_nums .power_three span:first-child {
+  border: 1px solid red;
+}
+.bot_maininfo .right_status .first_power .batter_nums .power_three span:nth-child(2) {
+  border: 1px solid #eecd12;
+}
+.bot_maininfo .right_status .first_power .batter_nums .power_three span:nth-child(3) {
+  border: 1px solid green;
+}
+.bot_maininfo .right_status .step_status {
+  margin-top: 10px;
+  height: 20%;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 2px 2px 2px #ccc;
+  padding: 0 15px;
+  box-sizing: border-box;
+  align-items: center;
+}
+.bot_maininfo .right_status .step_status .over_dis {
+  width: 100%;
+  height: 100%;
+}
+.bot_maininfo .right_status .step_status .over_dis > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bot_maininfo .right_status .step_status .over_dis .item_demosteps {
+  display: flex;
+  align-items: center;
+  margin: 5px 0 5px 15px;
+}
+.bot_maininfo .right_status .step_status .over_dis .item_demosteps img {
+  margin-left: 15px;
+}
+.bot_maininfo .right_status .step_status .item_sweps {
+  line-height: 30px;
+  text-align: center;
+  background: #ccc;
+  padding: 0 20px;
+  border-radius: 8px;
+}
+.bot_maininfo .right_status .step_status .first_swap {
+  line-height: 30px;
+  text-align: center;
+  background: #ccc;
+  padding: 0 20px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+.bot_maininfo .right_status .step_status .last_swap {
+  line-height: 30px;
+  text-align: center;
+  background: #ccc;
+  padding: 0 20px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+.bot_maininfo .right_status .step_status .check_steps {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  background: #0af115;
+}
+.bot_maininfo .right_status .over_dis::-webkit-scrollbar {
+  display: none;
+}
+.bot_maininfo .right_status .table_info {
+  flex: 1;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 2px 2px 2px #ccc;
+  padding: 15px;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+}
+.bot_maininfo .right_status .table_info .content_list {
+  width: 100%;
+  height: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: end;
+}
+.bot_maininfo .right_status .table_info .content_list > div {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.bot_maininfo .right_status .table_info .content_list > div span {
+  color: black;
+  font-size: 13px;
+  font-weight: 600;
+}
+.bot_maininfo .right_status .table_info .content_list > div span:last-child {
+  margin-top: 8px;
+  color: #f75959;
+}
+.fouth_south span {
+  margin-left: 5px;
+}
+.fouth_south span:first-child {
+  margin-left: unset;
+}
+.table_info::-webkit-scrollbar {
+  display: none;
+}
+.blue_tooth_class {
+  font-size: 13px;
+  font-weight: 700;
+  color: #13ce66 !important;
+}
+.lamp_red {
+  background: red;
+}
+.lamp_yellow {
+  background: yellow;
+}
+.lamp_bil_yellow {
+  background: yellow;
+  animation: bil_yellow 0.6s infinite alternate;
+}
+@keyframes bil_yellow {
+  0% {
+    opacity: 1;
+    scale: 1.2;
+  }
+  100% {
+    opacity: 0.2;
+    scale: 1;
+  }
+}
+.lamp_green {
+  background: green;
+}
+.flex_center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.flex_center > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

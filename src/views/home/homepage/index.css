@@ -1,0 +1,238 @@
+.tops_content {
+  width: 100%;
+  height: 75%;
+  display: flex;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+.tops_content > div {
+  height: 100%;
+}
+.tops_content .electricity_status {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+}
+.tops_content .electricity_status > div:first-child {
+  font-size: 14px;
+  font-weight: bold;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+}
+.tops_content .electricity_status .block_spans {
+  width: 100px;
+  line-height: 30px;
+  border-radius: 7px;
+  color: #fff;
+  background: #24ebf1;
+  text-align: center;
+  margin-left: 8px;
+}
+.tops_content .electricity_status .bottom_status {
+  margin-top: 10px;
+  flex: 1;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.tops_content .electricity_status .bottom_status > div {
+  width: 46%;
+  height: 30%;
+  background: #e5f8fd;
+  margin: 0 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tops_content .electricity_status .bottom_status > div span {
+  line-height: 35px;
+}
+.tops_content .electricity_infor {
+  width: 13%;
+  margin-left: 15px;
+  border: 1px solid #ccc;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: 12px;
+}
+.tops_content .electricity_infor .bg_box {
+  width: 120px;
+  text-align: center;
+  background: #173d87;
+  color: #fff;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: 600;
+  border-left: 2px solid #3deafc;
+  border-right: 2px solid #3deafc;
+}
+.tops_content .electricity_infor .cicle_rig {
+  display: flex;
+  align-items: center;
+  color: #d9001b;
+}
+.tops_content .electricity_infor .cicle_rig span:first-child {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9001b;
+  margin-right: 15px;
+}
+.tops_content .electricity_infor .connect_is {
+  display: flex;
+  align-items: center;
+}
+.tops_content .electricity_infor .connect_is span:last-child {
+  margin-left: 15px;
+  color: #d9001b;
+}
+.tops_content .electricity_infor .connect_is .is_truing {
+  color: #173d87 !important;
+}
+.tops_content .electricity_imgs {
+  margin-left: 15px;
+  flex: 1;
+  background: #dfe3e9;
+}
+.tops_content .electricity_imgs .bg_imgs {
+  width: 100%;
+  height: 100%;
+  background: url('../../../assets/imgs/电站.png') no-repeat center;
+  background-size: 100% 100%;
+  position: relative;
+}
+.tops_content .electricity_imgs .bg_imgs img {
+  width: 85px;
+  height: 70px;
+  position: absolute;
+}
+.tops_content .electricity_imgs .bg_imgs .posi_imgs_soc {
+  white-space: nowrap;
+  font-size: 12px;
+  color: #fff;
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  z-index: 99;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs1 {
+  top: 31%;
+  left: 44%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs2 {
+  top: 29%;
+  left: 52%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs3 {
+  top: 27%;
+  left: 60%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs4 {
+  top: 25%;
+  left: 68%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs5 {
+  top: 43%;
+  left: 55%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs6 {
+  top: 40%;
+  left: 63%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs7 {
+  top: 37%;
+  left: 71%;
+}
+.tops_content .electricity_imgs .bg_imgs .position_imgs8 {
+  top: 34%;
+  left: 79%;
+}
+.div_shadowing {
+  box-shadow: 2px 2px 2px #ccc;
+}
+.flex_public {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.bottom_tips {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+.bottom_tips > div:first-child {
+  width: 20%;
+  height: 100%;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.bottom_tips > div:first-child img {
+  width: 69px;
+  height: 54px;
+}
+.bottom_tips .tips_font {
+  font-size: 18px;
+  font-weight: 600;
+}
+.bottom_tips .left_icons {
+  margin-left: 15px;
+  flex: 1;
+  height: 100%;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 0 10px;
+}
+.bottom_tips .left_icons > div {
+  flex: 1;
+  height: 90%;
+  margin: 0 5px;
+  background: #e5f8fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bottom_tips .left_icons > div span {
+  margin: 5px 0;
+}
+.bottom_tips .left_icons > div img {
+  width: 50px;
+  height: 50px;
+  margin-right: 20px;
+}
+.popover_in {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+.popover_in .item_pop {
+  display: flex;
+}
+.popover_in .item_pop span {
+  flex: 1;
+}
+.popover_in .item_pop span:first-child {
+  text-align: start;
+}
+.popover_in .item_pop span:last-child {
+  text-align: start;
+}
+.popover_in img {
+  width: 30px;
+  height: 50px;
+}
