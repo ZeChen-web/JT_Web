@@ -44,7 +44,8 @@ import { storeToRefs } from 'pinia';
 import { useRoutesList } from '/@/stores/routesList';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import mittBus from '/@/utils/mitt';
-import logoMini from '/@/assets/logo-mini.svg';
+// import logoMini from '/@/assets/logo-mini.svg';
+import logoMini from '/@/assets/imgs/logo_only.png';
 
 // 定义变量内容
 const columnsAsideOffsetTopRefs = ref<RefType>([]);
@@ -312,8 +313,10 @@ watch(
 	justify-content: center;
 	animation: logoAnimation 0.3s ease-in-out;
 	&-medium-img {
-		width: 80%;
-		height: 80%;
+		// width: 80%;
+		// height: 80%;
+		width: 30px;
+		height: 30px;
 	}
 	&:hover {
 		img {

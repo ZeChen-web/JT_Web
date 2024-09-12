@@ -7,33 +7,22 @@
 			</div>
 			<div class="right_info">
 				<div class="bot_item">
-					<!-- <el-popconfirm title="确定要设置换电成功吗？" @confirm="swapping_status(1)">
-						<template #reference>
-							<el-button class="btn_swap" style="background: #42e24f; color: #fff">换电成功</el-button>
-						</template>
-					</el-popconfirm>
-					<el-popconfirm title="确定要设置换电失败吗？" @confirm="swapping_status(2)">
-						<template #reference>
-							<el-button class="btn_swap" style="background: #b9a888; color: #fff">换电失败</el-button>
-						</template>
-					</el-popconfirm> -->
-					<!-- <el-popconfirm
-						width="220"
-						@confirm="success_confirm"
-						@cancel="success_confirm"
-						confirm-button-text="换电成功"
-						cancel-button-text="换电取消"
-						:icon="InfoFilled"
-						icon-color="#626AEF"
-						title="请选择操作"
-						cancel-button-type="info"
-					>
-						<template #reference> </template>
-					</el-popconfirm> -->
+					<el-card v-loading="isloading_car_lock" element-loading-text="操作中...">
+						<el-popconfirm title="确定要设置自动启动吗？" @confirm="isAutoStart">
+							<template #reference>
+								<el-button class="btn_swap" :disabled="swapInitiateMode == 1">自动启动</el-button>
+							</template>
+						</el-popconfirm>
+						<el-popconfirm title="确定要设置手动启动吗？" @confirm="isManuallyStart">
+							<template #reference>
+								<el-button class="btn_swap" :disabled="swapInitiateMode == 2">手动启动</el-button>
+							</template>
+						</el-popconfirm>
+					</el-card>
 					<el-card>
 						<el-button class="btn_swap" style="background: #1fcfd5; color: #fff" @click="dialogFormVisible_charg = true">手动鉴权</el-button>
 					</el-card>
-					<el-card>
+					<el-card v-loading="loading_operation" element-loading-text="操作中...">
 						<el-popover placement="top" trigger="click">
 							<template #reference>
 								<el-button class="btn_swap" style="background: #e2ac47; color: #fff">人工操作</el-button>
@@ -52,10 +41,22 @@
 							<el-button class="btn_swap" style="background: #1fcfd5; color: #fff">人工断蓝牙</el-button>
 						</template>
 					</el-popconfirm> -->
-					<el-card>
+					<el-card v-loading="loading_car_lock" element-loading-text="操作中...">
 						<el-button class="btn_swap" style="background: #332424; color: #fff" @click="open_dialog('车辆上锁')">车辆上锁</el-button>
 
 						<el-button class="btn_swap" style="background: #1fcfd5; color: #fff" @click="open_dialog('车辆解锁')">车辆解锁</el-button>
+					</el-card>
+					<el-card v-loading="isloading_car_lock" element-loading-text="操作中...">
+						<el-popconfirm title="确定要设置上锁成功吗？" @confirm="isConfirmLockSucc">
+							<template #reference>
+								<el-button class="btn_swap" style="background: #332424; color: #fff">确认上锁成功</el-button>
+							</template>
+						</el-popconfirm>
+						<el-popconfirm title="确定要设置解锁成功吗？" @confirm="isConfirmUnLockSucc">
+							<template #reference>
+								<el-button class="btn_swap" style="background: #1fcfd5; color: #fff">确认解锁成功</el-button>
+							</template>
+						</el-popconfirm>
 					</el-card>
 					<el-card>
 						<el-popconfirm title="确定要设置手动换电吗？" @confirm="handlemovement">
@@ -110,14 +111,14 @@
 							<span>车牌号:</span>
 							<span>{{ mStationSwapTruckField != null ? mStationSwapTruckField.velNo : '--' }}</span>
 						</div>
-						<div>
+						<!-- <div>
 							<span>电池SN码:</span>
 							<span>{{ mStationTBoxRealDataField != null ? mStationTBoxRealDataField.f_battery_no : '--' }}</span>
 						</div>
 						<div>
 							<span>电池SOC:</span>
 							<span>{{ mStationTBoxRealDataField != null ? mStationTBoxRealDataField.f_battery_soc : '--' }}</span>
-						</div>
+						</div> -->
 					</div>
 				</div>
 			</el-col>
@@ -127,7 +128,7 @@
 						<div class="bleth_status">
 							<div>
 								<div class="content_status">
-									<span>TBOX</span>
+									<span>换电车辆连接状态</span>
 									<div class="public_flex fouth_south">
 										<span :class="boxConnectFlag ? 'blue_tooth_class' : ''">连接</span>
 										<span :class="boxConnectFlag == false ? 'blue_tooth_class' : ''">未连接</span>
@@ -189,16 +190,28 @@
 							</div>
 						</div>
 
-						<div class="batter_nums">
+						<!-- <div class="bleth_status">
 							<div>
-								<span>电池总数</span>
-								<span>{{ batteryInfo.batteryTotalCount }}</span>
+								<div class="content_status">
+									<span>车辆档位</span>
+									<div class="public_flex fouth_south">
+										<span :class="gear < 0 ? 'blue_tooth_class' : ''">倒档</span>
+										<span :class="gear == 0 ? 'blue_tooth_class' : ''">空档</span>
+										<span :class="gear > 0 ? 'blue_tooth_class' : ''">前进</span>
+									</div>
+								</div>
 							</div>
 							<div>
-								<span>可用换电电池数</span>
-								<span>{{ batteryInfo.usingSwapBatteryCount }}</span>
+								<div class="content_status">
+									<span>刹车状态</span>
+									<div class="public_flex fouth_south">
+										<span :class="break_status == 0 ? 'blue_tooth_class' : ''">未拉手刹</span>
+										<span :class="break_status == 1 ? 'blue_tooth_class' : ''">已拉手刹</span>
+									</div>
+								</div>
 							</div>
-						</div>
+						</div> -->
+
 						<div class="bleth_status">
 							<div>
 								<div class="content_status">
@@ -212,6 +225,18 @@
 							</div>
 							<div></div>
 						</div>
+
+						<div class="batter_nums">
+							<div>
+								<span>电池总数</span>
+								<span>{{ batteryInfo.batteryTotalCount }}</span>
+							</div>
+							<div>
+								<span>可用换电电池数</span>
+								<span>{{ batteryInfo.usingSwapBatteryCount }}</span>
+							</div>
+						</div>
+
 						<div class="batter_nums">
 							<div>
 								<span>站外灯</span>
@@ -239,20 +264,20 @@
 					<div class="step_status public_flex">
 						<div class="over_dis public_flex" id="over_dis">
 							<div class="public_flex">
-								<div v-for="(item, index) in steps_list" :key="item.class" class="item_demosteps">
-									<div :class="item.class == '' ? 'last_swap' : 'last_swap check_steps'" v-if="index == 0">
-										<i :class="item.icon"></i>
-										<span>{{ item.name }}</span>
+								<div v-for="(item, index) in steps_list" :key="item.status" class="item_demosteps">
+									<div :class="item.status == 0 ? 'last_swap' : 'last_swap check_steps'" v-if="index == 0">
+										<!-- <i :class="item.icon"></i> -->
+										<span>{{ item.stepName }}</span>
 									</div>
-									<div :class="item.class == '' ? 'last_swap' : 'first_swap check_steps'" v-else-if="index == steps_list.length - 1">
-										<i :class="item.icon"></i>
-										<span>{{ item.name }}</span>
+									<div :class="item.status == 0 ? 'last_swap' : 'first_swap check_steps'" v-else-if="index == steps_list.length - 1">
+										<!-- <i :class="item.icon"></i> -->
+										<span>{{ item.stepName }}</span>
 									</div>
-									<div :class="item.class == '' ? 'item_sweps' : 'last_swap check_steps'" v-else>
-										<i :class="item.icon"></i>
-										<span>{{ item.name }}</span>
+									<div :class="item.status == 0 ? 'item_sweps' : 'last_swap check_steps'" v-else>
+										<!-- <i :class="item.icon"></i> -->
+										<span>{{ item.stepName }}</span>
 									</div>
-									<img :src="item.class == '' ? arrow_false : arrow_true" style="width: 24px" v-if="index != steps_list.length - 1" alt="" />
+									<img :src="item.status == 0 ? arrow_false : arrow_true" style="width: 24px" v-if="index != steps_list.length - 1" alt="" />
 								</div>
 							</div>
 						</div>
@@ -274,6 +299,7 @@
 			<el-form :model="form_car" ref="ruleFormRef">
 				<el-form-item label="车辆编号" prop="carno" :rules="[{ required: true, message: '不能为空', trigger: 'change' }]">
 					<el-select v-model="form_car.carno" placeholder="请选择" clearable>
+						<!-- <el-option label="1" value="1" :key="index" /> -->
 						<el-option :label="item.carNo" :value="item.carNo" v-for="(item, index) in car_list" :key="index" />
 					</el-select>
 				</el-form-item>
@@ -344,6 +370,9 @@ const cloudIsConnected = ref(false);
 const dialogFormVisible = ref(false);
 const dialogFormVisible_charg = ref(false);
 const dialogFormVisible_personnel = ref(false);
+const loading_operation = ref(false);
+const loading_car_lock = ref(false);
+const isloading_car_lock = ref(false);
 const form_car = ref({
 	carno: undefined,
 });
@@ -364,113 +393,13 @@ const batteryInfo = ref({
 });
 const stationInLampSts = ref(0);
 const modelState = ref(0);
+// const gear = ref(0);
+// const break_status = ref(0);
 const controlModel = ref(0);
 const go_status = ref(1);
+const swapInitiateMode = ref(1);
 const stateInfo = ref(null);
-const steps_list = ref([
-	{
-		name: '1. 空闲',
-		icon: 'el-icon-refresh',
-		class: '',
-		type: '0',
-	},
-	{
-		name: '2. 车辆到站(入口雷达检测到车辆驶入)',
-		icon: 'el-icon-d-arrow-right',
-		class: '',
-		type: '1',
-	},
-	{
-		name: '3. RFID扫描完成',
-		icon: 'el-icon-caret-right',
-		class: '',
-		type: '2',
-	},
-	{
-		name: '4. 云平台验证完成',
-		icon: 'el-icon-full-screen',
-		class: '',
-		type: '3',
-	},
-	{
-		name: '5. 车辆到位',
-		icon: 'el-icon-aim',
-		class: '',
-		type: '4',
-	},
-	// {
-	// 	name: '6. 云平台下发换电指令',
-	// 	icon: 'el-icon-place',
-	// 	class: '',
-	// 	type: '5',
-	// },
-	{
-		name: '6. 车辆解锁',
-		icon: 'el-icon-orange',
-		class: '',
-		type: '6',
-	},
-	{
-		name: '7. 下发plc选包',
-		icon: 'el-icon-time',
-		class: '',
-		type: '7',
-	},
-	{
-		name: '8. 开始换电',
-		icon: 'el-icon-s-release',
-		class: '',
-		type: '8',
-	},
-	{
-		name: '9. 拆旧电池',
-		icon: 'el-icon-s-marketing',
-		class: '',
-		type: '9',
-	},
-	{
-		name: '10. 入库旧电池',
-		icon: 'el-icon-s-opportunity',
-		class: '',
-		type: '10',
-	},
-	{
-		name: '11. 搬运新电池',
-		icon: 'el-icon-s-flag',
-		class: '',
-		type: '11',
-	},
-	{
-		name: '12. 安装新电池',
-		icon: 'el-icon-sort-down',
-		class: '',
-		type: '12',
-	},
-	{
-		name: '13. 安装完成',
-		icon: 'el-icon-sort-down',
-		class: '',
-		type: '13',
-	},
-	{
-		name: '14. 车辆上锁',
-		icon: 'el-icon-sort-down',
-		class: '',
-		type: '14',
-	},
-	{
-		name: '15. 换电完成(车辆驶离)',
-		icon: 'el-icon-sort-down',
-		class: '',
-		type: '15',
-	},
-	{
-		name: '16. 换电失败(车辆驶离)',
-		icon: 'el-icon-sort-down',
-		class: '',
-		type: '16',
-	},
-]);
+const steps_list = ref([]);
 const content_list = ref([]);
 const car_list = ref([]);
 const charg_list = ref([]);
@@ -483,6 +412,7 @@ onMounted(async () => {
 	handle_GetDeviceState();
 	timer.value = setInterval(() => {
 		handle_SwapMonitorData();
+		handle_GetDeviceState();
 		handle_apiSwapPlcSuccGet();
 	}, 4000);
 	// console.log(wind_content_list.value, '---');
@@ -493,6 +423,29 @@ onBeforeUnmount(() => {
 	clearInterval(timer.value);
 	timer.value = null;
 });
+
+const isAutoStart = async () => {
+	const response = await getAPI(SysMonitorApi).apiAutoInitiatePost();
+	// console.log(response, '---');
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error(response.data.msg);
+	}
+	handle_GetStationSwapModel()
+};
+
+const isManuallyStart = async () => {
+	const response = await getAPI(SysMonitorApi).apiManualInitiatePost();
+	// console.log(response, '---');
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error(response.data.msg);
+	}
+	handle_GetStationSwapModel()
+};
+
 const handle_GetDeviceState = async () => {
 	const response = await getAPI(SysMonitorApi).apiGetDeviceStatePost();
 	cloudIsConnected.value = response.data?.data.cloudConnectFlag;
@@ -564,28 +517,58 @@ const per_ruleform = ref(null);
 const submit_dialog_per = async () => {
 	per_ruleform.value.validate(async (valid) => {
 		if (!valid) return;
+		loading_operation.value = true;
+		dialogFormVisible_personnel.value = false;
 		const response = await getAPI(SysMonitorApi).apiManualOperateSwapPost(per_form.value);
 		// console.log(response, 'response');
+
 		if (response.data.isSuccess) {
 			ElMessage.success('操作成功');
 		} else {
 			ElMessage.error(response.data.msg);
 		}
-		dialogFormVisible_personnel.value = false;
+		loading_operation.value = false;
 	});
 };
+const isConfirmLockSucc = async () => {
+	isloading_car_lock.value = true;
+	const response = await getAPI(SysMonitorApi).apiConfirmLockSuccGet();
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error(response.data.msg);
+	}
+	isloading_car_lock.value = false;
+};
+
+const isConfirmUnLockSucc = async () => {
+	isloading_car_lock.value = true;
+	const response = await getAPI(SysMonitorApi).apiConfirmUnLockSuccGet();
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error(response.data.msg);
+	}
+	isloading_car_lock.value = false;
+};
+
 // 车辆上锁
 const handle_LockCar = async () => {
+	loading_car_lock.value = true;
+	dialogFormVisible.value = false;
 	const response = await getAPI(SysMonitorApi).apiLockCarPost(form_car.value.carno);
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
 		ElMessage.error(response.data.msg);
 	}
+	loading_car_lock.value = false;
 	reset_dialog();
 };
 // 车辆解锁
 const handle_UnLockCar = async () => {
+	loading_car_lock.value = true;
+	dialogFormVisible.value = false;
 	const response = await getAPI(SysMonitorApi).apiUnLockCarPost(form_car.value.carno);
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
@@ -658,6 +641,7 @@ const handle_GetStationSwapModel = async () => {
 	issetstatus_loc_re.value = response.data?.data.stationModel;
 	isbatter_btn.value = response.data?.data.stationWay;
 	go_status.value = response.data?.data.stationStatus;
+	swapInitiateMode.value = response.data?.data.swapInitiateMode;
 };
 const handleremoteset = async () => {
 	let data = isgetswapway.value;
@@ -698,25 +682,13 @@ const handle_SwapMonitorData = async () => {
 		lockStatus.value = obj_data?.vehicleInfo.lockStatus;
 		mStationSwapTruckField.value = obj_data?.vehicleInfo;
 		batteryInfo.value = obj_data?.batteryInfo;
-		stateInfo.value = obj_data.stateInfo[obj_data.stateInfo.length - 1];
-		if (stateInfo.value == undefined) {
-			for (var i = 0; i < steps_list.value.length; i++) {
-				steps_list.value[i].class = '';
-			}
-		}
-
-		for (var i = 0; i < steps_list.value.length; i++) {
-			if (i + 1 == stateInfo.value.stepNo) {
-				steps_list.value[i].class = 'check_steps';
-				break;
-			} else {
-				steps_list.value[i].class = 'check_steps';
-			}
-		}
+		steps_list.value = obj_data.stateInfo;
 		//
+		let check_steps_name = obj_data.stateInfo.filter((item) => item.status == 1);
+		// console.log(check_steps_name, 'check_steps_name');
 		let str = {
-			name: stateInfo.value.stepName,
-			time: stateInfo.value.startTime,
+			name: check_steps_name[check_steps_name.length - 1].stepName,
+			time: check_steps_name[check_steps_name.length - 1].startTime,
 		};
 		let array = wind_content_list.value;
 		if (array.length == 30) {
@@ -725,7 +697,7 @@ const handle_SwapMonitorData = async () => {
 		if (content_list.value.length == 0) {
 			content_list.value.push(str);
 		} else {
-			if (content_list.value[content_list.value.length - 1].name != stateInfo.value.stepName) {
+			if (content_list.value[content_list.value.length - 1].name != check_steps_name[check_steps_name.length - 1].stepName) {
 				content_list.value.push(str);
 			}
 		}
@@ -780,6 +752,9 @@ const load = async () => {
 :deep(.el-dialog__title) {
 	font-size: 12px;
 	color: #fff;
+}
+:deep(.el-loading-spinner) {
+	top: 30%;
 }
 .el-card {
 	margin-left: 5px;

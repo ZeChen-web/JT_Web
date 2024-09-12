@@ -1,7 +1,7 @@
 // 打印数据
 import logoImg from '/@/assets/logo.png';
 export default {
-	barCode: 'Exchange station',
+	barCode: '紫金',
 	qrCode: '二维码',
 	longText: '长文本',
 	imageUrl: logoImg,

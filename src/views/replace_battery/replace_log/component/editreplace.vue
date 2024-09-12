@@ -10,17 +10,17 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="35">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="订单号" prop="sn" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="订单号" prop="sn">
 							<el-input v-model="state.ruleForm.sn" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="云平台订单号" prop="cloudSn" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="云平台订单号" prop="cloudSn">
 							<el-input v-model="state.ruleForm.cloudSn" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="车牌号" prop="vehicleNo" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="车牌号" prop="vehicleNo">
 							<el-input v-model="state.ruleForm.vehicleNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
@@ -30,7 +30,7 @@
 						</el-form-item>
 					</el-col> -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="车辆Vin码" prop="vehicleVin" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="车辆Vin码" prop="vehicleVin" >
 							<el-input v-model="state.ruleForm.vehicleVin" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
@@ -78,7 +78,7 @@
 					</el-col>
 					<!--  -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="换电类型" :rules="[{ required: true, message: '不能为空', trigger: 'change' }]">
+						<el-form-item label="换电类型">
 							<el-select v-model="state.ruleForm.swapWay" placeholder="请选择" clearable class="w100">
 								<el-option label="手动" :value="0" />
 								<el-option label="自动" :value="1" />
@@ -86,32 +86,32 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="亏电池包编码" prop="downBatteryNo" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="亏电池包编码" prop="downBatteryNo" >
 							<el-input v-model="state.ruleForm.downBatteryNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="入仓仓位" prop="downBatteryBinNo" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="入仓仓位" prop="downBatteryBinNo" >
 							<el-input v-model="state.ruleForm.downBatteryBinNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="亏电池包soc" prop="downBatterySoc" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="亏电池包soc" prop="downBatterySoc" >
 							<el-input v-model="state.ruleForm.downBatterySoc" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="满电池包编码" prop="upBatteryNo" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="满电池包编码" prop="upBatteryNo" >
 							<el-input v-model="state.ruleForm.upBatteryNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="出仓仓位" prop="upBatteryBinNo" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="出仓仓位" prop="upBatteryBinNo" >
 							<el-input v-model="state.ruleForm.upBatteryBinNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="满电池包soc" prop="upBatterySoc" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+						<el-form-item label="满电池包soc" prop="upBatterySoc" >
 							<el-input v-model="state.ruleForm.upBatterySoc" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
@@ -155,7 +155,7 @@ import { reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-// import { SysReplaceLogApi } from '/@/api-services/api';
+import { SysReplaceLogOnlyApi } from '/@/api-services/api';
 import { UpdateReplaceLogInput } from '/@/api-services/models';
 
 const props = defineProps({
@@ -216,6 +216,12 @@ const submit = () => {
 
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
 			if (state.ruleForm.hasOwnProperty('downBatteryNo')) {
+				state.ruleForm.batteryList[0].downBatteryNo = state.ruleForm.downBatteryNo == ''? null: state.ruleForm.downBatteryNo;
+				state.ruleForm.batteryList[0].downBatteryBinNo = state.ruleForm.downBatteryBinNo == ''? null: state.ruleForm.downBatteryBinNo;
+				state.ruleForm.batteryList[0].downBatterySoc = state.ruleForm.downBatterySoc == ''? null: state.ruleForm.downBatterySoc;
+				state.ruleForm.batteryList[0].upBatteryNo = state.ruleForm.upBatteryNo == ''? null: state.ruleForm.upBatteryNo;
+				state.ruleForm.batteryList[0].upBatteryBinNo = state.ruleForm.upBatteryBinNo == ''? null: state.ruleForm.upBatteryBinNo;
+				state.ruleForm.batteryList[0].upBatterySoc = state.ruleForm.upBatterySoc == ''? null: state.ruleForm.upBatterySoc;
 				delete state.ruleForm['downBatteryNo'];
 				delete state.ruleForm['downBatteryBinNo'];
 				delete state.ruleForm['downBatterySoc'];
@@ -223,7 +229,7 @@ const submit = () => {
 				delete state.ruleForm['upBatteryBinNo'];
 				delete state.ruleForm['upBatterySoc'];
 			}
-			const response = await getAPI(SysReplaceLogApi).apiSysReplaceLogUpdatePost(state.ruleForm);
+			const response = await getAPI(SysReplaceLogOnlyApi).apiSysReplaceLogUpdatePost(state.ruleForm);
 			if (response.data.isSuccess) {
 				ElMessage.success('修改成功');
 			} else {
@@ -257,7 +263,7 @@ const submit = () => {
 					},
 				],
 			};
-			const response = await getAPI(SysReplaceLogApi).apiSwapOrderAddPost(params);
+			const response = await getAPI(SysReplaceLogOnlyApi).apiSwapOrderAddPost(params);
 			if (response.data.isSuccess) {
 				ElMessage.success('添加成功');
 			} else {

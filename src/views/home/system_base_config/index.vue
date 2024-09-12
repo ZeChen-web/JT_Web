@@ -73,75 +73,6 @@
 				</el-card>
 			</el-col>
 		</el-row>
-
-		<el-row :gutter="20" style="margin-top: 20px">
-			<!-- <el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>充电运营模式</span>
-						</div>
-					</template>
-					<div class="form-item">
-						<label class="label">充电运营模式:</label>
-						<el-radio-group v-model="ChooseSpace.autoChargeEnabled">
-							<el-radio :value="1">自动充电</el-radio>
-							<el-radio :value="0">手动充电</el-radio>
-						</el-radio-group>
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置充电运营模式吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col> -->
-			<el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>选包策略： 充电结束时间大于</span>
-						</div>
-					</template>
-					<div class="form-item" style="margin-bottom: 14px">
-						<label class="label">分钟:</label>
-						<el-input-number v-model="ChooseSpace.swapFinishChargeTime" />
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置选包策略吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col>
-			<el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>换电运营模式</span>
-						</div>
-					</template>
-					<div class="form-item">
-						<label class="label"> 运营状态变换模式:</label>
-						<el-radio-group v-model="ChooseSpace.stationWay">
-							<el-radio :value="1">自动</el-radio>
-							<el-radio :value="2">手动</el-radio>
-						</el-radio-group>
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置运营模式吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col>
-		</el-row>
 		<el-row :gutter="20" style="margin-top: 20px">
 			<el-col :span="12">
 				<el-card>
@@ -170,6 +101,75 @@
 				</el-card>
 			</el-col>
 		</el-row>
+		<el-row :gutter="20" style="margin-top: 20px">
+			<!-- <el-col :span="12">
+				<el-card>
+					<template #header>
+						<div class="card-header">
+							<span>充电运营模式</span>
+						</div>
+					</template>
+					<div class="form-item">
+						<label class="label">充电运营模式:</label>
+						<el-radio-group v-model="ChooseSpace.autoChargeEnabled">
+							<el-radio :value="1">自动充电</el-radio>
+							<el-radio :value="0">手动充电</el-radio>
+						</el-radio-group>
+					</div>
+					<div style="margin-top: 10px">
+						<el-popconfirm title="确定要设置充电运营模式吗？" @confirm="SetChooseSpace">
+							<template #reference>
+								<el-button type="primary" style="margin-left: 10px">保存</el-button>
+							</template>
+						</el-popconfirm>
+					</div>
+				</el-card>
+			</el-col> -->
+			<!-- <el-col :span="12">
+				<el-card>
+					<template #header>
+						<div class="card-header">
+							<span>选包策略： 充电结束时间大于</span>
+						</div>
+					</template>
+					<div class="form-item" style="margin-bottom: 14px">
+						<label class="label">分钟:</label>
+						<el-input-number v-model="ChooseSpace.swapFinishChargeTime" />
+					</div>
+					<div style="margin-top: 10px">
+						<el-popconfirm title="确定要设置选包策略吗？" @confirm="SetChooseSpace">
+							<template #reference>
+								<el-button type="primary" style="margin-left: 10px">保存</el-button>
+							</template>
+						</el-popconfirm>
+					</div>
+				</el-card>
+			</el-col> -->
+			<el-col :span="12">
+				<el-card>
+					<template #header>
+						<div class="card-header">
+							<span>换电运营模式</span>
+						</div>
+					</template>
+					<div class="form-item">
+						<label class="label"> 运营状态变换模式:</label>
+						<el-radio-group v-model="ChooseSpace.stationWay">
+							<el-radio :value="1">自动</el-radio>
+							<el-radio :value="2">手动</el-radio>
+						</el-radio-group>
+					</div>
+					<div style="margin-top: 10px">
+						<el-popconfirm title="确定要设置运营模式吗？" @confirm="SetChooseSpace">
+							<template #reference>
+								<el-button type="primary" style="margin-left: 10px">保存</el-button>
+							</template>
+						</el-popconfirm>
+					</div>
+				</el-card>
+			</el-col>
+		</el-row>
+
 		<!-- <el-row :gutter="20" style="margin-top: 20px">
 			<el-col :span="12">
 				<el-card>
@@ -221,6 +221,11 @@
 				<label class="label">电价：</label>
 				<el-input-number v-model="item.price" />
 				<el-button type="primary" style="margin-left: 10px" @click="SetElectPrice_every(item)">保存</el-button>
+				<el-popconfirm title="确定要删除此条数据吗？" @confirm="Delete_apiGetRemovePriceConfig(item)">
+					<template #reference>
+						<el-button type="danger" style="margin-left: 10px">删除</el-button>
+					</template>
+				</el-popconfirm>
 			</div>
 
 			<div></div>
@@ -569,6 +574,16 @@ const Delete_ElectBattery_every = async (item) => {
 		ElMessage.error(response.data?.msg || '操作失败');
 	}
 	handle_apiBatteryOpModelDetailPost();
+};
+
+const Delete_apiGetRemovePriceConfig = async (item) => {
+	const response = await getAPI(SysSystemBaseconfigApi).apiGetRemovePriceConfig(item.id);
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error(response.data?.msg || '操作失败');
+	}
+	handle_price();
 };
 const SetChangePattern = async () => {
 	let data = {

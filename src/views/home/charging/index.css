@@ -158,17 +158,19 @@
   background: #fff;
   box-shadow: 2px 2px 2px #ccc;
   border-radius: 5px;
-  padding: 0 10px 5px 10px;
+  padding: 5px 10px 5px 10px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
 }
 .bot_main .strategy_center .infor_monitor {
-  text-align: end;
-  line-height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   color: #4a72ad;
   font-weight: bold;
   font-size: 14px;
+  padding: 0 10px;
 }
 .bot_main .strategy_center .batter_eight {
   padding-bottom: 10px;
@@ -207,7 +209,6 @@
   box-shadow: 2px 2px 2px #e7dea8 !important;
 }
 .bot_main .strategy_center .strategy_soc {
-  margin-top: 10px;
   display: flex;
   align-items: center;
   height: 35px;
@@ -270,17 +271,20 @@
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
+  justify-content: space-between;
+  overflow: hidden;
+  overflow-y: scroll;
 }
 .bot_main .strategy_center .center_table > div {
-  width: 23%;
-  height: 48%;
+  width: 24%;
+  height: 30%;
   background: #edeef0;
   border-radius: 8px;
-  padding: 20px 10px;
+  padding: 10px 10px;
   box-sizing: border-box;
   font-size: 12px;
   color: #000;
+  margin-bottom: 10px;
 }
 .bot_main .strategy_center .center_table > div .title {
   font-size: 18px;
@@ -321,6 +325,18 @@
 .bot_main .strategy_center .center_table .info_bottom > div {
   width: 48%;
   text-align: center;
+  display: flex;
+  align-items: center;
+}
+.bot_main .strategy_center .center_table .info_bottom > div > span:first-child {
+  width: 60%;
+  text-align: start;
+  white-space: nowrap;
+}
+.bot_main .strategy_center .center_table .info_bottom > div > span:last-child {
+  flex: 1;
+  white-space: nowrap;
+  text-align: start;
 }
 .bot_main .prohibit_btn {
   width: 70px;

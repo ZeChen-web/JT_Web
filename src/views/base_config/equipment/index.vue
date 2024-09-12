@@ -28,8 +28,11 @@
 				<el-table-column prop="name" label="设备名称" align="center" show-overflow-tooltip />
 				<el-table-column label="设备类型编码" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-tag v-if="scope.row.typeCode == 0" type="info">直流</el-tag>
-						<el-tag v-if="scope.row.typeCode == 1" type="success">交流</el-tag>
+						<el-tag v-if="scope.row.typeCode == 0">充电机</el-tag>
+						<el-tag v-if="scope.row.typeCode == 1">电表</el-tag>
+						<el-tag v-if="scope.row.typeCode == 2">水冷</el-tag>
+						<el-tag v-if="scope.row.typeCode == 3">PLC</el-tag>
+						<el-tag v-if="scope.row.typeCode == 4">BMS</el-tag>
 					</template>
 				</el-table-column>
 				<el-table-column label="充电模式" align="center" show-overflow-tooltip>
@@ -46,7 +49,10 @@
 						<el-tag v-if="scope.row.status == 3">停用</el-tag>
 					</template>
 				</el-table-column>
-
+				<el-table-column prop="chargePower" label="充电功率(kwh)" align="center" show-overflow-tooltip />
+				<el-table-column prop="netAddr" label="连接地址" align="center" show-overflow-tooltip />
+				<el-table-column prop="netPort" label="连接端口" align="center" show-overflow-tooltip />
+				<el-table-column prop="destAddr" label="目的地址" align="center" show-overflow-tooltip />
 				<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button>

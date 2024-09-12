@@ -22,9 +22,16 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<el-table :data="state.tenantData" style="width: 100%" v-loading="state.loading" border ref="tableRef" @selection-change="handleSelectionChange">
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
-				<el-table-column prop="equipTypeCode" label="设备类型编码" align="center" show-overflow-tooltip />
+				<el-table-column label="设备类型编码" align="center" show-overflow-tooltip>
+					<template #default="scope">
+						<el-tag v-if="scope.row.equipTypeCode === 0"> 充电机 </el-tag>
+						<el-tag v-if="scope.row.equipTypeCode === 3"> PLC </el-tag>
+						<el-tag v-if="scope.row.equipTypeCode === 4"> BMS电池 </el-tag>
+					</template>
+				</el-table-column>
 				<el-table-column prop="equipCode" label="设备编码" align="center" show-overflow-tooltip />
 				<el-table-column prop="errorCode" label="报警编码" align="center" show-overflow-tooltip />
+				<el-table-column prop="startTime" label="开始时间" align="center" show-overflow-tooltip />
 				<el-table-column prop="errorLevel" label="报警等级" align="center" header-align="center" show-overflow-tooltip />
 				<el-table-column prop="errorMsg" label="报警描述" align="center" header-align="center" show-overflow-tooltip />
 				<el-table-column prop="processMethod" label="处理方法" align="center" show-overflow-tooltip />

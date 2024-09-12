@@ -29,20 +29,21 @@
 				<el-table-column type="selection" width="55" fixed> </el-table-column>
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
 				<el-table-column prop="swapOrderSn" label="换电订单编号" align="center" show-overflow-tooltip />
-				<el-table-column prop="step" label="步序" align="center" show-overflow-tooltip>
-					<template #default="scope">
+				<el-table-column prop="step" label="步序" align="center" show-overflow-tooltip width="100">
+					<!-- <template #default="scope">
 						<el-tag v-if="scope.row.step === 0"> 未知 </el-tag>
 						<el-tag v-if="scope.row.step === 1"> 空闲 </el-tag>
 						<el-tag v-if="scope.row.step === 200"> rfid扫描 </el-tag>
 						<el-tag v-if="scope.row.step === 300"> 云平台验证 </el-tag>
-					</template>
+					</template> -->
 				</el-table-column>
-				<el-table-column prop="stepName" label="步序名称" width="100" align="center" show-overflow-tooltip />
-				<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
+				<el-table-column prop="stepName" label="步序名称"  align="center" show-overflow-tooltip />
+				<el-table-column prop="createdTime" label="创建时间"  align="center" show-overflow-tooltip />
+				<!-- <el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button>
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 			</el-table>
 			<el-pagination
 				v-model:currentPage="state.tableParams.pageNum"

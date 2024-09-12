@@ -41,6 +41,7 @@ const state = reactive({
 	total: 0 as any,
 	editTenantTitle: '',
 	seven_x_data: [] as any,
+	seven_x_tips: [] as any,
 	seven_x_data_EQM: [] as any,
 	seven_y_data_emeterEnergy: [] as any,
 	seven_y_data_emeterEnergy_EQM: [] as any,
@@ -81,37 +82,56 @@ const initEchartsResizeFun = () => {
 const handleQuery = async () => {
 	state.loading_Eme = true;
 	var res = await getAPI(SysEmeterTotalEnergyApi).apiGetLastDayMeterData();
-	state.loading_Eme = false;
-	let str_emeterEnergy = res.data.data?.emeterEnergy || [];
-	let str_emeterEnergy_EQM = res.data.data?.emeterEnergyChange || [];
-	state.tenantData_Eme = [...str_emeterEnergy, ...str_emeterEnergy_EQM];
+	// console.log(res);
 
-	let x_data: any[] = [];
-	let x_data_EQM: any[] = [];
-	let emeterEnergy_y_data: any[] = [];
-	let emeterEnergy_y_data_EQN: any[] = [];
-	if (str_emeterEnergy.length > 0) {
-		for (var i = 0; i < str_emeterEnergy.length; i++) {
-			x_data.push(str_emeterEnergy[i].code + '(' + str_emeterEnergy[i].hour + ')');
-			let comm = {
-				value: str_emeterEnergy[i].value,
-			};
-			emeterEnergy_y_data.push(comm);
+	state.loading_Eme = false;
+	let str_emeterEnergy = res.data?.data;
+	let y_name = [];
+	let y_value_array = [];
+	let y_value_array_EQM = [];
+	for (let i = 0; i < str_emeterEnergy.length; i++) {
+		let index = str_emeterEnergy[i].time.lastIndexOf(':');
+		let str = str_emeterEnergy[i].time.substring(0, index);
+		state.seven_x_data.push(str);
+		if (i == 0) {
+			for (let j = 0; j < str_emeterEnergy[i].emeterEnergy.length; j++) {
+				y_name.push(str_emeterEnergy[i].emeterEnergy[j].code);
+			}
 		}
 	}
-	if (str_emeterEnergy_EQM.length > 0) {
-		for (var i = 0; i < str_emeterEnergy_EQM.length; i++) {
-			x_data_EQM.push(str_emeterEnergy_EQM[i].code + '(' + str_emeterEnergy_EQM[i].hour + ')');
-			let comm_EQM = {
-				value: str_emeterEnergy_EQM[i].value,
-			};
-			emeterEnergy_y_data_EQN.push(comm_EQM);
+	state.seven_x_tips = y_name;
+	for (let k = 0; k < y_name.length; k++) {
+		let y_value_item = [];
+		let y_value_item_EQM = [];
+		for (let j = 0; j < str_emeterEnergy.length; j++) {
+			y_value_item.push(str_emeterEnergy[j].emeterEnergy[k].value);
+			y_value_item_EQM.push(str_emeterEnergy[j].emeterEnergyChange[k].value);
 		}
+		let str_item = {
+			name: y_name[k],
+			type: 'line',
+			barWidth: 30,
+			label: {
+				show: true,
+				position: 'top',
+			},
+			data: y_value_item,
+		};
+		let str_item_EQM = {
+			name: y_name[k],
+			type: 'line',
+			barWidth: 30,
+			label: {
+				show: true,
+				position: 'top',
+			},
+			data: y_value_item_EQM,
+		};
+		y_value_array[k] = str_item;
+		y_value_array_EQM[k] = str_item_EQM;
 	}
-	state.seven_x_data = x_data;
-	state.seven_x_data_EQM = x_data_EQM;
-	state.seven_y_data_emeterEnergy = emeterEnergy_y_data;
-	state.seven_y_data_emeterEnergy_EQM = emeterEnergy_y_data_EQN;
+	state.seven_y_data_emeterEnergy = y_value_array;
+	state.seven_y_data_emeterEnergy_EQM = y_value_array_EQM;
 
 	nextTick(() => {
 		initLineChart();
@@ -135,7 +155,7 @@ const initLineChart = () => {
 		tooltip: {
 			trigger: 'axis',
 		},
-		legend: { data: ['直流'], right: 0 },
+		legend: { data: state.seven_x_tips, right: 0 },
 		xAxis: {
 			data: state.seven_x_data,
 		},
@@ -146,27 +166,7 @@ const initLineChart = () => {
 				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#f5f5f5' } },
 			},
 		],
-		series: [
-			{
-				name: '直流',
-				type: 'bar',
-				barWidth: 30,
-				label: {
-					show: true,
-					position: 'top',
-				},
-				// yAxisIndex: 1,
-				itemStyle: {
-					color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-						{ offset: 0, color: 'rgba(108,80,243,0.3)' },
-						{ offset: 1, color: 'rgba(108,80,243,0)' },
-					]),
-					//柱状图圆角
-					borderRadius: [30, 30, 0, 0],
-				},
-				data: state.seven_y_data_emeterEnergy,
-			},
-		],
+		series: state.seven_y_data_emeterEnergy,
 	};
 	state_chart.homeChartOne.setOption(option);
 	state_chart.myCharts.push(state_chart.homeChartOne);
@@ -180,9 +180,9 @@ const initLineChart_EQM = () => {
 		tooltip: {
 			trigger: 'axis',
 		},
-		legend: { data: ['交流'], right: 0 },
+		legend: { data: state.seven_x_tips, right: 0 },
 		xAxis: {
-			data: state.seven_x_data_EQM,
+			data: state.seven_x_data,
 		},
 		yAxis: [
 			{
@@ -191,27 +191,7 @@ const initLineChart_EQM = () => {
 				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#f5f5f5' } },
 			},
 		],
-		series: [
-			{
-				name: '交流',
-				type: 'bar',
-				barWidth: 30,
-				label: {
-					show: true,
-					position: 'top',
-				},
-				// yAxisIndex: 1,
-				itemStyle: {
-					color: new echarts.graphic.LinearGradient(2, 2, 4, 1, [
-						{ offset: 0, color: 'rgba(80, 195, 148,1)' },
-						{ offset: 1, color: 'rgba(148,195,80,0.5)' },
-					]),
-					//柱状图圆角
-					borderRadius: [30, 30, 0, 0],
-				},
-				data: state.seven_y_data_emeterEnergy_EQM,
-			},
-		],
+		series: state.seven_y_data_emeterEnergy_EQM,
 	};
 	state_chart.homeChartTwo.setOption(option);
 	state_chart.myCharts.push(state_chart.homeChartTwo);

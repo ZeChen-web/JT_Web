@@ -7,6 +7,23 @@
 						<el-form-item label="订单号">
 							<el-input v-model="state.queryParams.sn" placeholder="订单号" clearable />
 						</el-form-item>
+						<el-form-item label="车牌号">
+							<el-input v-model="state.queryParams.vehicleNo" placeholder="车牌号" clearable />
+						</el-form-item>
+						<el-form-item label="满电包编码">
+							<el-input v-model="state.queryParams.upBatteryNo" placeholder="满电包编码" clearable />
+						</el-form-item>
+						<el-form-item label="亏电包编码">
+							<el-input v-model="state.queryParams.downBatteryNo" placeholder="亏电包编码" clearable />
+						</el-form-item>
+						<el-form-item label="开始时间">
+							<!-- <el-input v-model="state.queryParams.swapBeginTime" placeholder="换电开始时间" clearable /> -->
+							<el-date-picker v-model="state.queryParams.swapBeginTime" type="datetime" placeholder="换电开始时间" format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss" />
+						</el-form-item>
+						<el-form-item label="结束时间">
+							<!-- <el-input v-model="state.queryParams.swapEndTime" placeholder="换电结束时间" clearable /> -->
+							<el-date-picker v-model="state.queryParams.swapEndTime" type="datetime" placeholder="换电结束时间" format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss" />
+						</el-form-item>
 						<el-form-item>
 							<el-button-group>
 								<el-button type="primary" icon="ele-Search" @click="handleQuery"> 查询 </el-button>
@@ -53,7 +70,7 @@
 						</el-table-column>
 						<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 							<template #default="scope">
-								<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1"> 上报云端 </el-button>
+								<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button>
 								<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button>
 								<el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button>
 							</template>
@@ -88,6 +105,9 @@
 						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>出仓仓位:【{{ state.upBatteryBinNo }}】
 						<br />
 						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包soc:【{{ state.upBatterySoc }}】
+						<!-- <br />
+						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>公里数:【{{ state.vtm }}】 -->
+						
 					</template>
 					<!-- <el-popconfirm :icon="InfoFilled"></el-popconfirm> -->
 					<el-steps direction="vertical" :active="state.steplist.length">
@@ -124,11 +144,10 @@ const state = reactive({
 	queryParams: {
 		sn: undefined,
 		vehicleNo: undefined,
-		vehicleMac: undefined,
-		vehicleVin: undefined,
+		downBatteryNo: undefined,
+		upBatteryNo: undefined,
 		swapBeginTime: undefined,
 		swapEndTime: undefined,
-		swapResult: undefined,
 	},
 	tableParams: {
 		pageNum: 1,
@@ -144,6 +163,7 @@ const state = reactive({
 	upBatteryNo: '暂无数据',
 	upBatteryBinNo: '暂无数据',
 	upBatterySoc: '暂无数据',
+	vtm: '暂无数据'
 });
 
 onMounted(async () => {
@@ -151,7 +171,8 @@ onMounted(async () => {
 });
 
 const handleExport = async () => {
-	let params = {};
+	// let params = {};
+	let params = Object.assign(state.queryParams, state.tableParams);
 	const response = await getAPI(SysReplaceLogOnlyApi).apiSwapOrderExportPost(params, { responseType: 'blob' });
 	// var fileName = getFileName(response.headers);
 	var fileName = '换电订单.xlsx';
@@ -180,6 +201,7 @@ const handleQuery = async () => {
 		state.upBatteryNo = res.data.data.rows.batteryList[0].upBatteryNo;
 		state.upBatteryBinNo = res.data.data.rows.batteryList[0].upBatteryBinNo;
 		state.upBatterySoc = res.data.data.rows.batteryList[0].upBatterySoc;
+		// state.vtm = res.data.data.rows.batteryList[0].vtm;//
 	}
 };
 
@@ -197,10 +219,16 @@ const openDictDataDialog = (row: any) => {
 	state.upBatteryNo = row.batteryList[0].upBatteryNo;
 	state.upBatteryBinNo = row.batteryList[0].upBatteryBinNo;
 	state.upBatterySoc = row.batteryList[0].upBatterySoc;
+	// state.vtm = row.batteryList[0].vtm;
 };
 // 重置操作
 const resetQuery = () => {
 	state.queryParams.sn = undefined;
+	state.queryParams.vehicleNo = undefined,
+		state.queryParams.downBatteryNo = undefined,
+		state.queryParams.upBatteryNo = undefined,
+		state.queryParams.swapBeginTime = undefined,
+		state.queryParams.swapEndTime = undefined,
 	handleQuery();
 };
 

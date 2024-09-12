@@ -1,11 +1,11 @@
 <template>
 	<div class="sys-tenant-container">
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<h2>电能表累计值图表</h2>
+			<h2>电能表累计值图表(本月)</h2>
 			<div id="charts_content" ref="homeLineRef"></div>
 		</el-card>
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<h2>电能表累计值数据</h2>
+			<h2>电能表累计值数据(本月)</h2>
 			<el-table :data="state.tenantData_Eme" style="width: 100%; margin-top: 10px" v-loading="state.loading_Eme" border ref="tableRef_eme">
 				<!-- <el-table-column type="selection" width="55" fixed> </el-table-column> -->
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
@@ -14,7 +14,7 @@
 				<!-- <el-table-column prop="uploadTime" label="充电机上报时间" align="center" show-overflow-tooltip /> -->
 				<el-table-column label="电能表类型" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-tag type="success" v-if="scope.row.type">直流表</el-tag>
+						<el-tag type="success" v-if="scope.row.type == 0">直流表</el-tag>
 						<el-tag type="info" v-else>交流表</el-tag>
 					</template>
 				</el-table-column>
@@ -113,15 +113,18 @@ const handleQuery = async () => {
 			}
 		}
 	} else {
-		for (var i = 0; i < str_emeterEnergy_EQM.length; i++) {
+		foofat: for (var i = 0; i < str_emeterEnergy_EQM.length; i++) {
 			// let uploadTime = new RegExp('00:00:00');
 			x_data.push(str_emeterEnergy_EQM[i].code);
 			emeterEnergy_y_data_EQN.push(str_emeterEnergy_EQM[i].value);
-			for (var j = 0; j < str_emeterEnergy.length; j++) {
+			foo: for (var j = 0; j < str_emeterEnergy.length; j++) {
 				if (str_emeterEnergy_EQM[i].code == str_emeterEnergy[j].code) {
+					// console.log(str_emeterEnergy_EQM[i].code, 'str_emeterEnergy_EQM[i].code');
+					// console.log(str_emeterEnergy[j].code, 'str_emeterEnergy[j].code');
+					// console.log(str_emeterEnergy[j].value, 'str_emeterEnergy[j].value');
 					emeterEnergy_y_data.push(str_emeterEnergy[j].value);
-				} else {
-					emeterEnergy_y_data.push(0);
+					// return;
+					break foo;
 				}
 			}
 		}
@@ -165,7 +168,7 @@ const initLineChart = () => {
 		series: [
 			{
 				name: '直流',
-				type: 'line',
+				type: 'bar',
 				symbolSize: 6,
 				symbol: 'circle',
 				smooth: true,
@@ -186,7 +189,7 @@ const initLineChart = () => {
 
 			{
 				name: '交流',
-				type: 'line',
+				type: 'bar',
 				symbolSize: 6,
 				symbol: 'circle',
 				smooth: true,

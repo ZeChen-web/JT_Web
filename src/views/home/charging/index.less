@@ -198,17 +198,21 @@
         background: #fff;
         box-shadow: 2px 2px 2px #ccc;
         border-radius: 5px;
-        padding: 0 10px 5px 10px;
+        padding: 5px 10px 5px 10px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
 
         .infor_monitor {
-            text-align: end;
-            line-height: 40px;
+            // text-align: end;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            // line-height: 40px;
             color: #4a72ad;
             font-weight: bold;
             font-size: 14px;
+            padding: 0 10px;
         }
 
         .batter_eight {
@@ -266,7 +270,7 @@
         }
 
         .strategy_soc {
-            margin-top: 10px;
+            // margin-top: 10px;
             display: flex;
             align-items: center;
             height: 35px;
@@ -343,18 +347,21 @@
             flex: 1;
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-evenly;
+            justify-content: space-between;
+            overflow: hidden;
+            overflow-y: scroll;
 
             >div {
-                width: 23%;
-                height: 48%;
+                width: 24%;
+                height: 30%;
                 background: #edeef0;
                 // border: 2px solid #ccc;
                 border-radius: 8px;
-                padding: 20px 10px;
+                padding: 10px 10px;
                 box-sizing: border-box;
                 font-size: 12px;
                 color: #000;
+                margin-bottom: 10px;
 
                 .title {
                     font-size: 18px;
@@ -406,6 +413,20 @@
                 >div {
                     width: 48%;
                     text-align: center;
+                    display: flex;
+                    align-items: center;
+
+                    >span:first-child {
+                        width: 60%;
+                        text-align: start;
+                        white-space: nowrap;
+                    }
+
+                    >span:last-child {
+                        flex: 1;
+                        white-space: nowrap;
+                        text-align: start;
+                    }
                 }
             }
         }

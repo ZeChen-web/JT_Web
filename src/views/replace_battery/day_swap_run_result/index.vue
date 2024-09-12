@@ -14,18 +14,25 @@
 			<el-table :data="state.tenantData" style="width: 100%" v-loading="state.loading" border ref="tableRef" @selection-change="handleSelectionChange">
 				<el-table-column type="selection" width="55" fixed> </el-table-column>
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
-				<el-table-column prop="avgChgTime" label="平均充电时长" align="center" show-overflow-tooltip />
-				<el-table-column prop="avgRepTime" label="平均换电时长" align="center" show-overflow-tooltip />
+				<el-table-column prop="avgChgTime" label="平均充电时长(min)" align="center" show-overflow-tooltip />
+				<el-table-column prop="avgRepTime" label="平均换电时长(min)" align="center" show-overflow-tooltip />
 				<el-table-column prop="swapDate" label="换电日期" align="center" show-overflow-tooltip />
 				<el-table-column prop="fristSwapTime" label="首次换电时间" align="center" show-overflow-tooltip />
-				<el-table-column prop="stopTime" label="结束换电时间" header-align="center" show-overflow-tooltip />
-				<el-table-column prop="runStartTime" label="运行开始时间" header-align="center" show-overflow-tooltip />
-				<el-table-column prop="runEndTime" label="运行结束时间" align="center" show-overflow-tooltip />
+				<el-table-column prop="stopTime" label="结束换电时间" header-align="center" align="center" show-overflow-tooltip />
+				<!-- <el-table-column prop="runStartTime" label="运行开始时间" header-align="center" show-overflow-tooltip /> -->
+				<!-- <el-table-column prop="runEndTime" label="运行结束时间" align="center" show-overflow-tooltip /> -->
 				<el-table-column prop="chgCount" label="充电总次数" align="center" show-overflow-tooltip />
-				<el-table-column prop="state" label="运营状态" align="center" show-overflow-tooltip />
+				<el-table-column prop="state" label="运营状态" align="center" show-overflow-tooltip>
+					<template #default="scope">
+						<el-tag v-if="scope.row.state === 1"> 营运中 </el-tag>
+						<el-tag v-if="scope.row.state === 2"> 歇业中 </el-tag>
+						<el-tag v-if="scope.row.state === 3"> 设备维护状态 </el-tag>
+						<el-tag v-if="scope.row.state === 4"> 暂停营业 </el-tag>
+					</template>
+				</el-table-column>
 				<el-table-column prop="toltalSwapCount" label="换电总次数" align="center" show-overflow-tooltip />
-				<el-table-column prop="toltalSwapAllTime" label="换电总时长" align="center" show-overflow-tooltip />
-				<el-table-column prop="toltalTimeCount" label="站运行总时长" align="center" show-overflow-tooltip />
+				<el-table-column prop="toltalSwapAllTime" label="换电总时长(min)" align="center" show-overflow-tooltip />
+				<!-- <el-table-column prop="toltalTimeCount" label="站运行总时长" align="center" show-overflow-tooltip /> -->
 				<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button>
@@ -81,7 +88,7 @@ const handleQuery = async () => {
 	var res = await getAPI(SysDaySwapRunResultApi).apiGetExStationDaySwapRunResPagePost(params);
 	// console.log(res, '数据');
 	state.tenantData = res.data?.data.rows ?? [];
-	state.tottoTalal = res.data?.data.toTal;
+	state.toTal = res.data?.data.toTal;
 	state.loading = false;
 };
 

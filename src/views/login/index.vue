@@ -13,11 +13,14 @@
 					<img :src="loginIconTwo" class="login-icon-group-icon" />
 				</el-carousel-item>
 				<el-carousel-item>
-					<img :src="loginIconTwo1" class="login-icon-group-icon" />
-				</el-carousel-item>
-				<el-carousel-item>
 					<img :src="loginIconTwo2" class="login-icon-group-icon" />
 				</el-carousel-item>
+				<el-carousel-item>
+					<img :src="loginIconTwo1" class="login-icon-group-icon" />
+				</el-carousel-item>
+				<!-- <el-carousel-item>
+					<img :src="loginIconTwo3" class="login-icon-group-icon" />
+				</el-carousel-item> -->
 			</el-carousel>
 		</div>
 		<div class="login-right flex">
@@ -55,10 +58,12 @@ import { defineAsyncComponent, onMounted, reactive, computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { NextLoading } from '/@/utils/loading';
-import logoMini from '/@/assets/logo-mini.svg';
-import loginIconTwo from '/@/assets/login-icon-two.svg';
-import loginIconTwo1 from '/@/assets/login-icon-two1.svg';
-import loginIconTwo2 from '/@/assets/login-icon-two2.svg';
+// import logoMini from '/@/assets/logo-mini.svg';
+import logoMini from '/@/assets/imgs/logo.png';
+import loginIconTwo from '/@/assets/imgs/bg_1.jpg';
+import loginIconTwo1 from '/@/assets/imgs/bg_2.jpg';
+import loginIconTwo2 from '/@/assets/imgs/bg_3.png';
+import loginIconTwo3 from '/@/assets/imgs/bg_4.png';
 
 // 引入组件
 const Account = defineAsyncComponent(() => import('/@/views/login/component/account.vue'));

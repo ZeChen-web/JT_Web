@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Exchange station 通用权限开发平台
+ * 紫金 通用权限开发平台
  * 让 .NET 开发更简单、更通用、更流行。整合最新技术，模块插件式开发，前后端分离，开箱即用。<br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
  *
  * OpenAPI spec version: 1.0.0
@@ -42,6 +42,226 @@ export const SysSwapMonitorApiAxiosParamCreator = function (configuration?: Conf
                 baseOptions = configuration.baseOptions;
             }
             const localVarRequestOptions: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+        * 
+        * @summary 自动启动 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        apiAutoInitiatePost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/AutoInitiate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+        * 
+        * @summary 手动启动 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        apiManualInitiatePost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/ManualInitiate`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+        * 
+        * @summary 获取卷帘门状态 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        apiGetRollerShutterPost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/GetRollerShutter`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+        * 
+        * @summary 确认上锁成功 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        apiConfirmLockSuccGet: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/ConfirmLockSucc`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+       * 
+       * @summary 确认解锁成功 🔖
+       * @param {*} [options] Override http request option.
+       * @throws {RequiredError}
+       */
+        apiConfirmUnLockSuccGet: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/ConfirmUnLockSucc`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options };
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -115,14 +335,14 @@ export const SysSwapMonitorApiAxiosParamCreator = function (configuration?: Conf
             };
         },
 
-         /**
-        * 
-        * @summary 人工操作成功还是失败 🔖
-         * @param {PageReplaceLogInput} [body] 
-        * @param {*} [options] Override http request option.
-        * @throws {RequiredError}
-        */
-         apiManualOperateSwapPost: async (body?: PageReplaceLogInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        /**
+       * 
+       * @summary 人工操作成功还是失败 🔖
+        * @param {PageReplaceLogInput} [body] 
+       * @param {*} [options] Override http request option.
+       * @throws {RequiredError}
+       */
+        apiManualOperateSwapPost: async (body?: PageReplaceLogInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/SwapMonitor/ManualOperateSwap`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -218,6 +438,51 @@ export const SysSwapMonitorApiAxiosParamCreator = function (configuration?: Conf
         apiLockCarPost: async (carNo: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/SwapMonitor/LockCar?carNo={carNo}`
                 .replace(`{${"carNo"}}`, encodeURIComponent(String(carNo)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+      * 
+      * @summary 卷帘门控制 🔖
+      * @param {*} [options] Override http request option.
+      * @throws {RequiredError}
+      */
+        apiRollerShutterPost: async (value: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/SwapMonitor/RollerShutter?value={value}`
+                .replace(`{${"value"}}`, encodeURIComponent(String(value)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -1117,6 +1382,82 @@ export const SysSwapMoinitorApiFp = function (configuration?: Configuration) {
 
         /**
         * 
+        * @summary  🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiAutoInitiatePost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiAutoInitiatePost(options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+        * 
+        * @summary  🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiManualInitiatePost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiManualInitiatePost(options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+        * 
+        * @summary  🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiGetRollerShutterPost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiGetRollerShutterPost(options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+
+        /**
+        * 
+        * @summary 确认上锁成功 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiConfirmLockSuccGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiConfirmLockSuccGet(options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+        * 
+        * @summary 确认解锁成功 🔖
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiConfirmUnLockSuccGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiConfirmUnLockSuccGet(options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+        * 
         * @summary 人工操作换电成功标识 🔖
         * @param {*} [options] Override http request option.
         * @throws {RequiredError}
@@ -1130,14 +1471,14 @@ export const SysSwapMoinitorApiFp = function (configuration?: Configuration) {
             };
         },
 
-         /**
-        * 
-        * @summary 人工操作成功还是失败 🔖
-         * @param {PageReplaceLogInput} [body] 
-        * @param {*} [options] Override http request option.
-        * @throws {RequiredError}
-        */
-         async apiManualOperateSwapPost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+        /**
+       * 
+       * @summary 人工操作成功还是失败 🔖
+        * @param {PageReplaceLogInput} [body] 
+       * @param {*} [options] Override http request option.
+       * @throws {RequiredError}
+       */
+        async apiManualOperateSwapPost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiManualOperateSwapPost(body, options);
 
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
@@ -1169,6 +1510,21 @@ export const SysSwapMoinitorApiFp = function (configuration?: Configuration) {
        */
         async apiLockCarPost(carNo: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiLockCarPost(carNo, options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+      * 
+      * @summary  🔖
+      * @param {*} [options] Override http request option.
+      * @throws {RequiredError}
+      */
+        async apiRollerShutterPost(value: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysSwapMonitorApiAxiosParamCreator(configuration).apiRollerShutterPost(value, options);
 
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
@@ -1482,6 +1838,56 @@ export const SysSwapMoinitorApiFactory = function (configuration?: Configuration
 
         /**
              * 
+             * @summary  🔖
+             * @param {*} [options] Override http request option.
+             * @throws {RequiredError}
+             */
+        async apiAutoInitiatePost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiAutoInitiatePost(options).then((request) => request(axios, basePath));
+        },
+
+        /**
+             * 
+             * @summary  🔖
+             * @param {*} [options] Override http request option.
+             * @throws {RequiredError}
+             */
+        async apiManualInitiatePost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiManualInitiatePost(options).then((request) => request(axios, basePath));
+        },
+
+        /**
+             * 
+             * @summary  🔖
+             * @param {*} [options] Override http request option.
+             * @throws {RequiredError}
+             */
+        async apiGetRollerShutterPost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiGetRollerShutterPost(options).then((request) => request(axios, basePath));
+        },
+
+        /**
+             * 
+             * @summary 确认上锁成功 🔖
+             * @param {*} [options] Override http request option.
+             * @throws {RequiredError}
+             */
+        async apiConfirmLockSuccGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiConfirmLockSuccGet(options).then((request) => request(axios, basePath));
+        },
+
+        /**
+             * 
+             * @summary 确认解锁成功 🔖
+             * @param {*} [options] Override http request option.
+             * @throws {RequiredError}
+             */
+        async apiConfirmUnLockSuccGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiConfirmUnLockSuccGet(options).then((request) => request(axios, basePath));
+        },
+
+        /**
+             * 
              * @summary 人工操作换电成功标识 🔖
              * @param {*} [options] Override http request option.
              * @throws {RequiredError}
@@ -1491,14 +1897,14 @@ export const SysSwapMoinitorApiFactory = function (configuration?: Configuration
         },
 
 
-         /**
-         * 
-         * @summary 人工操作成功还是失败 🔖
-         * @param {PageReplaceLogInput} [body] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-         async apiManualOperateSwapPost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        /**
+        * 
+        * @summary 人工操作成功还是失败 🔖
+        * @param {PageReplaceLogInput} [body] 
+        * @param {*} [options] Override http request option.
+        * @throws {RequiredError}
+        */
+        async apiManualOperateSwapPost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
             return SysSwapMoinitorApiFp(configuration).apiManualOperateSwapPost(body, options).then((request) => request(axios, basePath));
         },
 
@@ -1520,6 +1926,16 @@ export const SysSwapMoinitorApiFactory = function (configuration?: Configuration
             */
         async apiLockCarPost(carNo: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
             return SysSwapMoinitorApiFp(configuration).apiLockCarPost(carNo, options).then((request) => request(axios, basePath));
+        },
+
+        /**
+           * 
+           * @summary  🔖
+           * @param {*} [options] Override http request option.
+           * @throws {RequiredError}
+           */
+        async apiRollerShutterPost(value: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysSwapMoinitorApiFp(configuration).apiRollerShutterPost(value, options).then((request) => request(axios, basePath));
         },
 
         /**
@@ -1732,6 +2148,61 @@ export class SysMonitorApi extends BaseAPI {
 
     /**
      * 
+     * @summary  🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiAutoInitiatePost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiAutoInitiatePost(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary  🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiManualInitiatePost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiManualInitiatePost(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary  🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiGetRollerShutterPost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiGetRollerShutterPost(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary 确认上锁成功 🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiConfirmLockSuccGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiConfirmLockSuccGet(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary 确认解锁成功 🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiConfirmUnLockSuccGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiConfirmUnLockSuccGet(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary 人工操作换电成功标识 🔖
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1775,6 +2246,18 @@ export class SysMonitorApi extends BaseAPI {
      */
     public async apiLockCarPost(carNo: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
         return SysSwapMoinitorApiFp(this.configuration).apiLockCarPost(carNo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary  🔖
+   * @param {string} value
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysMonitorApi
+     */
+    public async apiRollerShutterPost(value: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysSwapMoinitorApiFp(this.configuration).apiRollerShutterPost(value, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

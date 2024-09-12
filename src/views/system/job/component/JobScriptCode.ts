@@ -16,7 +16,7 @@ using Yitter.IdGenerator;
 
 #endregion
 
-namespace Exchange station.Core;
+namespace 紫金.Core;
 
 /// <summary>
 /// 动态作业任务

@@ -9,27 +9,27 @@
 				</div>
 				<div class="bottom_status div_shadowing">
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.chargeTodayCount }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.chargeTodayCount }}</span>
 						<span style="font-size: 12px">当日充电 (次)</span>
 					</div>
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.swapTodayElectricity }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTodayElectricity }}</span>
 						<span style="font-size: 12px">当日换电量 (度)</span>
 					</div>
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.swapTodayCount }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTodayCount }}</span>
 						<span style="font-size: 12px">当日换电 (次)</span>
 					</div>
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.swapTotalCount }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTotalCount }}</span>
 						<span style="font-size: 12px">累计换电 (次)</span>
 					</div>
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.swapMonthElectricity }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapMonthElectricity }}</span>
 						<span style="font-size: 12px">当月换电量 (度)</span>
 					</div>
 					<div>
-						<span style="font-size: 20px; font-family: UnidreamLED; font-weight: 700">{{ char_nums_obj.chargeTotalCount }}</span>
+						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.chargeTotalCount }}</span>
 						<span style="font-size: 12px">累计充电 (次)</span>
 					</div>
 				</div>
@@ -276,7 +276,14 @@ const handle_char_count = async () => {
 const getswapstatus = async () => {
 	var response = await getAPI(SysMonitorApi).apiGetSwapMonitorDataPost();
 	if (response.data.data.stateInfo.length > 0) {
-		bmsSwapSts.value = response.data.data.stateInfo[response.data.data.stateInfo.length - 1];
+		let array = response.data.data.stateInfo;
+		let reverse_array = array.reverse();
+		for (var i = 0; i < reverse_array.length; i++) {
+			if (reverse_array[i].status == 1) {
+				bmsSwapSts.value = reverse_array[i];
+				break;
+			}
+		}
 	}
 	// bmsSwapSts.value = response.data.data?.tboxInfo.bmsSwapSts;
 };

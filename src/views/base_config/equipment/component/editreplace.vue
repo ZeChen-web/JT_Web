@@ -45,6 +45,26 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="充电功率" prop="chargePower" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.chargePower" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="连接地址" prop="netAddr" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.netAddr" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="连接端口" prop="netPort" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.netPort" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="目的地址" prop="destAddr" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.destAddr" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
 				</el-row>
 			</el-form>
 			<template #footer>

@@ -22,13 +22,13 @@
   border: 1px solid #ccc;
 }
 .tops_content .electricity_status .block_spans {
-  width: 100px;
   line-height: 30px;
   border-radius: 7px;
   color: #fff;
   background: #24ebf1;
   text-align: center;
   margin-left: 8px;
+  padding: 5px;
 }
 .tops_content .electricity_status .bottom_status {
   margin-top: 10px;

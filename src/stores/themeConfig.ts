@@ -104,7 +104,7 @@ export const useThemeConfig = defineStore('themeConfig', {
 			// 是否开启水印
 			isWatermark: false,
 			// 水印文案
-			watermarkText: 'Exchange station',
+			watermarkText: '紫金',
 
 			/**
 			 * 其它设置
@@ -137,14 +137,14 @@ export const useThemeConfig = defineStore('themeConfig', {
 			 * 全局网站标题 / 副标题
 			 */
 			// 网站主标题（菜单导航、浏览器当前网页标题）
-			globalTitle: 'Exchange station',
+			globalTitle: '紫金',
 			// 网站副标题（登录页顶部文字）
-			globalViceTitle: 'Exchange station',
+			globalViceTitle: '紫金',
 			// 网站副标题（登录页顶部文字）
 			// globalViceTitleMsg: '站在巨人肩膀上的 .NET 通用权限开发框架',
-			globalViceTitleMsg: '焕能换电站',
+			globalViceTitleMsg: '紫金换电站',
 			// 版权和备案文字
-			// copyright: 'Copyright © 2021-2014 Exchange station All rights reserved.',
+			// copyright: 'Copyright © 2021-2014 紫金 All rights reserved.',
 			copyright: '----',
 			// 默认初始语言，可选值"<zh-cn|en|zh-tw>"，默认 zh-cn
 			globalI18n: 'zh-cn',

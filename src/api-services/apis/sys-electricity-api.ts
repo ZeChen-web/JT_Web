@@ -1,7 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Exchange station 通用权限开发平台
+ * 紫金 通用权限开发平台
  * 让 .NET 开发更简单、更通用、更流行。整合最新技术，模块插件式开发，前后端分离，开箱即用。<br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
  *
  * OpenAPI spec version: 1.0.0
@@ -32,8 +32,9 @@ export const SysElectricityApiAxiosParamCreator = function (configuration?: Conf
        * @param {*} [options] Override http request option.
        * @throws {RequiredError}
        */
-        apiGetElecMeterParamValueDataPost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/Ammeter/GetEnergyMeterRealTime`;
+        apiGetElecMeterParamValueDataPost: async (endTime: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/Ammeter/GetEnergyMeterRealTime?endTime={endTime}`
+                .replace(`{${"endTime"}}`, encodeURIComponent(String(endTime)))
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -124,8 +125,8 @@ export const SysElectricityApiFp = function (configuration?: Configuration) {
        * @param {*} [options] Override http request option.
        * @throws {RequiredError}
        */
-        async apiGetElecMeterParamValueDataPost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
-            const localVarAxiosArgs = await SysElectricityApiAxiosParamCreator(configuration).apiGetElecMeterParamValueDataPost(options);
+        async apiGetElecMeterParamValueDataPost(endTime: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysElectricityApiAxiosParamCreator(configuration).apiGetElecMeterParamValueDataPost(endTime, options);
 
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
@@ -158,8 +159,8 @@ export const SysElectricityApiFactory = function (configuration?: Configuration,
             * @param {*} [options] Override http request option.
             * @throws {RequiredError}
             */
-        async apiGetElecMeterParamValueDataPost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
-            return SysElectricityApiFp(configuration).apiGetElecMeterParamValueDataPost(options).then((request) => request(axios, basePath));
+        async apiGetElecMeterParamValueDataPost(endTime: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysElectricityApiFp(configuration).apiGetElecMeterParamValueDataPost(endTime, options).then((request) => request(axios, basePath));
         },
 
         /**
@@ -184,12 +185,14 @@ export class SysElectricityApi extends BaseAPI {
     /**
      * 
      * @summary 交流表信息 🔖
+  * @param {string} endTime
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysElectricityApi
      */
-    public async apiGetElecMeterParamValueDataPost(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
-        return SysElectricityApiFp(this.configuration).apiGetElecMeterParamValueDataPost(options).then((request) => request(this.axios, this.basePath));
+    public async apiGetElecMeterParamValueDataPost(endTime: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysElectricityApiFp(this.configuration).apiGetElecMeterParamValueDataPost(endTime, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

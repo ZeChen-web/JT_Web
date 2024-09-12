@@ -58,14 +58,22 @@
 				<el-table-column prop="stopSoc" label="充电结束soc" align="center" show-overflow-tooltip />
 				<el-table-column prop="chargeTimeCount" label="充电时长(分钟)" align="center" show-overflow-tooltip />
 				<el-table-column prop="elecCount" label="充电电量(kwh)" align="center" show-overflow-tooltip />
+				<el-table-column prop="acElecCount" label="交流电表量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column prop="startAcElec" label="充电开始交流表电量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column prop="stopAcElec" label="充电结束交流表电量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column prop="startDcElec" label="充电开始直流表电量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column prop="stopDcElec" label="充电结束直流表电量(kwh)" align="center" show-overflow-tooltip />
+				<el-table-column label="启动类型" align="center" show-overflow-tooltip width="120">
+					<template #default="scope">
+						<el-tag v-if="scope.row.startType === 0"> 站控自启 </el-tag>
+						<el-tag v-if="scope.row.startType === 1"> 站控手动启动 </el-tag>
+						<el-tag v-if="scope.row.startType === 2"> 充电机自启 </el-tag>
+					</template>
+				</el-table-column>
 				<el-table-column prop="stopReason" label="停止原因" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.stopReason === 0"> 满电自动停止 </el-tag>
-						<el-tag v-if="scope.row.stopReason === 1"> 人工停止 </el-tag>
+						<el-tag v-if="scope.row.stopReason === 1"> 人工停止 </el-tag>2
 					</template>
 				</el-table-column>
 				<el-table-column prop="sharpElecCount" label="尖时段电量" align="center" show-overflow-tooltip />
@@ -81,9 +89,9 @@
 					</template>
 				</el-table-column>
 
-				<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
+				<el-table-column label="操作" width="150" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0"> 上报云端 </el-button>
+						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" :disabled="scope.row.cmdStatus != 1 && scope.row.cloudReportStatus == 0"> 上报云端 </el-button>
 						<!-- <el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button> -->
 						<!-- <el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button> -->
 					</template>
@@ -92,13 +100,13 @@
 			<el-pagination
 				v-model:currentPage="state.tableParams.pageNum"
 				v-model:page-size="state.tableParams.pageSize"
-				:total="state.total"
+				:total="state.toTal"
 				:page-sizes="[10, 20, 50, 100]"
 				small
 				background
 				@size-change="handleSizeChange"
 				@current-change="handleCurrentChange"
-				layout="total, sizes, prev, pager, next, jumper"
+				layout="toTal, sizes, prev, pager, next, jumper"
 			/>
 		</el-card>
 
@@ -137,9 +145,9 @@ const state = reactive({
 		pageNum: 1,
 		pageSize: 10,
 	},
-	total: 0 as any,
+	toTal: 0 as any,
 	editTenantTitle: '',
-});
+});222
 
 onMounted(async () => {
 	handleQuery();
@@ -147,12 +155,12 @@ onMounted(async () => {
 
 // 查询操作
 const handleQuery = async () => {
-	state.loading = true;
+	state.loading = true;22
 	let params = Object.assign(state.queryParams, state.tableParams);
 	var res = await getAPI(SysChargingRealReaultApi).apiSwapOrderQueryPagePost(params);
 	// console.log(res,"zheshi res")
 	state.tenantData = res.data.data?.rows ?? [];
-	state.total = res.data.data?.toTal;
+	state.toTal = res.data.data?.toTal;
 	state.loading = false;
 };
 
@@ -163,7 +171,8 @@ const resetQuery = () => {
 };
 
 const handleExport = async () => {
-	let params = {};
+	// let params = {};
+	let params = Object.assign(state.queryParams, state.tableParams);
 	const response = await getAPI(SysChargingRealReaultApi).apiChargeOrderExportPost(params, { responseType: 'blob' });
 	// var fileName = getFileName(response.headers);
 	var fileName = '充电订单.xlsx';
@@ -190,7 +199,7 @@ const handleSizeChange = (val: number) => {
 
 // 改变页码序号
 const handleCurrentChange = (val: number) => {
-	state.tableParams.page = val;
+	state.tableParams.pageNum = val;
 	handleQuery();
 };
 //表格多选事件

@@ -18,7 +18,7 @@
             <span>度</span>
             <el-button style="background: #111997;">修改</el-button>
           </div> -->
-					<div style="margin-top: 20px">
+					<!-- <div style="margin-top: 20px">
 						<el-popconfirm title="确定要设置风机全部打开吗？" @confirm="ExhaustFanOn(1000)">
 							<template #reference>
 								<el-button style="margin: 0 10px" type="primary">打开</el-button>
@@ -29,7 +29,7 @@
 								<el-button style="margin: 0 10px" type="primary" class="down">关闭</el-button>
 							</template>
 						</el-popconfirm>
-					</div>
+					</div> -->
 				</div>
 			</el-col>
 		</el-row>
@@ -64,7 +64,7 @@ const ExhaustFanOn = async (cmd) => {
 	} else {
 		ElMessage.error('操作失败');
 	}
-	handleQuery()
+	handleQuery();
 	loading.value = false;
 };
 </script>

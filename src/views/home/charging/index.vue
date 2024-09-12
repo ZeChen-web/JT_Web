@@ -79,18 +79,21 @@
 			</el-col>
 			<el-col :span="19">
 				<div class="strategy_center">
-					<div class="infor_monitor">充电机信息监控</div>
-					<!--  -->
-					<!--  -->
-					<div class="strategy_soc">
-						<span></span>
-						<span>换电策略SOC</span>
-						<span>{{ ChooseSpace.swapSoc }}%</span>
-						<span></span>
-						<span>充电策略SOC</span>
-						<span>{{ ChooseSpace.chargeSoc }}%</span>
-						<div class="moving_charg" v-if="demo_loading">({{ checkchargbino }})号仓 --> ({{ moveruleForm.name }})号仓 移仓进行中...</div>
+					<div class="infor_monitor">
+						<div class="strategy_soc">
+							<span></span>
+							<span>换电策略SOC</span>
+							<span>{{ ChooseSpace.swapSoc }}%</span>
+							<span></span>
+							<span>充电策略SOC</span>
+							<span>{{ ChooseSpace.chargeSoc }}%</span>
+							<div class="moving_charg" v-if="demo_loading">({{ checkchargbino }})号仓 --> ({{ moveruleForm.name }})号仓 移仓进行中...</div>
+						</div>
+						<div>充电机信息监控</div>
 					</div>
+					<!--  -->
+					<!--  -->
+
 					<div class="center_table">
 						<div v-for="(item, index) in batter_list" :key="index">
 							<div class="tops_info">
@@ -107,9 +110,7 @@
 								</div>
 							</div>
 							<div class="tops_info btns">
-								<el-button size="small" type="warning" @click="handle_remove(item.no)" v-if="(item.chargeStatus == 2 || item.chargeStatus == 4) && item.exists == 1 && item.amtLock == 0"
-									>移仓</el-button
-								>
+								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.chargeStatus != 1 && item.exists == 1 && item.amtLock == 0">移仓</el-button>
 								<el-dropdown @command="handleCommand($event, item)">
 									<el-button type="primary">
 										操作<el-icon class="el-icon--right"><arrow-down /></el-icon>
@@ -136,31 +137,86 @@
 							</div>
 							<div class="info_bottom">
 								<div>
-									工作状态:
-									<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
-									<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
-									<el-tag v-if="item.chargeStatus == 2" type="danger">无电池</el-tag>
-									<el-tag v-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
-									<el-tag v-if="item.chargeStatus == 4" type="warning">充电完成</el-tag>
+									<span>工作状态:</span>
+									<span>
+										<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
+										<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
+										<el-tag v-if="item.chargeStatus == 2" type="danger">无电池</el-tag>
+										<el-tag v-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
+										<el-tag v-if="item.chargeStatus == 4" type="warning">充电完成</el-tag>
+									</span>
 								</div>
 								<div>
-									充电机连接状态:
-									<el-tag v-if="item.chargeConnectFlag" type="success">已连接</el-tag>
-									<el-tag v-else type="danger">未连接</el-tag>
+									<span> 充电机连接状态: </span>
+									<span>
+										<el-tag v-if="item.chargeConnectFlag" type="success">已连接</el-tag>
+										<el-tag v-else type="danger">未连接</el-tag>
+									</span>
 								</div>
-								<div>充电时间:{{ item.chargingTime }} (min)</div>
-								<div>剩余时间:{{ item.estimatedRemainingTime }} (min)</div>
-								<div>充电电量:{{ item.onceElectricCharge }}(kw.h)</div>
-								<div>需求电压:{{ item.bmsNeedVoltage }} (V)</div>
-								<div>需求电流:{{ item.bmsNeedCurrent }} (A)</div>
-								<div>电池电流:{{ item.totalCurrent }} (A)</div>
-								<div>电池最高温度:{{ item.cellTemperatureMax }} (°c)</div>
-								<div>电池最低温度:{{ item.cellTemperatureMin }} (°c)</div>
-								<div>功率:{{ (item.power / 1000).toFixed(2) }} (KW)</div>
 								<div>
-									是否鉴权:
-									<el-tag v-if="item.isAuthed" type="success">是</el-tag>
-									<el-tag v-else type="danger">否</el-tag>
+									<span>充电时间:</span>
+									<span>{{ item.chargingTime }} (min)</span>
+								</div>
+								<div>
+									<span>剩余时间:</span>
+									<span>{{ item.estimatedRemainingTime }} (min)</span>
+								</div>
+								<!-- <div>
+									<span>充电电量:</span>
+									<span>{{ item.onceElectricCharge }}(kw.h)</span>
+								</div> -->
+								<div>
+									<span>需求电压:</span>
+									<span>{{ item.bmsNeedVoltage }} (V)</span>
+								</div>
+								<div>
+									<span>需求电流:</span>
+									<span>{{ item.bmsNeedCurrent }} (A)</span>
+								</div>
+								<div>
+									<span>电池电流:</span>
+									<span>{{ item.totalCurrent }} (A)</span>
+								</div>
+								<div>
+									<span>电池最高温度:</span>
+
+									<span>{{ item.cellTemperatureMax }} (°c)</span>
+								</div>
+								<div>
+									<span>电池最低温度:</span>
+
+									<span>{{ item.cellTemperatureMin }} (°c)</span>
+								</div>
+								<div>
+									<span>充电口1温度:</span>
+
+									<span>{{ item.chargingInterfaceDetectionOneTemp }} (°c)</span>
+								</div>
+								<div>
+									<span>充电口2温度:</span>
+
+									<span>{{ item.chargingInterfaceDetectionTwoTemp }} (°c)</span>
+								</div>
+								<div>
+									<span>充电口3温度:</span>
+
+									<span>{{ item.chargingInterfaceDetectionTheTemp }} (°c)</span>
+								</div>
+								<div>
+									<span>充电口4温度:</span>
+
+									<span>{{ item.chargingInterfaceDetectionFourTemp }} (°c)</span>
+								</div>
+								<div>
+									<span> 功率:</span>
+									<span> {{ (item.power / 1000).toFixed(2) }} (KW) </span>
+								</div>
+								<div>
+									<span>是否鉴权:</span>
+									<span>
+										<el-tag v-if="item.isAuthed" type="success">是</el-tag>
+										<el-tag v-else type="danger">否</el-tag>
+									</span>
 								</div>
 							</div>
 						</div>
@@ -234,6 +290,7 @@ const movedialogVisible = ref(false);
 const dialogFormVisible_power = ref(false);
 const demo_loading = ref(false);
 const isshowing_charts = ref(false);
+const innerVisible = ref(false);
 const moveruleForm = ref({
 	name: undefined,
 });
@@ -404,8 +461,11 @@ const handle_chargeBin = async () => {
 	});
 	put_list.value = array_xiu;
 };
-
-const handle_remove = async (data) => {
+const ischargeStatus_dialog = ref(false);
+const handle_remove = async (data, chargeStatus) => {
+	if (chargeStatus == 0) {
+		ischargeStatus_dialog.value = true;
+	}
 	// alert('1');
 	handle_chargeBin();
 	checkchargbino.value = data;
@@ -464,27 +524,56 @@ const getapiUpdateCanSwapFlagGet = async (id, flag) => {
 const handlepusherror = async () => {};
 const handlepushlog = async () => {};
 const resetForm = async () => {
+	ischargeStatus_dialog.value = false;
 	movedialogVisible.value = false;
 	moveruleForm.value.name = undefined;
 };
 const submitForm = async () => {
 	moveruleFormref.value.validate(async (valid) => {
 		if (valid) {
-			movedialogVisible.value = false;
-			demo_loading.value = true;
-			let data = {
-				removeBinNo: checkchargbino.value,
-				putBinNo: moveruleForm.value.name,
-			};
-			// console.log(data, '数据');
-			const response = await getAPI(SysChargeMonitorApi).apiSetBatteryRelocationPost(data.removeBinNo, data.putBinNo);
-			if (response.data.isSuccess) {
-				ElMessage.success('操作成功');
+			if (ischargeStatus_dialog.value) {
+				ElMessageBox.confirm('当前充电机状态未知,是否确认移仓？', '警告', {
+					confirmButtonText: '确认',
+					cancelButtonText: '取消',
+					type: 'warning',
+				})
+					.then(async () => {
+						innerVisible.value = false;
+						movedialogVisible.value = false;
+						demo_loading.value = true;
+						let data = {
+							removeBinNo: checkchargbino.value,
+							putBinNo: moveruleForm.value.name,
+						};
+						const response = await getAPI(SysChargeMonitorApi).apiSetBatteryRelocationPost(data.removeBinNo, data.putBinNo);
+						if (response.data.isSuccess) {
+							ElMessage.success('操作成功');
+						} else {
+							ElMessage.error(response.data.msg);
+						}
+						demo_loading.value = false;
+						resetForm();
+					})
+					.catch(() => {
+						
+					});
 			} else {
-				ElMessage.error(response.data.msg);
+				innerVisible.value = false;
+				movedialogVisible.value = false;
+				demo_loading.value = true;
+				let data = {
+					removeBinNo: checkchargbino.value,
+					putBinNo: moveruleForm.value.name,
+				};
+				const response = await getAPI(SysChargeMonitorApi).apiSetBatteryRelocationPost(data.removeBinNo, data.putBinNo);
+				if (response.data.isSuccess) {
+					ElMessage.success('操作成功');
+				} else {
+					ElMessage.error(response.data.msg);
+				}
+				demo_loading.value = false;
+				resetForm();
 			}
-			demo_loading.value = false;
-			resetForm();
 		} else {
 			// console.log('error');
 			return false;
@@ -620,9 +709,13 @@ const handleCommand = (command, item) => {
 };
 
 const handle_power = async (row) => {
-	// console.log(row, 'row');
+	const response = await getAPI(SysChargeMonitorApi).apiSetBinInfoChargePowerGet(row.code);
+	if (response.data.isSuccess) {
+		form_power.value.power = response.data.data;
+	} else {
+		ElMessage.error(response.data.msg);
+	}
 	form_power.value.code = row.code;
-	form_power.value.power = row.power;
 	dialogFormVisible_power.value = true;
 };
 const form_power = ref({
@@ -666,6 +759,10 @@ const initEchartsResize = () => {
 // 	height: 48px;
 // }
 :deep(.el-dialog__title) {
+	color: #fff;
+	font-size: 12px;
+}
+:deep(.el-overlay-dialog .el-dialog__title) {
 	color: #fff;
 	font-size: 12px;
 }

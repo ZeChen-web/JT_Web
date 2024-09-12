@@ -35,8 +35,8 @@ export const SysComStateStartInfoApiAxiosParamCreator = function (configuration?
         * @param {*} [options] Override http request option.
         * @throws {RequiredError}
         */
-        apiSwapOrderQueryPagePost: async (body?: PageReplaceLogInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/ChargeOrder/QueryPage`;
+        apiGetPageManualOperationRecord: async (body?: PageReplaceLogInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/ManualOperationRecord/GetPageManualOperationRecord`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -229,8 +229,8 @@ export const SysComStateStartInfoApiFp = function (configuration?: Configuration
         * @param {*} [options] Override http request option.
         * @throws {RequiredError}
         */
-        async apiSwapOrderQueryPagePost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
-            const localVarAxiosArgs = await SysComStateStartInfoApiAxiosParamCreator(configuration).apiSwapOrderQueryPagePost(body, options);
+        async apiGetPageManualOperationRecord(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysComStateStartInfoApiAxiosParamCreator(configuration).apiGetPageManualOperationRecord(body, options);
             const second_url = 'http://192.168.2.3:5034'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
@@ -298,8 +298,8 @@ export const SysComStateStartInfoApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSwapOrderQueryPagePost(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
-            return SysComStateStartInfoApiFp(configuration).apiSwapOrderQueryPagePost(body, options).then((request) => request(axios, basePath));
+        async apiGetPageManualOperationRecord(body?: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysComStateStartInfoApiFp(configuration).apiGetPageManualOperationRecord(body, options).then((request) => request(axios, basePath));
         },
 
         /**
@@ -351,8 +351,8 @@ export class SysComStateStartInfoApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysComStateStartInfoApi
      */
-    public async apiSwapOrderQueryPagePost(body: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
-        return SysComStateStartInfoApiFp(this.configuration).apiSwapOrderQueryPagePost(body, options).then((request) => request(this.axios, this.basePath));
+    public async apiGetPageManualOperationRecord(body: PageReplaceLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysComStateStartInfoApiFp(this.configuration).apiGetPageManualOperationRecord(body, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
