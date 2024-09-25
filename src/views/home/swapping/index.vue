@@ -170,10 +170,11 @@
 						<div class="bleth_status">
 							<div>
 								<div class="content_status">
-									<span>云站连接状态</span>
-									<div class="public_flex">
-										<span :class="cloudIsConnected ? 'blue_tooth_class' : ''">连接</span>
-										<span :class="cloudIsConnected == false ? 'blue_tooth_class' : ''">断开</span>
+									<span>遥本控状态</span>
+									<div class="public_flex fouth_south">
+										<span :class="modelState == 1010 ? 'blue_tooth_class' : ''">远程控制</span>
+										<span :class="modelState == 1000 ? 'blue_tooth_class' : ''">本地控制</span>
+										<span :class="modelState == 0 ? 'blue_tooth_class' : ''">无效</span>
 									</div>
 								</div>
 							</div>
@@ -188,42 +189,6 @@
 									</div>
 								</div>
 							</div>
-						</div>
-
-						<!-- <div class="bleth_status">
-							<div>
-								<div class="content_status">
-									<span>车辆档位</span>
-									<div class="public_flex fouth_south">
-										<span :class="gear < 0 ? 'blue_tooth_class' : ''">倒档</span>
-										<span :class="gear == 0 ? 'blue_tooth_class' : ''">空档</span>
-										<span :class="gear > 0 ? 'blue_tooth_class' : ''">前进</span>
-									</div>
-								</div>
-							</div>
-							<div>
-								<div class="content_status">
-									<span>刹车状态</span>
-									<div class="public_flex fouth_south">
-										<span :class="break_status == 0 ? 'blue_tooth_class' : ''">未拉手刹</span>
-										<span :class="break_status == 1 ? 'blue_tooth_class' : ''">已拉手刹</span>
-									</div>
-								</div>
-							</div>
-						</div> -->
-
-						<div class="bleth_status">
-							<div>
-								<div class="content_status">
-									<span>遥本控状态</span>
-									<div class="public_flex fouth_south">
-										<span :class="modelState == 1010 ? 'blue_tooth_class' : ''">远程控制</span>
-										<span :class="modelState == 1000 ? 'blue_tooth_class' : ''">本地控制</span>
-										<span :class="modelState == 0 ? 'blue_tooth_class' : ''">无效</span>
-									</div>
-								</div>
-							</div>
-							<div></div>
 						</div>
 
 						<div class="batter_nums">

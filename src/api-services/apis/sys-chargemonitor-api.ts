@@ -1051,7 +1051,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSendPowerRegulationGet(code: string, power: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSendPowerRegulationGet(code, power, options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1099,7 +1099,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         */
         async apiGetChargerCodeListGET(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetChargerCodeListGET(options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1130,7 +1130,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSetStartChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSetStartChargeByBinNoGet(binNo, options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1146,7 +1146,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSetStopChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSetStopChargeByBinNoGet(binNo, options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1162,7 +1162,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiDistributeElecPriceForChargeGet(ceid: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiDistributeElecPriceForChargeGet(ceid, options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1178,7 +1178,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiChargerSendAuthGet(code: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiChargerSendAuthGet(code, options);
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1195,7 +1195,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiGetBattPerStatusCountGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetBattPerStatusCountGet(options);
 
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1212,7 +1212,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiBatteryStatusInfoGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiBatteryStatusInfoGet(options);
 
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1229,7 +1229,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiGetChargMonitorChargBinData(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetChargMonitorChargBinData(options);
 
-            const second_url = 'http://localhost:5035'
+            const second_url = 'http://192.168.2.7:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
