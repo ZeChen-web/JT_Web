@@ -1,13 +1,13 @@
 <template>
 	<div class="content">
 		<div class="title_tops">
-			<img src="../../../assets/imgs/充电顶部框.png" class="top_kuang" />
+			<img src="../../../assets/imgs/充电顶部框_dark.png" class="top_kuang" />
 			<div class="left_imgs_posi">
-				<span></span>
+				<span>充电数据监控大屏</span>
 				<span style="font-family: UnidreamLED">Charging date monItoring screen</span>
 			</div>
 		</div>
-		<el-row :gutter="15" class="bot_main">
+		<el-row :gutter="10" class="bot_main">
 			<el-col :span="5">
 				<div class="left_hinge">
 					<div>
@@ -15,58 +15,34 @@
 							<i class="el-icon-s-flag"></i>
 							关键数据 / KEY DATA
 						</div>
+						<dv-decoration3 style="width: 250px; height: 25px" />
 
-						<div class="interval_line"></div>
+						<!-- <div class="interval_line"></div> -->
 						<!--  -->
 						<div class="batter_dates">
-							<div>
-								<div class="allow_big">
-									<div>
-										<span></span>
-										<span class="numbers_family">{{ char_nums_obj.chargeTotalCount }}</span>
-									</div>
-									<span>累计充电次数</span>
+							<div class="allow_infos">
+								<div>
+									<el-statistic title="累计充电 (次)" :value="char_nums_obj.chargeTotalCount" value-style="color: #03f7f9">
+										<template #suffix>
+											<el-icon style="vertical-align: -0.125em; color: #03f7f9">
+												<ChatLineRound />
+											</el-icon>
+										</template>
+									</el-statistic>
 								</div>
-								<div class="allow_big">
-									<div>
-										<span></span>
-										<span class="numbers_family">{{ char_nums_obj.chargeTodayCount }}</span>
-									</div>
-									<span>今日充电次数</span>
-								</div>
-							</div>
-							<div>
-								<div class="allow_big">
-									<div>
-										<span></span>
-										<span class="numbers_family">{{ batter_status.btyTotalCount }}</span>
-									</div>
-									<span>站内总电池数</span>
-								</div>
-								<div class="allow_big">
-									<div>
-										<span></span>
-										<span class="numbers_family">{{ batter_status.canSwapCount }}</span>
-									</div>
-									<span>可用电池数</span>
+								<div>
+									<el-statistic title="今日充电 (次)" :value="char_nums_obj.chargeTodayCount" value-style="color: rgb(231 221 168)">
+										<template #suffix>
+											<el-icon style="vertical-align: -0.125em; color: rgb(231 221 168)">
+												<Tickets />
+											</el-icon>
+										</template>
+									</el-statistic>
 								</div>
 							</div>
-							<div>
-								<div class="allow_big">
-									<div>
-										<span></span>
-										<span class="numbers_family">{{ batter_status.chargingCount }}</span>
-									</div>
-									<span>正在充电电池数</span>
-								</div>
-								<div class="allow_big">
-									<!-- <div>
-										<span></span>
-										<span>当前充电总功率</span>
-									</div>
-									<span>单位KW</span>
-									<span class="numbers_family">{{ (all_powers / 1000).toFixed(2) }}</span> -->
-								</div>
+							<div class="echarts_battery" id="echarts_battery" ref="homeLineRef_THREE">
+								<!-- <dv-conical-column-chart :config="conical_config" style="width: 100%; height: 100%" /> -->
+								<!-- <dv-capsule-chart :config="conical_config" style="width: 100%; height: 100%" /> -->
 							</div>
 						</div>
 					</div>
@@ -87,7 +63,7 @@
 							<span></span>
 							<span>充电策略SOC</span>
 							<span>{{ ChooseSpace.chargeSoc }}%</span>
-							<div class="moving_charg" v-if="demo_loading">({{ checkchargbino }})号仓 --> ({{ moveruleForm.name }})号仓 移仓进行中...</div>
+							<div class="moving_charg" v-if="demo_loading">({{ checkchargbino }})号仓 --> ({{ moveruleForm.name }})号仓 移库进行中...</div>
 						</div>
 						<div>充电机信息监控</div>
 					</div>
@@ -99,7 +75,7 @@
 							<div class="tops_info">
 								<div style="flex-direction: column">
 									<div class="title">
-										{{ index + 1 }}号仓
+										{{ item.name }}
 										<el-tag v-if="item.exists == 1" type="success">在位</el-tag>
 										<el-tag v-if="item.exists == 0" type="danger">不在位</el-tag>
 									</div>
@@ -110,7 +86,7 @@
 								</div>
 							</div>
 							<div class="tops_info btns">
-								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.chargeStatus != 1 && item.exists == 1 && item.amtLock == 0">移仓</el-button>
+								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.chargeStatus != 1 && item.exists == 1 && item.amtLock == 0">移库</el-button>
 								<el-dropdown @command="handleCommand($event, item)">
 									<el-button type="primary">
 										操作<el-icon class="el-icon--right"><arrow-down /></el-icon>
@@ -120,20 +96,12 @@
 											<el-dropdown-item command="a" v-if="item.chargeStatus != 1">充电启动</el-dropdown-item>
 											<el-dropdown-item command="b" v-if="item.chargeStatus != 1">功率设置</el-dropdown-item>
 											<el-dropdown-item command="c">充电停止</el-dropdown-item>
+											<el-dropdown-item command="f">辅源开</el-dropdown-item>
+											<el-dropdown-item command="e">辅源关</el-dropdown-item>
+											<!-- <el-dropdown-item command="d">详细信息</el-dropdown-item> -->
 										</el-dropdown-menu>
 									</template>
 								</el-dropdown>
-								<!-- <el-popconfirm title="确定要设置启动吗？" @confirm="getSWAPMONITORING_CHARGESTART(item.no)">
-									<template #reference>
-										<el-button size="small" type="success">充电启动</el-button>
-									</template>
-								</el-popconfirm>
-								<el-button size="small" type="info" @click="handle_power(item)">功率设置</el-button>
-								<el-popconfirm title="确定要设置停止吗？" @confirm="getSWAPMONITORING_CHARGESTOP(item.no)">
-									<template #reference>
-										<el-button size="small" type="danger">充电停止</el-button>
-									</template>
-								</el-popconfirm> -->
 							</div>
 							<div class="info_bottom">
 								<div>
@@ -147,7 +115,7 @@
 									</span>
 								</div>
 								<div>
-									<span> 充电机连接状态: </span>
+									<span> 充电机状态: </span>
 									<span>
 										<el-tag v-if="item.chargeConnectFlag" type="success">已连接</el-tag>
 										<el-tag v-else type="danger">未连接</el-tag>
@@ -161,10 +129,6 @@
 									<span>剩余时间:</span>
 									<span>{{ item.estimatedRemainingTime }} (min)</span>
 								</div>
-								<!-- <div>
-									<span>充电电量:</span>
-									<span>{{ item.onceElectricCharge }}(kw.h)</span>
-								</div> -->
 								<div>
 									<span>需求电压:</span>
 									<span>{{ item.bmsNeedVoltage }} (V)</span>
@@ -178,45 +142,8 @@
 									<span>{{ item.totalCurrent }} (A)</span>
 								</div>
 								<div>
-									<span>电池最高温度:</span>
-
-									<span>{{ item.cellTemperatureMax }} (°c)</span>
-								</div>
-								<div>
-									<span>电池最低温度:</span>
-
-									<span>{{ item.cellTemperatureMin }} (°c)</span>
-								</div>
-								<div>
-									<span>充电口1温度:</span>
-
-									<span>{{ item.chargingInterfaceDetectionOneTemp }} (°c)</span>
-								</div>
-								<div>
-									<span>充电口2温度:</span>
-
-									<span>{{ item.chargingInterfaceDetectionTwoTemp }} (°c)</span>
-								</div>
-								<div>
-									<span>充电口3温度:</span>
-
-									<span>{{ item.chargingInterfaceDetectionTheTemp }} (°c)</span>
-								</div>
-								<div>
-									<span>充电口4温度:</span>
-
-									<span>{{ item.chargingInterfaceDetectionFourTemp }} (°c)</span>
-								</div>
-								<div>
 									<span> 功率:</span>
 									<span> {{ (item.power / 1000).toFixed(2) }} (KW) </span>
-								</div>
-								<div>
-									<span>是否鉴权:</span>
-									<span>
-										<el-tag v-if="item.isAuthed" type="success">是</el-tag>
-										<el-tag v-else type="danger">否</el-tag>
-									</span>
 								</div>
 							</div>
 						</div>
@@ -224,7 +151,7 @@
 				</div>
 			</el-col>
 		</el-row>
-		<el-dialog title="移仓选择" v-model="movedialogVisible" width="20%">
+		<el-dialog title="移库选择" v-model="movedialogVisible" width="20%">
 			<div>
 				<el-form :model="moveruleForm" ref="moveruleFormref">
 					<el-form-item label="选择移动到的仓位" prop="name" :rules="[{ required: true, message: '不能为空', trigger: 'change' }]">
@@ -236,8 +163,8 @@
 			</div>
 			<template #footer>
 				<div class="dialog-footer">
-					<el-button @click="resetForm">取 消</el-button>
-					<el-button type="primary" @click="submitForm()">确 定</el-button>
+					<el-button @click="resetForm">取消</el-button>
+					<el-button type="primary" @click="submitForm()">确认</el-button>
 				</div>
 			</template>
 		</el-dialog>
@@ -245,7 +172,7 @@
 		<el-dialog v-model="dialogFormVisible_power" title="设置充电机功率" width="500">
 			<el-form :model="form_power" ref="ruleFormRef_power">
 				<el-form-item label="充电机功率(KW)" prop="power" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
-					<el-input-number v-model="form_power.power" :min="1" :max="280" />
+					<el-input-number v-model="form_power.power" :min="1" :max="380" />
 				</el-form-item>
 			</el-form>
 			<template #footer>
@@ -255,10 +182,12 @@
 				</div>
 			</template>
 		</el-dialog>
+		<!-- <batterymean ref="batterymeanRef"></batterymean> -->
 	</div>
 </template>
 
 <script setup>
+import { ChatLineRound, Tickets } from '@element-plus/icons-vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysChargeMonitorApi, SysSystemBaseconfigApi } from '/@/api-services/api';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -266,6 +195,12 @@ import { storeToRefs } from 'pinia';
 import { useTagsViewRoutes } from '/@/stores/tagsViewRoutes';
 import battery from './components/battery.vue';
 import { ArrowDown } from '@element-plus/icons-vue';
+import { useRouter } from 'vue-router';
+
+// import { useI18n } from 'vue-i18n';
+// const { t } = useI18n();
+const router = useRouter();
+
 const storesTagsViewRoutes = useTagsViewRoutes();
 
 const { isTagsViewCurrenFull } = storeToRefs(storesTagsViewRoutes);
@@ -276,6 +211,27 @@ import * as echarts from 'echarts';
 const char_nums_obj = ref({
 	chargeTotalCount: 0,
 	chargeTodayCount: 0,
+});
+const conical_config = ref({
+	data: [
+		{
+			name: '站内总电池',
+			value: '8',
+		},
+		{
+			name: '可用电池',
+			value: '6',
+		},
+		{
+			name: '正在充电电池',
+			value: '2',
+		},
+	],
+	// img: [battery_one, battery_two, battery_three],
+	showValue: true,
+	colors: ['#e062ae', '#fb7293', '#e690d1'],
+	unit: '数量',
+	labelNum: 8,
 });
 const moveruleFormref = ref(null);
 const all_powers = ref(0);
@@ -296,6 +252,7 @@ const moveruleForm = ref({
 });
 const homeLineRef = ref(null);
 const homeLineRef_EQM = ref(null);
+const homeLineRef_THREE = ref(null);
 const batter_status = ref({
 	btyTotalCount: 0,
 	canSwapCount: 0,
@@ -366,6 +323,13 @@ watch(
 		initEchartsResizeFun();
 	}
 );
+
+const batterymeanRef = ref(null);
+
+const handle_mean_charg = (data) => {
+	// batterymeanRef.value.openDialog(data)
+	router.push({ path: '/dashboard/charging/component/drawer', query: data });
+};
 const handle_getsoc = async () => {
 	const response = await getAPI(SysSystemBaseconfigApi).apiBaseSetStationConfigInfoPost();
 	ChooseSpace.value = response.data?.data;
@@ -401,6 +365,12 @@ const handle_charge = async () => {
 const handle_BatteryStatusInfo = async () => {
 	const response = await getAPI(SysChargeMonitorApi).apiBatteryStatusInfoGet();
 	batter_status.value = response.data?.data;
+	// conical_config.value.data[0].value = batter_status.value.btyTotalCount;
+	// conical_config.value.data[1].value = batter_status.value.canSwapCount;
+	// conical_config.value.data[2].value = batter_status.value.chargingCount;
+	nextTick(() => {
+		initLineChart_Three();
+	});
 };
 
 const handle_char_count = async () => {
@@ -476,7 +446,7 @@ const dele_handle = async (data) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 const dele_handle_able = async (data) => {
@@ -484,7 +454,7 @@ const dele_handle_able = async (data) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 const getSWAPMONITORING_CHARGESTART = async (data) => {
@@ -492,7 +462,7 @@ const getSWAPMONITORING_CHARGESTART = async (data) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 const getSWAPMONITORING_CHARGESTOP = async (data) => {
@@ -500,7 +470,7 @@ const getSWAPMONITORING_CHARGESTOP = async (data) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 const getUpdateCanChargeFlagGet = async (id, flag) => {
@@ -508,7 +478,7 @@ const getUpdateCanChargeFlagGet = async (id, flag) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 
@@ -517,7 +487,7 @@ const getapiUpdateCanSwapFlagGet = async (id, flag) => {
 	if (response.data.isSuccess) {
 		ElMessage.success('操作成功');
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 };
 
@@ -532,7 +502,7 @@ const submitForm = async () => {
 	moveruleFormref.value.validate(async (valid) => {
 		if (valid) {
 			if (ischargeStatus_dialog.value) {
-				ElMessageBox.confirm('当前充电机状态未知,是否确认移仓？', '警告', {
+				ElMessageBox.confirm('当前充电机状态未知,是否确认移库?', 'error', {
 					confirmButtonText: '确认',
 					cancelButtonText: '取消',
 					type: 'warning',
@@ -549,14 +519,12 @@ const submitForm = async () => {
 						if (response.data.isSuccess) {
 							ElMessage.success('操作成功');
 						} else {
-							ElMessage.error(response.data.msg);
+							ElMessage.error('操作失败');
 						}
 						demo_loading.value = false;
 						resetForm();
 					})
-					.catch(() => {
-						
-					});
+					.catch(() => {});
 			} else {
 				innerVisible.value = false;
 				movedialogVisible.value = false;
@@ -569,7 +537,7 @@ const submitForm = async () => {
 				if (response.data.isSuccess) {
 					ElMessage.success('操作成功');
 				} else {
-					ElMessage.error(response.data.msg);
+					ElMessage.error('操作失败');
 				}
 				demo_loading.value = false;
 				resetForm();
@@ -583,6 +551,7 @@ const submitForm = async () => {
 const state_chart = ref({
 	homeChartOne: null,
 	homeChartTwo: null,
+	homeChartThree: null,
 	myCharts: [],
 	theme: '',
 });
@@ -594,7 +563,7 @@ const initLineChart = () => {
 		title: {
 			text: '整站七天内直流电能数据',
 			x: 'left',
-			textStyle: { fontSize: '15', color: '#303133' },
+			textStyle: { fontSize: '15', color: '#ffffff' },
 		},
 		grid: { top: 70, right: 20, bottom: 30, left: 30 },
 		tooltip: {
@@ -608,7 +577,7 @@ const initLineChart = () => {
 			{
 				type: 'value',
 				name: '(kwh)',
-				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#f5f5f5' } },
+				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#ffffff' } },
 			},
 		],
 		series: [
@@ -619,12 +588,12 @@ const initLineChart = () => {
 				symbol: 'circle',
 				smooth: true,
 				data: seven_y_data_emeterEnergy.value,
-				lineStyle: { color: '#fe9a8b' },
-				itemStyle: { color: '#fe9a8b', borderColor: '#fe9a8b' },
+				lineStyle: { color: '#ffffff' },
+				itemStyle: { color: '#ffffff', borderColor: '#ffffff' },
 				areaStyle: {
 					color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-						{ offset: 0, color: '#fe9a8bb3' },
-						{ offset: 1, color: '#fe9a8b03' },
+						{ offset: 0, color: '#ffffff' },
+						{ offset: 1, color: '#ffffff' },
 					]),
 				},
 			},
@@ -641,7 +610,7 @@ const initLineChart_EQM = () => {
 		title: {
 			text: '整站七天内交流电能数据',
 			x: 'left',
-			textStyle: { fontSize: '15', color: '#303133' },
+			textStyle: { fontSize: '15', color: '#ffffff' },
 		},
 		grid: { top: 70, right: 20, bottom: 30, left: 30 },
 		tooltip: {
@@ -655,7 +624,7 @@ const initLineChart_EQM = () => {
 			{
 				type: 'value',
 				name: '(kwh)',
-				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#f5f5f5' } },
+				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#ffffff' } },
 			},
 		],
 		series: [
@@ -666,12 +635,12 @@ const initLineChart_EQM = () => {
 				symbol: 'circle',
 				smooth: true,
 				data: seven_y_data_emeterEnergyChange.value,
-				lineStyle: { color: '#fe9a8b' },
-				itemStyle: { color: '#fe9a8b', borderColor: '#fe9a8b' },
+				lineStyle: { color: '#ffffff' },
+				itemStyle: { color: '#ffffff', borderColor: '#ffffff' },
 				areaStyle: {
 					color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-						{ offset: 0, color: '#fe9a8bb3' },
-						{ offset: 1, color: '#fe9a8b03' },
+						{ offset: 0, color: '#ffffff' },
+						{ offset: 1, color: '#ffffff' },
 					]),
 				},
 			},
@@ -679,6 +648,88 @@ const initLineChart_EQM = () => {
 	};
 	state_chart.value.homeChartTwo.setOption(option_EQM);
 	state_chart.value.myCharts.push(state_chart.value.homeChartTwo);
+};
+
+const initLineChart_Three = () => {
+	state_chart.value.homeChartThree = markRaw(echarts.init(homeLineRef_THREE.value, state_chart.value.theme));
+	const option_EQM = {
+		title: {
+			text: '电池数量统计',
+			textStyle: {
+				color: '#fff',
+				fontSize: 14,
+			},
+		},
+		grid: {
+			left: '3%',
+			right: '4%',
+			bottom: '3%',
+			containLabel: true,
+		},
+		xAxis: {
+			type: 'category',
+			data: ['总电池', '可用电池', '正在充电'],
+			axisLabel: {
+				show: true,
+				textStyle: {
+					color: '#fff',
+					fontSize: 12,
+				},
+			},
+		},
+		yAxis: {
+			type: 'value',
+			axisLabel: {
+				show: true,
+				textStyle: {
+					color: '#fff',
+					fontSize: 12,
+				},
+			},
+		},
+		series: [
+			{
+				data: [
+					{
+						value: batter_status.value.btyTotalCount,
+						itemStyle: {
+							color: '#7acaec',
+						},
+						label: {
+							show: true,
+							position: 'inside',
+							color: '#fff',
+						},
+					},
+					{
+						value: batter_status.value.canSwapCount,
+						itemStyle: {
+							color: '#13ce66',
+						},
+						label: {
+							show: true,
+							position: 'inside',
+							color: '#fff',
+						},
+					},
+					{
+						value: batter_status.value.chargingCount,
+						itemStyle: {
+							color: '#e2a84e',
+						},
+						label: {
+							show: true,
+							position: 'inside',
+							color: '#fff',
+						},
+					},
+				],
+				type: 'bar',
+			},
+		],
+	};
+	state_chart.value.homeChartThree.setOption(option_EQM);
+	state_chart.value.myCharts.push(state_chart.value.homeChartThree);
 };
 
 // 批量设置 echarts resize
@@ -705,6 +756,15 @@ const handleCommand = (command, item) => {
 		case 'c':
 			getSWAPMONITORING_CHARGESTOP(item.no);
 			break;
+		case 'd':
+			handle_mean_charg(item);
+			break;
+		case 'e':
+			handle_SendAuxiliaryPower(item, 0);
+			break;
+		case 'f':
+			handle_SendAuxiliaryPower(item, 1);
+			break;
 	}
 };
 
@@ -713,7 +773,7 @@ const handle_power = async (row) => {
 	if (response.data.isSuccess) {
 		form_power.value.power = response.data.data;
 	} else {
-		ElMessage.error(response.data.msg);
+		ElMessage.error('操作失败');
 	}
 	form_power.value.code = row.code;
 	dialogFormVisible_power.value = true;
@@ -728,6 +788,15 @@ const reset_dialog_power = async () => {
 	dialogFormVisible_power.value = false;
 };
 
+const handle_SendAuxiliaryPower = async (item, type) => {
+	const response = await getAPI(SysChargeMonitorApi).apiSendAuxiliaryPowerGet(item.no, type);
+	if (response.data.isSuccess) {
+		ElMessage.success('操作成功');
+	} else {
+		ElMessage.error('操作失败');
+	}
+};
+
 const ruleFormRef_power = ref(null);
 
 const submit_dialog_power = async () => {
@@ -737,7 +806,7 @@ const submit_dialog_power = async () => {
 		if (response.data.isSuccess) {
 			ElMessage.success('操作成功');
 		} else {
-			ElMessage.error(response.data.msg);
+			ElMessage.error('操作失败');
 		}
 		reset_dialog_power();
 	});
@@ -769,5 +838,8 @@ const initEchartsResize = () => {
 :deep(.el-carousel__container) {
 	height: 100% !important;
 	// background: skyblue;
+}
+:deep(.el-statistic__head) {
+	color: #fff;
 }
 </style>

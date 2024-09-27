@@ -102,49 +102,7 @@
 			</el-col>
 		</el-row>
 		<el-row :gutter="20" style="margin-top: 20px">
-			<!-- <el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>充电运营模式</span>
-						</div>
-					</template>
-					<div class="form-item">
-						<label class="label">充电运营模式:</label>
-						<el-radio-group v-model="ChooseSpace.autoChargeEnabled">
-							<el-radio :value="1">自动充电</el-radio>
-							<el-radio :value="0">手动充电</el-radio>
-						</el-radio-group>
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置充电运营模式吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col> -->
-			<!-- <el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>选包策略： 充电结束时间大于</span>
-						</div>
-					</template>
-					<div class="form-item" style="margin-bottom: 14px">
-						<label class="label">分钟:</label>
-						<el-input-number v-model="ChooseSpace.swapFinishChargeTime" />
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置选包策略吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col> -->
+			
 			<el-col :span="12">
 				<el-card>
 					<template #header>
@@ -161,6 +119,29 @@
 					</div>
 					<div style="margin-top: 10px">
 						<el-popconfirm title="确定要设置运营模式吗？" @confirm="SetChooseSpace">
+							<template #reference>
+								<el-button type="primary" style="margin-left: 10px">保存</el-button>
+							</template>
+						</el-popconfirm>
+					</div>
+				</el-card>
+			</el-col>
+			<el-col :span="12">
+				<el-card>
+					<template #header>
+						<div class="card-header">
+							<span>是否验证电池编码</span>
+						</div>
+					</template>
+					<div class="form-item">
+						<label class="label"> 验证电池编码:</label>
+						<el-radio-group v-model="ChooseSpace.checkBattery">
+							<el-radio :value="true">是</el-radio>
+							<el-radio :value="false">否</el-radio>
+						</el-radio-group>
+					</div>
+					<div style="margin-top: 10px">
+						<el-popconfirm title="确定要设置验证电池编码吗？" @confirm="SetChooseSpace">
 							<template #reference>
 								<el-button type="primary" style="margin-left: 10px">保存</el-button>
 							</template>
@@ -368,6 +349,7 @@ const ChooseSpace = ref({
 	oid: 0,
 	swapFinishChargeTime: null,
 	stationStatus: null,
+	checkBattery: false
 });
 const fElecType_list = ref([
 	{

@@ -18,7 +18,7 @@
     .top_kuang {
         width: 100%;
         height: 80px;
-        filter: drop-shadow(2px 2px 2px #ccc);
+        // filter: drop-shadow(2px 2px 2px #ccc);
     }
 
     .left_imgs_posi {
@@ -34,8 +34,13 @@
         span:first-child {
             width: 270px;
             height: 40px;
-            background: url('../../../assets/imgs/充电数据监控大屏.png')no-repeat center;
-            background-size: 100% 100%;
+            font-size: 30px;
+            font-weight: bold;
+            background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: emoji;
+            font-style: italic;
         }
 
         span:last-child {
@@ -50,8 +55,8 @@
 
 .bot_main {
     // margin-top: 10px;
-    height: calc(100% - 60px);
-    padding: 10px 0;
+    height: calc(100% - 80px);
+    padding: 10px 0 0 0;
     box-sizing: border-box;
 
     .el-col {
@@ -68,9 +73,10 @@
         flex-direction: column;
 
         >div {
-            background: #fff;
-            box-shadow: 2px 2px 2px #ccc;
+            background: #28353f;
+            // box-shadow: 2px 2px 2px #ccc;
             border-radius: 5px;
+            color: #fff;
         }
 
         >div:first-child {
@@ -115,54 +121,35 @@
         .batter_dates {
             margin-top: 10px;
             flex: 1;
-            // background: #1c3dc2;
-            display: flex;
-            flex-direction: column;
 
-            >div {
-                flex: 1;
-                padding: 5px;
-                box-sizing: border-box;
+            // display: flex;
+            .allow_infos {
                 display: flex;
 
                 >div {
                     flex: 1;
-                    height: 100%;
-                }
-
-                .allow_big {
+                    margin: 0 5px;
+                    height: 80px;
+                    background: url('../../../assets/imgs/sort_three.png')no-repeat center;
+                    background-size: 100% 100%;
                     display: flex;
-                    flex-direction: column;
-                    align-items: start;
-                    justify-content: space-evenly;
+                    align-items: center;
+                    justify-content: center;
+                }
 
-                    >div {
-                        display: flex;
-                        align-items: center;
-
-                        span:first-child {
-                            width: 10px;
-                            height: 10px;
-                            border: 1px solid #1c3dc2;
-                        }
-
-                        span:last-child {
-                            margin-left: 5px;
-                            font-size: 14px;
-                        }
-                    }
-
-                    >span {
-                        margin-left: 15px;
-                    }
-
+                >div:last-child {
+                    background: url('../../../assets/imgs/sort_two.png')no-repeat center;
+                    background-size: 100% 100%;
                 }
             }
 
-            >div:nth-child(1),
-            >div:nth-child(2) {
-                border-bottom: 1px solid #ccc;
+            .echarts_battery {
+                margin-top: 10px;
+                height: calc(100% - 90px);
+                padding: 10px;
+                box-sizing: border-box;
             }
+
         }
 
         .batter_charts {
@@ -179,10 +166,10 @@
     }
 
     .hinge_topsdates {
-        height: 35px;
-        background: #1c3dc2;
-        border-radius: 5px;
-        padding-left: 10px;
+        // height: 35px;
+        // background: #1c3dc2;
+        // border-radius: 5px;
+        padding-left: 5px;
         font-size: 12px;
         display: flex;
         align-items: center;
@@ -195,8 +182,8 @@
     }
 
     .strategy_center {
-        background: #fff;
-        box-shadow: 2px 2px 2px #ccc;
+        background: #28353f;
+        // box-shadow: 2px 2px 2px #ccc;
         border-radius: 5px;
         padding: 5px 10px 5px 10px;
         box-sizing: border-box;
@@ -293,7 +280,7 @@
                 // font-family: UnidreamLED;
                 font-size: 25px;
                 font-weight: bold;
-                color: black;
+                color: #fff;
                 letter-spacing: 2px;
             }
 
@@ -341,27 +328,30 @@
                 }
             }
         }
-
+        .center_table::-webkit-scrollbar {
+            display: none;
+        }
         .center_table {
-            margin-top: 10px;
             flex: 1;
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
+            justify-content: space-evenly;
+            padding-bottom: 5px;
+            box-sizing: border-box;
             overflow: hidden;
             overflow-y: scroll;
-
             >div {
                 width: 24%;
-                height: 30%;
-                background: #edeef0;
+                height: 49%;
+                background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+                // background: #edeef0;
                 // border: 2px solid #ccc;
                 border-radius: 8px;
                 padding: 10px 10px;
                 box-sizing: border-box;
                 font-size: 12px;
-                color: #000;
-                margin-bottom: 10px;
+                color: #fff;
+                margin: 5px;
 
                 .title {
                     font-size: 18px;
@@ -420,6 +410,8 @@
                         width: 60%;
                         text-align: start;
                         white-space: nowrap;
+                        // overflow: hidden;
+                        // text-overflow: ellipsis;
                     }
 
                     >span:last-child {

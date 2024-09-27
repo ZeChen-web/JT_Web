@@ -66,7 +66,8 @@ body,
 		flex: 1;
 	}
 	.layout-aside {
-		background: var(--next-bg-menuBar);
+		// background: var(--next-bg-menuBar);
+		background: #27343e;
 		box-shadow: 2px 0 6px rgb(0 21 41 / 1%);
 		height: inherit;
 		position: relative;
@@ -86,7 +87,8 @@ body,
 		padding: 0 !important;
 		overflow: hidden;
 		width: 100%;
-		background-color: var(--next-bg-main-color);
+		// background-color: var(--next-bg-main-color);
+		background-color: #131a1f;
 		display: flex;
 		flex-direction: column;
 		// 内层 el-scrollbar样式，用于界面高度自适应（main.vue）

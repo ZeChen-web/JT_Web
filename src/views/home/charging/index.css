@@ -15,7 +15,6 @@
 .title_tops .top_kuang {
   width: 100%;
   height: 80px;
-  filter: drop-shadow(2px 2px 2px #ccc);
 }
 .title_tops .left_imgs_posi {
   height: 100%;
@@ -30,8 +29,13 @@
 .title_tops .left_imgs_posi span:first-child {
   width: 270px;
   height: 40px;
-  background: url('../../../assets/imgs/充电数据监控大屏.png') no-repeat center;
-  background-size: 100% 100%;
+  font-size: 30px;
+  font-weight: bold;
+  background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: emoji;
+  font-style: italic;
 }
 .title_tops .left_imgs_posi span:last-child {
   color: #1f34d5;
@@ -40,8 +44,8 @@
   padding-left: 10px;
 }
 .bot_main {
-  height: calc(100% - 60px);
-  padding: 10px 0;
+  height: calc(100% - 80px);
+  padding: 10px 0 0 0;
   box-sizing: border-box;
 }
 .bot_main .el-col {
@@ -55,9 +59,9 @@
   flex-direction: column;
 }
 .bot_main .left_hinge > div {
-  background: #fff;
-  box-shadow: 2px 2px 2px #ccc;
+  background: #28353f;
   border-radius: 5px;
+  color: #fff;
 }
 .bot_main .left_hinge > div:first-child {
   flex: 1;
@@ -93,44 +97,29 @@
 .bot_main .left_hinge .batter_dates {
   margin-top: 10px;
   flex: 1;
-  display: flex;
-  flex-direction: column;
 }
-.bot_main .left_hinge .batter_dates > div {
+.bot_main .left_hinge .batter_dates .allow_infos {
+  display: flex;
+}
+.bot_main .left_hinge .batter_dates .allow_infos > div {
   flex: 1;
-  padding: 5px;
-  box-sizing: border-box;
-  display: flex;
-}
-.bot_main .left_hinge .batter_dates > div > div {
-  flex: 1;
-  height: 100%;
-}
-.bot_main .left_hinge .batter_dates > div .allow_big {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: space-evenly;
-}
-.bot_main .left_hinge .batter_dates > div .allow_big > div {
+  margin: 0 5px;
+  height: 80px;
+  background: url('../../../assets/imgs/sort_three.png') no-repeat center;
+  background-size: 100% 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
-.bot_main .left_hinge .batter_dates > div .allow_big > div span:first-child {
-  width: 10px;
-  height: 10px;
-  border: 1px solid #1c3dc2;
+.bot_main .left_hinge .batter_dates .allow_infos > div:last-child {
+  background: url('../../../assets/imgs/sort_two.png') no-repeat center;
+  background-size: 100% 100%;
 }
-.bot_main .left_hinge .batter_dates > div .allow_big > div span:last-child {
-  margin-left: 5px;
-  font-size: 14px;
-}
-.bot_main .left_hinge .batter_dates > div .allow_big > span {
-  margin-left: 15px;
-}
-.bot_main .left_hinge .batter_dates > div:nth-child(1),
-.bot_main .left_hinge .batter_dates > div:nth-child(2) {
-  border-bottom: 1px solid #ccc;
+.bot_main .left_hinge .batter_dates .echarts_battery {
+  margin-top: 10px;
+  height: calc(100% - 90px);
+  padding: 10px;
+  box-sizing: border-box;
 }
 .bot_main .left_hinge .batter_charts {
   padding: 10px;
@@ -142,10 +131,7 @@
   height: 100%;
 }
 .bot_main .hinge_topsdates {
-  height: 35px;
-  background: #1c3dc2;
-  border-radius: 5px;
-  padding-left: 10px;
+  padding-left: 5px;
   font-size: 12px;
   display: flex;
   align-items: center;
@@ -155,8 +141,7 @@
   font-size: 20px !important;
 }
 .bot_main .strategy_center {
-  background: #fff;
-  box-shadow: 2px 2px 2px #ccc;
+  background: #28353f;
   border-radius: 5px;
   padding: 5px 10px 5px 10px;
   box-sizing: border-box;
@@ -228,7 +213,7 @@
   margin-left: 10px;
   font-size: 25px;
   font-weight: bold;
-  color: black;
+  color: #fff;
   letter-spacing: 2px;
 }
 .bot_main .strategy_center .strategy_soc i {
@@ -266,25 +251,29 @@
     opacity: 1;
   }
 }
+.bot_main .strategy_center .center_table::-webkit-scrollbar {
+  display: none;
+}
 .bot_main .strategy_center .center_table {
-  margin-top: 10px;
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-evenly;
+  padding-bottom: 5px;
+  box-sizing: border-box;
   overflow: hidden;
   overflow-y: scroll;
 }
 .bot_main .strategy_center .center_table > div {
   width: 24%;
-  height: 30%;
-  background: #edeef0;
+  height: 49%;
+  background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
   border-radius: 8px;
   padding: 10px 10px;
   box-sizing: border-box;
   font-size: 12px;
-  color: #000;
-  margin-bottom: 10px;
+  color: #fff;
+  margin: 5px;
 }
 .bot_main .strategy_center .center_table > div .title {
   font-size: 18px;

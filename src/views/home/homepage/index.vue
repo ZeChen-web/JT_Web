@@ -1,324 +1,263 @@
 <template>
-	<div id="content" style="height: calc(100vh - 150px); display: flex; flex-direction: column">
-		<!-- 上下 -->
-		<div class="tops_content">
-			<div class="electricity_status">
-				<div class="div_shadowing">
-					<span>当前换电状态:</span>
-					<span class="block_spans"> {{ bmsSwapSts.stepName }} </span>
-				</div>
-				<div class="bottom_status div_shadowing">
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.chargeTodayCount }}</span>
-						<span style="font-size: 12px">当日充电 (次)</span>
-					</div>
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTodayElectricity }}</span>
-						<span style="font-size: 12px">当日换电量 (度)</span>
-					</div>
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTodayCount }}</span>
-						<span style="font-size: 12px">当日换电 (次)</span>
-					</div>
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapTotalCount }}</span>
-						<span style="font-size: 12px">累计换电 (次)</span>
-					</div>
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.swapMonthElectricity }}</span>
-						<span style="font-size: 12px">当月换电量 (度)</span>
-					</div>
-					<div>
-						<span style="font-size: 20px; font-weight: 700">{{ char_nums_obj.chargeTotalCount }}</span>
-						<span style="font-size: 12px">累计充电 (次)</span>
-					</div>
-				</div>
-			</div>
-			<div class="electricity_imgs">
-				<div class="bg_imgs">
-					<!-- <img src="../../../assets/imgs/9.png" class="position_imgs1" /> -->
-					<div v-for="(item, index) in img_list" :key="index">
-						<div :class="item.offectleft" style="position: absolute">
-							<span class="posi_imgs_soc">soc: {{ item.soc }}%</span>
-							<img :src="item.url" style="filter: grayscale(100%)" v-if="item.exists == 0" />
-							<img :src="item.url_A" v-if="item.exists == 1 && item.chargeStatus == 0" />
-							<img :src="item.url_A" v-if="item.exists == 1 && item.chargeStatus == 2" />
-							<img :src="item.url_A" v-if="item.exists == 1 && item.chargeStatus == 3" />
-							<img :src="item.url_A" v-if="item.exists == 1 && item.chargeStatus == 4" />
-							<img :src="item.url" v-if="item.exists == 1 && item.chargeStatus == 1" />
+	<div style="height: calc(100vh - 100px)">
+		<div class="contents">
+			<!-- 左边 -->
+			<div style="width: 26%">
+				<div style="background-color: #28353f; height: 100%; border-radius: 8px; padding-top: 10px">
+					<span style="color: #fff; font-size: 26px; font-weight: 900; padding-left: 20px">紫金换电站控制平台</span>
+					<div class="swapper_order">
+						<div>
+							<el-icon color="#fff"><House /></el-icon>
+							<span class="mini_title">站点信息</span>
 						</div>
-						<!-- <div
-							:class="item.offectleft"
-							:style="{
-								'background-image': item.url,
-								width: '85px',
-								height: '70px',
-							}"
-						></div> -->
+						<div style="color: #fff">
+							<div class="left_titzz" style="display: flex">
+								<span>
+									<img :src="logoImage" alt="Logo" style="width: 110px; height: 80px; margin-top: 10px" />
+									<!-- <el-image :src="imgs_url" style="width: 150px; height: 80px;  margin-top: 10px" :alt="$t('message.stop.swapStationImage')" /> -->
+								</span>
+
+								<span style="font-family: UnidreamLED; margin-left: 10%; margin-top: 6%">
+									<div>运输重卡换电站</div>
+									<div style="display: flex; margin-top: 20px; margin-left: -15%">
+										<div v-if="info.stationStatus == 1" style="width: 15px; height: 15px; border-radius: 50%; background-color: aqua"></div>
+										<div v-else style="width: 15px; height: 15px; border-radius: 50%; background-color: gray"></div>
+										<div style="margin-left: 5%">正常</div>
+										<div style="margin-left: 10%">
+											<div v-if="info.stationStatus == 2 || info.stationStatus == 3 || info.stationStatus == 4" style="width: 15px; height: 15px; border-radius: 50%; background-color: aqua"></div>
+											<div v-else style="width: 15px; height: 15px; border-radius: 50%; background-color: gray"></div>
+										</div>
+
+										<div style="margin-left: 5%">停运</div>
+									</div>
+								</span>
+							</div>
+							<div style="margin-top: 20px">
+								<span>联系方式:</span>
+								<span>{{ info.contactWay ? info.contactWay : '--' }}</span>
+							</div>
+							<div style="margin-top: 20px">
+								<span>营业时间:</span>
+								<span>{{ info.operatetionetime ? info.operatetionstime : '--' }}——{{ info.operatetionetime ? info.operatetionetime : '--' }}</span>
+							</div>
+						</div>
 					</div>
-					<!-- <el-popover title="电池数据" width="50" v-for="(item, index) in img_list" :key="index" :visible="vistrue" :placement="index > 3 ? 'bottom' : 'top'">
-						<div class="popover_in">
-							<div style="flex: 1">
-								<div class="item_pop">
-									<span>电池状态:</span>
-									<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
-									<el-tag v-else-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
-									<el-tag v-else-if="item.chargeStatus == 2" type="info">无电池</el-tag>
-									<el-tag v-else-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
-									<el-tag v-else-if="item.chargeStatus == 4" type="warning">充电停止</el-tag>
+					<div class="swapper_order" style="height: 200px">
+						<div>
+							<el-icon color="#fff"><TakeawayBox /></el-icon>
+							<span class="mini_title">月度数据</span>
+						</div>
+						<div style="display: flex; margin-left: 20px">
+							<el-icon color="#48b3d2" size="40px"><Connection /></el-icon>
+							<div style="margin-left: 5px">
+								<div class="color_blue">{{ monthData.swapCount ? monthData.swapCount : 0 }}</div>
+								<div>换电总量/次</div>
+							</div>
+							<el-icon color="#48b3d2" size="40px" style="margin-left: 20px"><Guide /></el-icon>
+							<div style="margin-left: 5px">
+								<div class="color_blue">{{ monthData.chargeFrequency ? monthData.chargeFrequency : 0 }}</div>
+
+								<div>充电总量/次</div>
+							</div>
+						</div>
+						<div style="display: flex; margin-left: 20px">
+							<el-icon color="#48b3d2" size="40px"><Van /></el-icon>
+							<div style="margin-left: 5px">
+								<div class="color_blue">{{ monthData.vehicleCount ? monthData.vehicleCount : 0 }}</div>
+								<div>服务车辆/辆</div>
+							</div>
+							<el-icon color="#48b3d2" size="40px" style="margin-left: 20px"><Files /></el-icon>
+							<div style="margin-left: 5px">
+								<div class="color_blue">{{ monthData.chargeCount ? monthData.chargeCount : 0 }}</div>
+								<div>充电总量kWH</div>
+							</div>
+						</div>
+					</div>
+					<div class="swapper_order1">
+						<div>
+							<el-icon color="#fff"><Calendar /></el-icon>
+							<span class="mini_title">今日数据</span>
+						</div>
+						<div style="display: flex">
+							<div style="display: flex">
+								<el-icon color="#48b3d2" size="40px"><Connection /></el-icon>
+								<div>
+									<div class="color_blue">{{ monthData.daySwapCount ? monthData.daySwapCount : 0 }}</div>
+
+									<div>换电总量/次</div>
 								</div>
-								<div class="item_pop">
-									<span>电池SOC:</span>
-									<span>{{ item.soc }}%</span>
+							</div>
+							<div style="display: flex">
+								<el-icon color="#48b3d2" size="40px"><Guide /></el-icon>
+								<div>
+									<div class="color_blue">{{ monthData.dayChargeCount ? monthData.dayChargeCount : 0 }}</div>
+									<div>换电总量kwh</div>
 								</div>
 							</div>
 						</div>
-						<template #reference>
-							
-						</template>
-					</el-popover> -->
+					</div>
 				</div>
 			</div>
-		</div>
-		<!-- 下 -->
-		<div class="bottom_tips">
-			<div class="div_shadowing">
-				<img src="../../../assets/imgs/故障提示.png" />
-				<span class="tips_font">故障提示</span>
-				<span class="tips_font" style="font-size: 25px; color: black">{{ error_Total }}</span>
-			</div>
-			<div class="left_icons div_shadowing">
-				<div>
-					<img src="../../../assets/imgs/电池总数.png" />
-					<div class="flex_public">
-						<span class="tips_font">电池总数</span>
-						<span class="tips_font" style="font-size: 25px; color: black">{{ batter_status.btyTotalCount }}</span>
+			<!-- 右边 -->
+			<div style="flex: 1; margin-left: 10px" class="right_demo">
+				<div style="background-color: #28353f; border-radius: 8px">
+					<div style="height: 100%; padding-top: 10px">
+						<el-icon color="#fff"><DataLine /></el-icon>
+						<span class="mini_title">月换电详情</span>
+						<myEcharts style="height: 250px" />
 					</div>
 				</div>
-				<div>
-					<img src="../../../assets/imgs/满电数量.png" />
-					<div class="flex_public">
-						<span class="tips_font">满足换电数量</span>
-						<span class="tips_font" style="font-size: 25px; color: black">{{ batter_status.canSwapCount }}</span>
+
+				<div style="margin-top: 10px; background-color: #28353f; border-radius: 8px; padding: 10px; box-sizing: border-box">
+					<div>
+						<el-icon color="#fff"><House /></el-icon>
+						<span class="mini_title">仓位信息</span>
+					</div>
+
+					<br />
+					<!-- <div> -->
+					<div style="height: calc(100% - 50px)">
+						<div class="tops_title">
+							<span scope="col" style="font-size: 13px">仓位</span>
+							<span scope="col" style="font-size: 13px">充电桩编号</span>
+							<span scope="col" style="font-size: 13px">连接状态</span>
+							<!--  -->
+							<span scope="col" style="font-size: 13px">充电状态</span>
+							<span scope="col" style="font-size: 13px">充电总时长/h</span>
+							<span scope="col" style="font-size: 13px">充电总量/kwh</span>
+							<span scope="col" style="font-size: 13px">电池编号</span>
+							<span scope="col" style="font-size: 13px">SOC(%)</span>
+							<span scope="col" style="font-size: 13px; border-right: unset">换电状态</span>
+						</div>
+
+						<div class="eq_box_table">
+							<div class="main_content">
+								<div v-for="(item, index) in zzlist.dataList" :key="index" class="item_box">
+									<span>{{ item.no }}</span>
+									<span>{{ item.chargerNo }}</span>
+									<span>{{ item.chargeConnectFlag == true ? '是' : '否' }}</span>
+									<span
+										>{{
+											item.chargeStatus == 0
+												? '未知'
+												: '--' || item.chargeStatus == 1
+													? '正在充电'
+													: '--' || item.chargeStatus == 2
+														? '无电池'
+														: '--' || item.chargeStatus == 3
+															? '禁用'
+															: '--' || item.chargeStatus == 4
+																? '停止充电'
+																: '--'
+										}}
+									</span>
+									<!-- 0-未知；1-正在充电；2-无电池；3-禁用；4-充电停止 -->
+									<span>{{ item.chargingTime }} </span>
+									<span>{{ item.onceElectricCharge }} </span>
+									<span>{{ item.batteryNo }} </span>
+									<span>{{ item.soc }} </span>
+									<span>{{ item.canSwapFlag == 0 ? '不可换电' : '--' || item.canSwapFlag == 1 ? '可以换电' : '--' }} </span>
+									<!-- 0:不可换电 1:可以换电 -->
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-				<div>
-					<img src="../../../assets/imgs/充电中.png" />
-					<div class="flex_public">
-						<span class="tips_font">充电中</span>
-						<span class="tips_font" style="font-size: 25px; color: black">{{ batter_status.chargingCount }}</span>
-					</div>
-				</div>
-				<!-- <div>
-					<img src="../../../assets/imgs/故障电池.png" />
-					<div class="flex_public">
-						<span class="tips_font">故障电池</span>
-						<span class="tips_font" style="font-size: 25px; color: black">{{ batter_status.f_fault_batt_count }}</span>
-					</div>
-				</div>
-				<div>
-					<img src="../../../assets/imgs/电池维护中.png" />
-					<div class="flex_public">
-						<span class="tips_font">维护中电池</span>
-						<span class="tips_font" style="font-size: 25px; color: black">{{ batter_status.f_bty_other_count }}</span>
-					</div>
-				</div> -->
 			</div>
 		</div>
 	</div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n';
+import logoImage from '/@/assets/imgs/logo_only.png';
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMonitorApi, SysChargeMonitorApi, SysEquipAlarmLogApi } from '/@/api-services/api';
-import home_imgs from '/@/assets/imgs/A1.png';
-import home_imgs_A1 from '/@/assets/imgs/9.png';
-import home_imgs_2 from '/@/assets/imgs/3.png';
-import home_imgs_3 from '/@/assets/imgs/5.png';
-import home_imgs_4 from '/@/assets/imgs/7.png';
-import home_imgs_5 from '/@/assets/imgs/2.png';
-import home_imgs_6 from '/@/assets/imgs/4.png';
-import home_imgs_7 from '/@/assets/imgs/6.png';
-import home_imgs_8 from '/@/assets/imgs/8.png';
-import home_imgs_A2 from '/@/assets/imgs/A3_black.png';
-import home_imgs_A3 from '/@/assets/imgs/A5_black.png';
-import home_imgs_A4 from '/@/assets/imgs/A7_black.png';
-import home_imgs_A5 from '/@/assets/imgs/A2_black.png';
-import home_imgs_A6 from '/@/assets/imgs/A4_black.png';
-import home_imgs_A7 from '/@/assets/imgs/A6_black.png';
-import home_imgs_A8 from '/@/assets/imgs/A8_black.png';
+import { SysHomePageApi } from '/@/api-services/api';
+import myEcharts from './component/myEcharts.vue';
 import { onMounted, reactive, ref } from 'vue';
-const bmsSwapSts = ref({
-	stepName: '空闲',
-});
-const vistrue = ref(false);
-const char_nums_obj = ref({
-	chargeTotalCount: 0,
-	chargeTodayCount: 0,
-	swapTotalCount: 0,
-	swapTodayCount: 0,
-	swapTodayElectricity: 0,
-	swapMonthElectricity: 0,
-});
-const img_list = ref([
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs1',
-		offecttop: '0',
-		chargeStatus: 0,
-		url: home_imgs,
-		url_A: home_imgs_A1,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs2',
-		offecttop: '0',
-		chargeStatus: 0,
-		url: home_imgs_2,
-		url_A: home_imgs_A2,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs3',
-		offecttop: '0',
-		chargeStatus: 0,
-		url: home_imgs_3,
-		url_A: home_imgs_A3,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs4',
-		offecttop: '0',
-		chargeStatus: 0,
-		url: home_imgs_4,
-		url_A: home_imgs_A4,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs5',
-		offecttop: '860px',
-		chargeStatus: 0,
-		url: home_imgs_5,
-		url_A: home_imgs_A5,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs6',
-		offecttop: '765px',
-		chargeStatus: 0,
-		url: home_imgs_6,
-		url_A: home_imgs_A6,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs7',
-		offecttop: '669px',
-		chargeStatus: 0,
-		url: home_imgs_7,
-		url_A: home_imgs_A7,
-	},
-	{
-		soc: 20,
-		exists: 0,
-		offectleft: 'position_imgs8',
-		offecttop: '0',
-		chargeStatus: 0,
-		url: home_imgs_8,
-		url_A: home_imgs_A8,
-	},
-]);
-const tableData_center = ref([]);
-const batter_status = ref({
-	btyTotalCount: 0,
-	canSwapCount: 0,
-	chargingCount: 0,
-});
-const error_Total = ref(0);
+// 站点信息
+import { SysSideBasisApi } from '/@/api-services/api';
+
 onMounted(async () => {
-	getswapstatus();
-	getbattery_data();
-	handle_char_count();
-	handle_BatteryStatusInfo();
-	handleQuery_error();
-	setTimeout(() => {
-		vistrue.value = true;
-	}, 1000);
+	handleQuery();
+	getchargerInfo();
+	getchargerList();
+	// setTimeout(() => {
+
+	// 	vistrue.value = true;
+	// }, 1000);
 });
-const handle_BatteryStatusInfo = async () => {
-	const response = await getAPI(SysChargeMonitorApi).apiBatteryStatusInfoGet();
-	batter_status.value = response.data?.data;
+const zzlist = reactive({
+	dataList: [],
+});
+const imgs_url = ref();
+// 站点信息
+const info = ref({
+	contactWay: null,
+	operatetionstime: null,
+	operatetionetime: null,
+	cover: '/20240701/146.png',
+});
+const monthData = reactive({
+	swapCount: null,
+	chargeFrequency: null,
+	vehicleCount: null,
+	chargeCount: null,
+	daySwapCount: null,
+	dayChargeCount: null,
+});
+// const  = reactive([]);
+
+const getbinlist = ref([]);
+
+// 站点信息
+const handleQuery = async () => {
+	const response = await getAPI(SysSideBasisApi).apiStationBaseInfoPost();
+	//console.log(response, 'response');
+	info.value = response.data?.data;
+	imgs_url.value = response.data?.data.cover;
 };
 
-// 查询操作
-const handleQuery_error = async () => {
-	let comm = {
-		pageNum: 1,
-		pageSize: 10,
-	};
-	var res = await getAPI(SysEquipAlarmLogApi).apiQueryEquipAlarmPagePost(comm);
-	// console.log(res, '故障');
-	error_Total.value = res.data.data?.toTal;
-};
+// 获取月/日
+const getchargerInfo = async () => {
+	var res = await getAPI(SysHomePageApi).apiGetChargerInfoListGET();
+	console.log(res,'res');
 
-const handle_char_count = async () => {
-	const response = await getAPI(SysChargeMonitorApi).apiGetSwapAndChargingCountData();
-	char_nums_obj.value = response.data.data;
+	monthData.swapCount = res.data.data.swapCount;
+	monthData.chargeFrequency = res.data.data.chargeFrequency;
+	monthData.vehicleCount = res.data.data.vehicleCount;
+	monthData.chargeCount = res.data.data.chargeCount;
+	monthData.daySwapCount = res.data.data.daySwapCount;
+	monthData.dayChargeCount = res.data.data.dayChargeCount;
+	console.log(monthData, 'res');
 };
-
-// 获取数据
-const getswapstatus = async () => {
-	var response = await getAPI(SysMonitorApi).apiGetSwapMonitorDataPost();
-	if (response.data.data.stateInfo.length > 0) {
-		let array = response.data.data.stateInfo;
-		let reverse_array = array.reverse();
-		for (var i = 0; i < reverse_array.length; i++) {
-			if (reverse_array[i].status == 1) {
-				bmsSwapSts.value = reverse_array[i];
-				break;
-			}
-		}
-	}
-	// bmsSwapSts.value = response.data.data?.tboxInfo.bmsSwapSts;
-};
-const getbattery_data = async () => {
-	var response = await getAPI(SysChargeMonitorApi).apiGetChargMonitorChargBinData();
-	// img_list.value = response.data.data;
-	let str = response.data.data;
-	// console.log(str,'str');
-	img_list.value[0].soc = str[0].soc;
-	img_list.value[0].exists = str[0].exists;
-	img_list.value[0].chargeStatus = str[0].chargeStatus;
-	img_list.value[1].soc = str[2].soc;
-	img_list.value[1].exists = str[2].exists;
-	img_list.value[1].chargeStatus = str[2].chargeStatus;
-	img_list.value[2].soc = str[4].soc;
-	img_list.value[2].exists = str[4].exists;
-	img_list.value[2].chargeStatus = str[4].chargeStatus;
-	img_list.value[3].soc = str[6].soc;
-	img_list.value[3].exists = str[6].exists;
-	img_list.value[3].chargeStatus = str[6].chargeStatus;
-	img_list.value[4].soc = str[1].soc;
-	img_list.value[4].exists = str[1].exists;
-	img_list.value[4].chargeStatus = str[1].chargeStatus;
-	img_list.value[5].soc = str[3].soc;
-	img_list.value[5].exists = str[3].exists;
-	img_list.value[5].chargeStatus = str[3].chargeStatus;
-	img_list.value[6].soc = str[5].soc;
-	img_list.value[6].exists = str[5].exists;
-	img_list.value[6].chargeStatus = str[5].chargeStatus;
-	img_list.value[7].soc = str[7].soc;
-	img_list.value[7].exists = str[7].exists;
-	img_list.value[7].chargeStatus = str[7].chargeStatus;
+// 仓列表
+const getchargerList = async () => {
+	var response = await getAPI(SysHomePageApi).apiGetChargMonitorChargBinData();
+	let alllist = response.data?.data;
+	zzlist.dataList = [...alllist];
 };
 </script>
 
 <style lang="less" scoped>
-@import url(./index.less);
+@import url('./index.less');
+:deep(.el-dialog__title) {
+	font-size: 12px;
+	color: #fff;
+}
+:deep(.el-loading-spinner) {
+	top: 30%;
+}
+.el-card {
+	margin-left: 5px;
+}
+:deep(.my-label) {
+	background: var(--el-color-success-light-9) !important;
+}
+:deep(.my-content) {
+	background: var(--el-color-danger-light-9);
+}
+:deep(.el-step__icon-inner) {
+	font-size: 19px !important;
+}
 </style>

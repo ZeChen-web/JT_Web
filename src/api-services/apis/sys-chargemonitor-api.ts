@@ -123,6 +123,53 @@ export const SysChargeMonitorApiAxiosParamCreator = function (configuration?: Co
             };
         },
 
+
+        /**
+* 
+* @summary 复原开关 🔖
+* @param {*} [options] Override http request option.
+* @throws {RequiredError}
+*/
+        apiSendAuxiliaryPowerGet: async (binNo: string, openFlag: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `api/Charge/SendAuxiliaryPower?binNo={binNo}&openFlag={openFlag}`
+                .replace(`{${"binNo"}}`, encodeURIComponent(String(binNo)))
+                .replace(`{${"openFlag"}}`, encodeURIComponent(String(openFlag)))
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
         /**
 * 
 * @summary 预约解锁锁定 🔖
@@ -446,6 +493,52 @@ export const SysChargeMonitorApiAxiosParamCreator = function (configuration?: Co
         },
 
         /**
+     * 
+     * @summary 获取温湿度信息 🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+        apiGetWhaterCoolListGet: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/WaterCoolControlller/GetWhaterCoolList`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
     * 
     * @summary 获取充电机列表 🔖
     * @param {*} [options] Override http request option.
@@ -591,6 +684,51 @@ export const SysChargeMonitorApiAxiosParamCreator = function (configuration?: Co
         apiSetStopChargeByBinNoGet: async (binNo: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `api/Charge/StopChargeByBinNo/{binNo}`
                 .replace(`{${"binNo"}}`, encodeURIComponent(String(binNo)))
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = { ...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers };
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+
+        /**
+* 
+* @summary 查询功率 🔖
+* @param {*} [options] Override http request option.
+* @throws {RequiredError}
+*/
+        apiSetBinInfoChargePowerGet: async (code: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `api/BinInfo/ChargePower/{code}`
+                .replace(`{${"code"}}`, encodeURIComponent(String(code)))
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -985,6 +1123,22 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 
         /**
 * 
+* @summary 设置仓位禁用和启用 🔖
+* @param {*} [options] Override http request option.
+* @throws {RequiredError}
+*/
+        async apiSendAuxiliaryPowerGet(binNo: string, openFlag: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSendAuxiliaryPowerGet(binNo, openFlag, options);
+            const second_url = 'http://localhost:5035'
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+* 
 * @summary 设置预约解锁锁定 🔖
 * @param {*} [options] Override http request option.
 * @throws {RequiredError}
@@ -1051,7 +1205,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSendPowerRegulationGet(code: string, power: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSendPowerRegulationGet(code, power, options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1075,15 +1229,31 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
             };
         },
 
-         /**
-        * 
-        * @summary 获取温湿度信息 🔖
-        * @param {*} [options] Override http request option.
-        * @throws {RequiredError}
-        */
-         async apiGetHumitureGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+        /**
+       * 
+       * @summary 获取温湿度信息 🔖
+       * @param {*} [options] Override http request option.
+       * @throws {RequiredError}
+       */
+        async apiGetHumitureGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetHumitureGet(options);
-            const three_url = 'http://192.168.2.16:5036'
+            const three_url = 'http://localhost:5036'
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = three_url) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: three_url + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+     * 
+     * @summary 获取温湿度信息 🔖
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+        async apiGetWhaterCoolListGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetWhaterCoolListGet(options);
+            const three_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = three_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: three_url + localVarAxiosArgs.url };
@@ -1099,7 +1269,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         */
         async apiGetChargerCodeListGET(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetChargerCodeListGET(options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1130,7 +1300,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSetStartChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSetStartChargeByBinNoGet(binNo, options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1146,10 +1316,25 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiSetStopChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSetStopChargeByBinNoGet(binNo, options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
+                return axios.request(axiosRequestArgs);
+            };
+        },
+
+        /**
+* 
+* @summary 查询功率 🔖
+* @param {*} [options] Override http request option.
+* @throws {RequiredError}
+*/
+        async apiSetBinInfoChargePowerGet(code: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
+            const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiSetBinInfoChargePowerGet(code, options);
+
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url };
                 return axios.request(axiosRequestArgs);
             };
         },
@@ -1162,7 +1347,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiDistributeElecPriceForChargeGet(ceid: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiDistributeElecPriceForChargeGet(ceid, options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1178,7 +1363,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
 */
         async apiChargerSendAuthGet(code: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiChargerSendAuthGet(code, options);
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1195,7 +1380,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiGetBattPerStatusCountGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetBattPerStatusCountGet(options);
 
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1212,7 +1397,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiBatteryStatusInfoGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiBatteryStatusInfoGet(options);
 
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1229,7 +1414,7 @@ export const SysChargeMonitorApiFp = function (configuration?: Configuration) {
         async apiGetChargMonitorChargBinData(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUser>>> {
             const localVarAxiosArgs = await SysChargeMonitorApiAxiosParamCreator(configuration).apiGetChargMonitorChargBinData(options);
 
-            const second_url = 'http://192.168.2.7:5035'
+            const second_url = 'http://localhost:5035'
 
             return (axios: AxiosInstance = globalAxios, basePath: string = second_url) => {
                 const axiosRequestArgs: AxiosRequestConfig = { ...localVarAxiosArgs.options, url: second_url + localVarAxiosArgs.url };
@@ -1291,6 +1476,18 @@ export const SysChargeMonitorApiFactory = function (configuration?: Configuratio
        */
         async apiSetChargingBinStatusPost(binNo: string, status: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
             return SysChargeMonitorApiFp(configuration).apiSetChargingBinStatusPost(binNo, status, options).then((request) => request(axios, basePath));
+        },
+
+
+
+        /**
+               * 
+               * @summary 设置仓位禁用和启用 🔖
+               * @param {*} [options] Override http request option.
+               * @throws {RequiredError}
+       */
+        async apiSendAuxiliaryPowerGet(binNo: string, openFlag: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysChargeMonitorApiFp(configuration).apiSendAuxiliaryPowerGet(binNo, openFlag, options).then((request) => request(axios, basePath));
         },
 
         /**
@@ -1364,6 +1561,16 @@ export const SysChargeMonitorApiFactory = function (configuration?: Configuratio
         },
 
         /**
+       * 
+       * @summary  🔖
+       * @param {*} [options] Override http request option.
+       * @throws {RequiredError}
+       */
+        async apiGetWhaterCoolListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysChargeMonitorApiFp(configuration).apiGetWhaterCoolListGet(options).then((request) => request(axios, basePath));
+        },
+
+        /**
         * 
         * @summary 获取充电机列表 🔖
         * @param {*} [options] Override http request option.
@@ -1401,6 +1608,16 @@ export const SysChargeMonitorApiFactory = function (configuration?: Configuratio
       */
         async apiSetStopChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
             return SysChargeMonitorApiFp(configuration).apiSetStopChargeByBinNoGet(binNo, options).then((request) => request(axios, basePath));
+        },
+
+        /**
+              * 
+              * @summary 查询功率 🔖
+              * @param {*} [options] Override http request option.
+              * @throws {RequiredError}
+      */
+        async apiSetBinInfoChargePowerGet(code: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+            return SysChargeMonitorApiFp(configuration).apiSetBinInfoChargePowerGet(code, options).then((request) => request(axios, basePath));
         },
 
         /**
@@ -1510,6 +1727,20 @@ export class SysChargeMonitorApi extends BaseAPI {
         return SysChargeMonitorApiFp(this.configuration).apiSetChargingBinStatusPost(binNo, status, options).then((request) => request(this.axios, this.basePath));
     }
 
+
+    /**
+  * 
+  * @summary 设置仓位禁用和启用 🔖 // 接口后面直接跟参数
+  * @param {string} binNo
+  * @param {number} openFlag
+  * @param {*} [options] Override http request option.
+  * @throws {RequiredError}
+  * @memberof SysMonitorApi
+  */
+    public async apiSendAuxiliaryPowerGet(binNo: string, openFlag: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysChargeMonitorApiFp(this.configuration).apiSendAuxiliaryPowerGet(binNo, openFlag, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
   * 
   * @summary 设置预约锁定解锁 🔖 // 接口后面直接跟参数
@@ -1598,6 +1829,17 @@ export class SysChargeMonitorApi extends BaseAPI {
     }
 
     /**
+   * 
+   * @summary  🔖
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof SysChargeMonitorApi
+   */
+    public async apiGetWhaterCoolListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysChargeMonitorApiFp(this.configuration).apiGetWhaterCoolListGet(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
     * 
     * @summary 获取充电机列表 🔖
     * @param {*} [options] Override http request option.
@@ -1643,6 +1885,18 @@ export class SysChargeMonitorApi extends BaseAPI {
   */
     public async apiSetStopChargeByBinNoGet(binNo: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
         return SysChargeMonitorApiFp(this.configuration).apiSetStopChargeByBinNoGet(binNo, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+  * 
+  * @summary 查询功率
+  * @param {string} code
+  * @param {*} [options] Override http request option.
+  * @throws {RequiredError}
+  * @memberof SysMonitorApi
+  */
+    public async apiSetBinInfoChargePowerGet(code: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUser>> {
+        return SysChargeMonitorApiFp(this.configuration).apiSetBinInfoChargePowerGet(code, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

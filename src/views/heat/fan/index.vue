@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<el-row type="flex" justify="center" class="ac-list">
+		<el-row type="flex" justify="center" class="ac-list" style="margin-top: 20px">
 			<el-col class="charge-bg-fan" :span="6" v-loading="loading">
 				<div class="ac">
 					<h1>风机控制</h1>
@@ -8,9 +8,10 @@
 					<!-- <img v-else-if="item.status == 1" src="@/assets/img/fan_blue.gif" /> -->
 					<p style="margin-top: 10px">
 						当前状态：
-						<el-tag type="info" v-if="status_fan == 0">无状态</el-tag>
-						<el-tag type="success" v-if="status_fan == 1000">打开</el-tag>
-						<el-tag type="warning" v-if="status_fan == 1010">关闭</el-tag>
+						<el-tag type="info" v-if="status_fan == 1000">右侧打开,左侧关闭</el-tag>
+						<el-tag type="info" v-if="status_fan == 1001">右侧关闭,左侧打开</el-tag>
+						<el-tag type="success" v-if="status_fan == 1002">两侧全部打开</el-tag>
+						<el-tag type="warning" v-if="status_fan == 1003">两侧全部关闭</el-tag>
 					</p>
 					<!-- <div class="check_dis">
             <span>温度阈值</span>

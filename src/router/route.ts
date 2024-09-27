@@ -76,6 +76,19 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 			icon: 'ele-View',
 		},
 	},
+	{
+		path: '/dashboard/charging/component/drawer',
+		name: 'drawerBattery',
+		component: () => import('/@/views/home/charging/components/drawer.vue'),
+		meta: {
+			title: '详细信息',
+			isHide: true,
+			isKeepAlive: true,
+			isAffix: false,
+			// isIframe: true,
+			icon: 'ele-View',
+		},
+	},
 ];
 
 /**

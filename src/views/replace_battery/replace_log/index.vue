@@ -40,8 +40,8 @@
 						<el-table-column type="selection" width="55" fixed> </el-table-column>
 						<el-table-column type="index" label="序号" width="55" align="center" fixed />
 						<el-table-column prop="sn" label="订单号" align="center" show-overflow-tooltip width="200" />
-						<el-table-column prop="cloudSn" label="云平台订单号" align="center" show-overflow-tooltip width="200" />
-						<el-table-column prop="reportCloudNum" label="上报次数" align="center" show-overflow-tooltip />
+						<!-- <el-table-column prop="cloudSn" label="云平台订单号" align="center" show-overflow-tooltip width="200" /> -->
+						<!-- <el-table-column prop="reportCloudNum" label="上报次数" align="center" show-overflow-tooltip /> -->
 						<el-table-column prop="vehicleNo" label="车牌号" align="center" show-overflow-tooltip />
 						<el-table-column prop="vehicleVin" label="车辆Vin码" align="center" show-overflow-tooltip width="200" />
 						<el-table-column prop="vehicleEnterTime" label="车辆进场时间" header-align="center" align="center" width="200" show-overflow-tooltip />
@@ -62,15 +62,15 @@
 							</template>
 						</el-table-column>
 						<el-table-column prop="failReason" label="失败原因" align="center" show-overflow-tooltip />
-						<el-table-column prop="cloudReportStatus" label="上传云平台状态" align="center" show-overflow-tooltip>
+						<!-- <el-table-column prop="cloudReportStatus" label="上传云平台状态" align="center" show-overflow-tooltip>
 							<template #default="scope">
 								<el-tag v-if="scope.row.cloudReportStatus === 0" type="danger"> 未上传 </el-tag>
 								<el-tag v-if="scope.row.cloudReportStatus === 1"> 已上传 </el-tag>
 							</template>
-						</el-table-column>
+						</el-table-column> -->
 						<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 							<template #default="scope">
-								<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button>
+								<!-- <el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button> -->
 								<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button>
 								<el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button>
 							</template>
@@ -90,26 +90,39 @@
 				</el-card>
 			</el-col>
 			<el-col :span="6" :xs="12" style="display: flex; height: 100%; width: 100%; flex: 1">
-				<el-card class="full-table" shadow="hover" :body-style="{ height: 'calc(100% - 200px)' }">
+				<el-card class="full-table" shadow="hover" :body-style="{ height: 'calc(100% - 350px)' }">
 					<template #header>
 						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>订单号:【{{ state.sn }}】
 						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包编码:【{{ state.downBatteryNo }}】
-						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>入仓仓位:【{{ state.downBatteryBinNo }}】
-						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包soc:【{{ state.downBatterySoc }}】
-						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包编码:【{{ state.upBatteryNo }}】
-						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>出仓仓位:【{{ state.upBatteryBinNo }}】
-						<br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包soc:【{{ state.upBatterySoc }}】
-						<!-- <br />
-						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>公里数:【{{ state.vtm }}】 -->
-						
+						<h4 v-if="only_form.length > 0">电池1</h4>
+						<div style="padding-left: 10px; box-sizing: border-box" v-if="only_form.length > 0">
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包编码:【{{ only_form[0].downBatteryNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>入仓仓位:【{{ only_form[0].downBatteryBinNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包soc:【{{ only_form[0].downBatterySoc }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包编码:【{{ only_form[0].upBatteryNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>出仓仓位:【{{ only_form[0].upBatteryBinNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包soc:【{{ only_form[0].upBatterySoc }}】
+						</div>
+						<h4 v-if="only_form.length > 1">电池2</h4>
+						<div style="padding-left: 10px; box-sizing: border-box" v-if="only_form.length > 1">
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包编码:【{{ only_form[1].downBatteryNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>入仓仓位:【{{ only_form[1].downBatteryBinNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包soc:【{{ only_form[1].downBatterySoc }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包编码:【{{ only_form[1].upBatteryNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>出仓仓位:【{{ only_form[1].upBatteryBinNo }}】
+							<br />
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>满电池包soc:【{{ only_form[1].upBatterySoc }}】
+						</div>
 					</template>
-					<!-- <el-popconfirm :icon="InfoFilled"></el-popconfirm> -->
 					<el-steps direction="vertical" :active="state.steplist.length">
 						<el-step v-for="(item, index) in state.steplist" :key="index" :title="`${index + 1}`" :description="item.stepName" />
 					</el-steps>
@@ -163,8 +176,10 @@ const state = reactive({
 	upBatteryNo: '暂无数据',
 	upBatteryBinNo: '暂无数据',
 	upBatterySoc: '暂无数据',
-	vtm: '暂无数据'
+	vtm: '暂无数据',
 });
+
+const only_form = ref([]);
 
 onMounted(async () => {
 	handleQuery();
@@ -191,23 +206,16 @@ const handleQuery = async () => {
 		state.sn = res.data.data?.rows[0].sn;
 		state.total = res.data.data?.toTal;
 	}
-	state.loading = false;
-	// console.log(typeof res.data.data.rows.batteryList, '类型');
+	only_form.value = res.data.data.rows[0].batteryList;
 
-	if (res.data.data.rows.batteryList != undefined) {
-		state.downBatteryNo = res.data.data.rows.batteryList[0].downBatteryNo;
-		state.downBatteryBinNo = res.data.data.rows.batteryList[0].downBatteryBinNo;
-		state.downBatterySoc = res.data.data.rows.batteryList[0].downBatterySoc;
-		state.upBatteryNo = res.data.data.rows.batteryList[0].upBatteryNo;
-		state.upBatteryBinNo = res.data.data.rows.batteryList[0].upBatteryBinNo;
-		state.upBatterySoc = res.data.data.rows.batteryList[0].upBatterySoc;
-		// state.vtm = res.data.data.rows.batteryList[0].vtm;//
-	}
+	state.loading = false;
 };
 
 // 点击表格
 const handleDictType = (row: any, event: any, column: any) => {
-	openDictDataDialog(row);
+	state.sn = row.sn;
+	only_form.value = row.batteryList;
+	// openDictDataDialog(row);
 };
 // 打开字典值页面
 const openDictDataDialog = (row: any) => {
@@ -224,12 +232,12 @@ const openDictDataDialog = (row: any) => {
 // 重置操作
 const resetQuery = () => {
 	state.queryParams.sn = undefined;
-	state.queryParams.vehicleNo = undefined,
-		state.queryParams.downBatteryNo = undefined,
-		state.queryParams.upBatteryNo = undefined,
-		state.queryParams.swapBeginTime = undefined,
-		state.queryParams.swapEndTime = undefined,
-	handleQuery();
+	(state.queryParams.vehicleNo = undefined),
+		(state.queryParams.downBatteryNo = undefined),
+		(state.queryParams.upBatteryNo = undefined),
+		(state.queryParams.swapBeginTime = undefined),
+		(state.queryParams.swapEndTime = undefined),
+		handleQuery();
 };
 
 // 打开新增页面

@@ -30,7 +30,7 @@
 						</el-form-item>
 					</el-col> -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="车辆Vin码" prop="vehicleVin" >
+						<el-form-item label="车辆Vin码" prop="vehicleVin">
 							<el-input v-model="state.ruleForm.vehicleVin" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
@@ -85,59 +85,72 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<h4>电池1</h4>
+					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="亏电池包编码" prop="downBatteryNo" >
-							<el-input v-model="state.ruleForm.downBatteryNo" placeholder="" clearable />
+						<el-form-item label="亏电池包编码" prop="downBatteryNo">
+							<el-input v-model="state.ruleForm.batteryList[0].downBatteryNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="入仓仓位" prop="downBatteryBinNo" >
-							<el-input v-model="state.ruleForm.downBatteryBinNo" placeholder="" clearable />
+						<el-form-item label="入仓仓位" prop="downBatteryBinNo">
+							<el-input v-model="state.ruleForm.batteryList[0].downBatteryBinNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="亏电池包soc" prop="downBatterySoc" >
-							<el-input v-model="state.ruleForm.downBatterySoc" placeholder="" clearable />
+						<el-form-item label="亏电池包soc" prop="downBatterySoc">
+							<el-input v-model="state.ruleForm.batteryList[0].downBatterySoc" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="满电池包编码" prop="upBatteryNo" >
-							<el-input v-model="state.ruleForm.upBatteryNo" placeholder="" clearable />
+						<el-form-item label="满电池包编码" prop="upBatteryNo">
+							<el-input v-model="state.ruleForm.batteryList[0].upBatteryNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="出仓仓位" prop="upBatteryBinNo" >
-							<el-input v-model="state.ruleForm.upBatteryBinNo" placeholder="" clearable />
+						<el-form-item label="出仓仓位" prop="upBatteryBinNo">
+							<el-input v-model="state.ruleForm.batteryList[0].upBatteryBinNo" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="满电池包soc" prop="upBatterySoc" >
-							<el-input v-model="state.ruleForm.upBatterySoc" placeholder="" clearable />
+						<el-form-item label="满电池包soc" prop="upBatterySoc">
+							<el-input v-model="state.ruleForm.batteryList[0].upBatterySoc" placeholder="" clearable />
 						</el-form-item>
 					</el-col>
-
-					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="数据库类型">
-							<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" clearable class="w100" :disabled="state.ruleForm.tenantType == 0 && state.ruleForm.tenantType != undefined">
-								<el-option label="MySql" :value="0" />
-								<el-option label="SqlServer" :value="1" />
-								<el-option label="Sqlite" :value="2" />
-								<el-option label="Oracle" :value="3" />
-								<el-option label="PostgreSQL" :value="4" />
-								<el-option label="Dm" :value="5" />
-								<el-option label="Kdbndp" :value="6" />
-								<el-option label="Oscar" :value="7" />
-								<el-option label="MySqlConnector" :value="8" />
-								<el-option label="Access" :value="9" />
-								<el-option label="OpenGauss" :value="10" />
-								<el-option label="QuestDB" :value="11" />
-								<el-option label="HG" :value="12" />
-								<el-option label="ClickHouse" :value="13" />
-								<el-option label="GBase" :value="14" />
-								<el-option label="Custom" :value="900" />
-							</el-select>
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<h4>电池2</h4>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="亏电池包编码" prop="downBatteryNo">
+							<el-input v-model="state.ruleForm.batteryList[1].downBatteryNo" placeholder="" clearable />
 						</el-form-item>
-					</el-col> -->
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="入仓仓位" prop="downBatteryBinNo">
+							<el-input v-model="state.ruleForm.batteryList[1].downBatteryBinNo" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="亏电池包soc" prop="downBatterySoc">
+							<el-input v-model="state.ruleForm.batteryList[1].downBatterySoc" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="满电池包编码" prop="upBatteryNo">
+							<el-input v-model="state.ruleForm.batteryList[1].upBatteryNo" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="出仓仓位" prop="upBatteryBinNo">
+							<el-input v-model="state.ruleForm.batteryList[1].upBatteryBinNo" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="满电池包soc" prop="upBatterySoc">
+							<el-input v-model="state.ruleForm.batteryList[1].upBatterySoc" placeholder="" clearable />
+						</el-form-item>
+					</el-col>
 				</el-row>
 			</el-form>
 			<template #footer>
@@ -171,28 +184,38 @@ const state = reactive({
 // 打开弹窗
 const openDialog = (row: any, num: number) => {
 	// console.log(num, '---');
+	let str = JSON.parse(JSON.stringify(row));
 
 	if (num == 2) {
-		let str = JSON.parse(JSON.stringify(row));
-
-		if (str.batteryList.length > 0) {
-			str.downBatteryNo = str.batteryList[0].downBatteryNo;
-			str.downBatteryBinNo = str.batteryList[0].downBatteryBinNo;
-			str.downBatterySoc = str.batteryList[0].downBatterySoc;
-			str.upBatteryNo = str.batteryList[0].upBatteryNo;
-			str.upBatteryBinNo = str.batteryList[0].upBatteryBinNo;
-			str.upBatterySoc = str.batteryList[0].upBatterySoc;
-		} else {
-			str.downBatteryNo = null;
-			str.downBatteryBinNo = null;
-			str.downBatterySoc = null;
-			str.upBatteryNo = null;
-			str.upBatteryBinNo = null;
-			str.upBatterySoc = null;
-		}
+		// if (str.batteryList.length > 0) {
+		// 	str.downBatteryNo = str.batteryList[0].downBatteryNo;
+		// 	str.downBatteryBinNo = str.batteryList[0].downBatteryBinNo;
+		// 	str.downBatterySoc = str.batteryList[0].downBatterySoc;
+		// 	str.upBatteryNo = str.batteryList[0].upBatteryNo;
+		// 	str.upBatteryBinNo = str.batteryList[0].upBatteryBinNo;
+		// 	str.upBatterySoc = str.batteryList[0].upBatterySoc;
+		// } else {
+		// 	str.downBatteryNo = null;
+		// 	str.downBatteryBinNo = null;
+		// 	str.downBatterySoc = null;
+		// 	str.upBatteryNo = null;
+		// 	str.upBatteryBinNo = null;
+		// 	str.upBatterySoc = null;
+		// }
 		state.ruleForm = str;
 	} else {
-		state.ruleForm = JSON.parse(JSON.stringify(row));
+		let item = {
+			downBatteryNo: 0,
+			downBatteryBinNo: 0,
+			downBatterySoc: 0,
+			upBatteryNo: 0,
+			upBatteryBinNo: 0,
+			upBatterySoc: 0,
+		};
+		console.log(str, 'str');
+		let array = [item, item];
+		state.ruleForm['batteryList'] = array;
+		// state.ruleForm = str;
 	}
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
@@ -215,20 +238,20 @@ const submit = () => {
 		if (!valid) return;
 
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
-			if (state.ruleForm.hasOwnProperty('downBatteryNo')) {
-				state.ruleForm.batteryList[0].downBatteryNo = state.ruleForm.downBatteryNo == ''? null: state.ruleForm.downBatteryNo;
-				state.ruleForm.batteryList[0].downBatteryBinNo = state.ruleForm.downBatteryBinNo == ''? null: state.ruleForm.downBatteryBinNo;
-				state.ruleForm.batteryList[0].downBatterySoc = state.ruleForm.downBatterySoc == ''? null: state.ruleForm.downBatterySoc;
-				state.ruleForm.batteryList[0].upBatteryNo = state.ruleForm.upBatteryNo == ''? null: state.ruleForm.upBatteryNo;
-				state.ruleForm.batteryList[0].upBatteryBinNo = state.ruleForm.upBatteryBinNo == ''? null: state.ruleForm.upBatteryBinNo;
-				state.ruleForm.batteryList[0].upBatterySoc = state.ruleForm.upBatterySoc == ''? null: state.ruleForm.upBatterySoc;
-				delete state.ruleForm['downBatteryNo'];
-				delete state.ruleForm['downBatteryBinNo'];
-				delete state.ruleForm['downBatterySoc'];
-				delete state.ruleForm['upBatteryNo'];
-				delete state.ruleForm['upBatteryBinNo'];
-				delete state.ruleForm['upBatterySoc'];
-			}
+			// if (state.ruleForm.hasOwnProperty('downBatteryNo')) {
+			// 	state.ruleForm.batteryList[0].downBatteryNo = state.ruleForm.downBatteryNo == '' ? null : state.ruleForm.downBatteryNo;
+			// 	state.ruleForm.batteryList[0].downBatteryBinNo = state.ruleForm.downBatteryBinNo == '' ? null : state.ruleForm.downBatteryBinNo;
+			// 	state.ruleForm.batteryList[0].downBatterySoc = state.ruleForm.downBatterySoc == '' ? null : state.ruleForm.downBatterySoc;
+			// 	state.ruleForm.batteryList[0].upBatteryNo = state.ruleForm.upBatteryNo == '' ? null : state.ruleForm.upBatteryNo;
+			// 	state.ruleForm.batteryList[0].upBatteryBinNo = state.ruleForm.upBatteryBinNo == '' ? null : state.ruleForm.upBatteryBinNo;
+			// 	state.ruleForm.batteryList[0].upBatterySoc = state.ruleForm.upBatterySoc == '' ? null : state.ruleForm.upBatterySoc;
+			// 	delete state.ruleForm['downBatteryNo'];
+			// 	delete state.ruleForm['downBatteryBinNo'];
+			// 	delete state.ruleForm['downBatterySoc'];
+			// 	delete state.ruleForm['upBatteryNo'];
+			// 	delete state.ruleForm['upBatteryBinNo'];
+			// 	delete state.ruleForm['upBatterySoc'];
+			// }
 			const response = await getAPI(SysReplaceLogOnlyApi).apiSysReplaceLogUpdatePost(state.ruleForm);
 			if (response.data.isSuccess) {
 				ElMessage.success('修改成功');
@@ -239,31 +262,31 @@ const submit = () => {
 			// await getAPI(SysReplaceLogApi).apiSysTenantAddPost(state.ruleForm);
 			// console.log(state.ruleForm, 'state.ruleForm');
 
-			let params = {
-				sn: state.ruleForm.sn,
-				cloudSn: state.ruleForm.cloudSn,
-				vehicleNo: state.ruleForm.vehicleNo,
-				vehicleVin: state.ruleForm.vehicleVin,
-				swapBeginTime: state.ruleForm.swapBeginTime,
-				swapEndTime: state.ruleForm.swapEndTime,
-				vehicleEnterTime: state.ruleForm.vehicleEnterTime,
-				vehicleLeaveTime: state.ruleForm.vehicleLeaveTime,
-				swapResult: state.ruleForm.swapResult,
-				failReason: state.ruleForm.failReason,
-				cloudReportStatus: state.ruleForm.cloudReportStatus,
-				swapWay: state.ruleForm.swapWay,
-				batteryList: [
-					{
-						downBatteryNo: state.ruleForm.downBatteryNo,
-						downBatteryBinNo: state.ruleForm.downBatteryBinNo,
-						downBatterySoc: state.ruleForm.downBatterySoc,
-						upBatteryNo: state.ruleForm.upBatteryNo,
-						upBatteryBinNo: state.ruleForm.upBatteryBinNo,
-						upBatterySoc: state.ruleForm.upBatterySoc,
-					},
-				],
-			};
-			const response = await getAPI(SysReplaceLogOnlyApi).apiSwapOrderAddPost(params);
+			// let params = {
+			// 	sn: state.ruleForm.sn,
+			// 	cloudSn: state.ruleForm.cloudSn,
+			// 	vehicleNo: state.ruleForm.vehicleNo,
+			// 	vehicleVin: state.ruleForm.vehicleVin,
+			// 	swapBeginTime: state.ruleForm.swapBeginTime,
+			// 	swapEndTime: state.ruleForm.swapEndTime,
+			// 	vehicleEnterTime: state.ruleForm.vehicleEnterTime,
+			// 	vehicleLeaveTime: state.ruleForm.vehicleLeaveTime,
+			// 	swapResult: state.ruleForm.swapResult,
+			// 	failReason: state.ruleForm.failReason,
+			// 	cloudReportStatus: state.ruleForm.cloudReportStatus,
+			// 	swapWay: state.ruleForm.swapWay,
+			// 	batteryList: [
+			// 		{
+			// 			downBatteryNo: state.ruleForm.downBatteryNo,
+			// 			downBatteryBinNo: state.ruleForm.downBatteryBinNo,
+			// 			downBatterySoc: state.ruleForm.downBatterySoc,
+			// 			upBatteryNo: state.ruleForm.upBatteryNo,
+			// 			upBatteryBinNo: state.ruleForm.upBatteryBinNo,
+			// 			upBatterySoc: state.ruleForm.upBatterySoc,
+			// 		},
+			// 	],
+			// };
+			const response = await getAPI(SysReplaceLogOnlyApi).apiSwapOrderAddPost(state.ruleForm);
 			if (response.data.isSuccess) {
 				ElMessage.success('添加成功');
 			} else {

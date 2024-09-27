@@ -601,7 +601,8 @@ watch(
 
 <style scoped lang="scss">
 .layout-navbars-tagsview {
-	background-color: var(--el-color-white);
+	// background-color: var(--el-color-white);
+	background-color: #28353f;
 	border-bottom: 1px solid var(--next-border-color-light);
 	position: relative;
 	z-index: 1999;
@@ -630,6 +631,7 @@ watch(
 			border-radius: 2px;
 			position: relative;
 			z-index: 0;
+			color: #fff;
 			cursor: pointer;
 			justify-content: space-between;
 			&:hover {

@@ -9,7 +9,7 @@ import other from '/@/utils/other';
 import ElementPlus from 'element-plus';
 import '/@/theme/index.scss';
 import VueGridLayout from 'vue-grid-layout';
-
+import DataVVue3 from '@kjgl77/datav-vue3'
 import VForm3 from 'vform3-builds'; // VForm3表单设计
 import 'vform3-builds/dist/designer.style.css'; // VForm3表单设计样式
 import VueSignaturePad from 'vue-signature-pad'; // 电子签名
@@ -18,13 +18,16 @@ import 'vue3-tree-org/lib/vue3-tree-org.css'; // 组织架构图样式
 import 'animate.css'; // 动画库
 import './assets/font/fonts.css'
 import "animate.css/animate.min.css";
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import { disAutoConnect } from 'vue-plugin-hiprint';
 disAutoConnect();
 
 const app = createApp(App);
-
+for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+    app.component(key, component)
+}
 directive(app);
 other.elSvg(app);
 
-app.use(pinia).use(router).use(ElementPlus).use(i18n).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).mount('#app');
+app.use(pinia).use(router).use(ElementPlus).use(DataVVue3).use(i18n).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).mount('#app');

@@ -80,6 +80,7 @@
 	height: 45px !important;
 	line-height: 45px !important;
 	margin: 0 0 1px 0;
+	color: #fff !important;
 }
 //.el-menu-item,
 .el-sub-menu__title {
@@ -111,7 +112,8 @@
 .el-sub-menu.is-active .el-sub-menu__title,
 .el-sub-menu:not(.is-opened):hover .el-sub-menu__title {
 	@extend .el-menu-hover-bg-color;
-	color: var(--el-color-primary-dark-2);
+	// color: var(--el-color-primary-dark-2);
+	color: #fff;
 }
 .el-sub-menu:not(.is-active) .el-sub-menu__title {
 	color: var(--next-bg-menuBarColor);

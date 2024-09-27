@@ -51,6 +51,7 @@ const onThemeConfigChange = () => {
 		display: inline-block;
 		font-weight: 800;
 		font-size: 18px;
+		color: #fff;
 	}
 	&:hover {
 		span {

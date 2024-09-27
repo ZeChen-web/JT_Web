@@ -66,6 +66,7 @@ export * from './apis/sys-repairedInfo-api';//zz
 export * from './apis/sys-com-state-start-info-api';//zz
 export * from './apis/sys-com-state-end-info-api';//zz
 export * from './apis/sys-replace-status-log-api';//zz
+export * from './apis/sys-homepage-api';//zz
 export * from './apis/sys-day-swap-run-result-api';
 export * from './apis/sys-side-basis-api';
 export * from './apis/sys-electricity-api';
@@ -73,4 +74,9 @@ export * from './apis/sys-system-baseconfig-api';
 export * from './apis/sys-battery-log-api';
 export * from './apis/sys-equip-alarm-log-api';
 export * from './apis/sys-equipinfo-api';
+export * from './apis/sys-bty-mode-info-api';
+export * from './apis/sys-charg-capacity-api';
+export * from './apis/sys-charg-manual-api';
+
+
 

@@ -17,6 +17,17 @@
 				<!-- <el-form-item label="充电枪编号">
 					<el-input v-model="state.queryParams.chargerGunNo" placeholder="充电枪编号" clearable />
 				</el-form-item> -->
+				<el-form-item label="时间">
+					<el-date-picker
+						v-model="state.times"
+						type="datetimerange"
+						start-placeholder="开始"
+						end-placeholder="结束"
+						format="YYYY-MM-DD HH:mm:ss"
+						date-format="YYYY/MM/DD ddd"
+						time-format="A hh:mm:ss"
+					/>
+				</el-form-item>
 				<el-form-item>
 					<el-button-group>
 						<el-button type="primary" icon="ele-Search" @click="handleQuery"> 查询 </el-button>
@@ -82,20 +93,18 @@
 				<el-table-column prop="valleyElecCount" label="谷时段电量" align="center" show-overflow-tooltip />
 				<el-table-column prop="elecPriceModelVersion" label="电价版本号" align="center" show-overflow-tooltip />
 				<el-table-column prop="swapOrderSn" label="换电订单编号" width="100" align="center" show-overflow-tooltip />
-				<el-table-column prop="cloudReportStatus" label="上传云平台状态" width="130" align="center" show-overflow-tooltip>
+				<!-- <el-table-column prop="cloudReportStatus" label="上传云平台状态" width="130" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.cloudReportStatus === 0"> 未上传 </el-tag>
 						<el-tag v-if="scope.row.cloudReportStatus === 1"> 已上传 </el-tag>
 					</template>
-				</el-table-column>
-
+				</el-table-column> -->
+				<!-- 
 				<el-table-column label="操作" width="150" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" :disabled="scope.row.cmdStatus != 1 && scope.row.cloudReportStatus == 0"> 上报云端 </el-button>
-						<!-- <el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button> -->
-						<!-- <el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button> -->
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 			</el-table>
 			<el-pagination
 				v-model:currentPage="state.tableParams.pageNum"
@@ -131,6 +140,7 @@ const tableRef = ref<RefType>();
 // const grantMenuRef = ref<InstanceType<typeof GrantMenu>>();
 const state = reactive({
 	loading: false,
+	times: [],
 	selectlist: [] as EmptyObjectType[],
 	// tenantData: [] as Array<TenantOutput>,
 	tenantData: [],
@@ -140,6 +150,8 @@ const state = reactive({
 		chargerNo: undefined,
 		chargerGunNo: undefined,
 		swapOrderSn: undefined,
+		startTime: undefined,
+		endTime: undefined
 	},
 	tableParams: {
 		pageNum: 1,
@@ -147,7 +159,8 @@ const state = reactive({
 	},
 	toTal: 0 as any,
 	editTenantTitle: '',
-});222
+});
+222;
 
 onMounted(async () => {
 	handleQuery();
@@ -155,7 +168,11 @@ onMounted(async () => {
 
 // 查询操作
 const handleQuery = async () => {
-	state.loading = true;22
+	state.loading = true;
+	if (state.times.length > 0) {
+		state.queryParams.startTime = state.times[0];
+		state.queryParams.endTime = state.times[1];
+	}
 	let params = Object.assign(state.queryParams, state.tableParams);
 	var res = await getAPI(SysChargingRealReaultApi).apiSwapOrderQueryPagePost(params);
 	// console.log(res,"zheshi res")
@@ -167,6 +184,8 @@ const handleQuery = async () => {
 // 重置操作
 const resetQuery = () => {
 	state.queryParams.sn = undefined;
+	state.queryParams.startTime = undefined;
+	state.queryParams.endTime = undefined;
 	(state.queryParams.batteryNo = undefined), (state.queryParams.chargerNo = undefined), (state.queryParams.chargerGunNo = undefined), (state.queryParams.swapOrderSn = undefined), handleQuery();
 };
 
@@ -206,50 +225,7 @@ const handleCurrentChange = (val: number) => {
 const handleSelectionChange = (data: EmptyObjectType[]) => {
 	state.selectlist = data;
 };
-// 删除
-// const delReplace = (row: any) => {
-// 	// console.log(row, 'row');
 
-// 	ElMessageBox.confirm(`确定删除id为：【${row.id}】的数据吗?`, '提示', {
-// 		confirmButtonText: '确定',
-// 		cancelButtonText: '取消',
-// 		type: 'warning',
-// 	})
-// 		.then(async () => {
-// 			const ids = [row.id];
-// 			const response = await getAPI(SysChargingRealReaultApi).apiSysReplaceLogDeleteByIdsPost(ids);
-// 			if (response.data.isSuccess) {
-// 				ElMessage.success('删除成功');
-// 			} else {
-// 				ElMessage.error('删除失败');
-// 			}
-// 			// tableRef.value.handleList();
-// 			handleQuery();
-// 		})
-// 		.catch(() => {});
-// };
-//批量删除
-// const bacthDelete = () => {
-// 	if (state.selectlist.length == 0) return false;
-// 	ElMessageBox.confirm(`确定批量删除id为【${state.selectlist[0].id}】等${state.selectlist.length}个配置?`, '提示', {
-// 		confirmButtonText: '确定',
-// 		cancelButtonText: '取消',
-// 		type: 'warning',
-// 	})
-// 		.then(async () => {
-// 			const ids = state.selectlist.map((item) => {
-// 				return item.id;
-// 			});
-// 			var response = await getAPI(SysChargingRealReaultApi).apiSysReplaceLogDeleteByIdsPost(ids);
-// 			if (response.data.isSuccess) {
-// 				ElMessage.success('删除成功');
-// 			} else {
-// 				ElMessage.error('删除失败');
-// 			}
-// 			handleQuery();
-// 		})
-// 		.catch(() => {});
-// };
 
 // 上报云端
 const uploadcloud = (row: any) => {
