@@ -46,7 +46,7 @@
 					<el-button class="btn_swap" @click="handlelocalset(2)" :disabled="issetstatus_loc_re == 2">本地换电</el-button>
 					<el-button class="btn_swap" @click="handlelocalset(1)" :disabled="issetstatus_loc_re == 1">远程换电</el-button>
 				</div>
-				<!-- <div class="bot_item">
+				<div class="bot_item">
 					<div style="margin-left: 20px">
 						设置换电方式:
 						<el-radio-group v-model="isgetswapway" @change="handleremoteset">
@@ -58,7 +58,7 @@
 					<div class="public_flex" style="margin-left: 30px">
 						<el-switch v-model="value_blue" active-color="#13ce66" inactive-color="#ff4949" inactive-text="手刹检测" @change="handle_SetIsMonitoreEPBWork"> </el-switch>
 					</div>
-				</div> -->
+				</div>
 			</div>
 		</div>
 		<el-row :gutter="10" class="bot_maininfo">
@@ -123,7 +123,7 @@
 							</div>
 						</div>
 						<div class="bleth_status">
-							<div>
+							<!-- <div>
 								<div class="content_status">
 									<span>钥匙状态</span>
 									<div class="public_flex fouth_south">
@@ -132,7 +132,7 @@
 										<span :class="keyStatus == 0 ? 'blue_tooth_class' : ''">OFF</span>
 									</div>
 								</div>
-							</div>
+							</div> -->
 							<div>
 								<div class="content_status">
 									<span>锁止状态</span>
@@ -284,7 +284,7 @@ const steps_list = ref([
 		type: '1',
 	},
 	{
-		name: 'RFID扫描完成',
+		name: '车牌识别完成',
 		icon: 'el-icon-caret-right',
 		class: '',
 		type: '2',

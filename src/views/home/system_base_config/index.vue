@@ -101,7 +101,7 @@
 				</el-card>
 			</el-col>
 		</el-row>
-		<el-row :gutter="20" style="margin-top: 20px">
+		<!-- <el-row :gutter="20" style="margin-top: 20px">
 			
 			<el-col :span="12">
 				<el-card>
@@ -124,9 +124,9 @@
 							</template>
 						</el-popconfirm>
 					</div>
-				</el-card>
-			</el-col>
-			<el-col :span="12">
+				</el-card> 
+			</el-col>-->
+			<!-- <el-col :span="12">
 				<el-card>
 					<template #header>
 						<div class="card-header">
@@ -148,8 +148,8 @@
 						</el-popconfirm>
 					</div>
 				</el-card>
-			</el-col>
-		</el-row>
+			</el-col> 
+		</el-row>-->
 
 		<!-- <el-row :gutter="20" style="margin-top: 20px">
 			<el-col :span="12">

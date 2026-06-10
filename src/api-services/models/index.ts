@@ -1,3 +1,5 @@
+export * from './battery-info-input';
+export * from './car-info-input';
 export * from './account-type-enum';
 export * from './add-code-gen-input';
 export * from './add-config-input';

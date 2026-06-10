@@ -3,7 +3,7 @@
 		<div class="header_titles">
 			<div>
 				<span></span>
-				<span>紫金换电站控制平台</span>
+				<span>吉泰换电站控制平台</span>
 			</div>
 			<div class="back_gopush" @click="router.go(-1)">返回</div>
 		</div>

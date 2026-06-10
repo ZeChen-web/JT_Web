@@ -1,10 +1,10 @@
-<template>
+﻿<template>
 	<div style="height: calc(100vh - 100px)">
 		<div class="contents">
 			<!-- 左边 -->
 			<div style="width: 26%">
 				<div style="background-color: #28353f; height: 100%; border-radius: 8px; padding-top: 10px">
-					<span style="color: #fff; font-size: 26px; font-weight: 900; padding-left: 20px">紫金换电站控制平台</span>
+					<span style="color: #fff; font-size: 26px; font-weight: 900; padding-left: 20px">吉泰换电站控制平台</span>
 					<div class="swapper_order">
 						<div>
 							<el-icon color="#fff"><House /></el-icon>
@@ -18,7 +18,7 @@
 								</span>
 
 								<span style="font-family: UnidreamLED; margin-left: 10%; margin-top: 6%">
-									<div>运输重卡换电站</div>
+									<div>运输轻卡换电站</div>
 									<div style="display: flex; margin-top: 20px; margin-left: -15%">
 										<div v-if="info.stationStatus == 1" style="width: 15px; height: 15px; border-radius: 50%; background-color: aqua"></div>
 										<div v-else style="width: 15px; height: 15px; border-radius: 50%; background-color: gray"></div>
@@ -139,7 +139,7 @@
 									<span
 										>{{
 											item.chargeStatus == 0
-												? '未知'
+												? '待机'
 												: '--' || item.chargeStatus == 1
 													? '正在充电'
 													: '--' || item.chargeStatus == 2
@@ -151,7 +151,7 @@
 																: '--'
 										}}
 									</span>
-									<!-- 0-未知；1-正在充电；2-无电池；3-禁用；4-充电停止 -->
+									<!-- 0-待机；1-正在充电；2-无电池；3-禁用；4-充电停止 -->
 									<span>{{ item.chargingTime }} </span>
 									<span>{{ item.onceElectricCharge }} </span>
 									<span>{{ item.batteryNo }} </span>

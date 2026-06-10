@@ -9,6 +9,23 @@ import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
+import type { Plugin } from 'vite';
+
+/**
+ * 移除所有文件的 sourceMappingURL 注释（含 node_modules、src/bundles 等），
+ * 避免因缺失 .map 文件导致终端刷屏 "无法读取...源映射" 警告。
+ * Vite 开发模式下通过自己的机制处理 sourcemap，移除这些注释不影响调试。
+ */
+function stripSourcemap(): Plugin {
+	return {
+		name: 'strip-sourcemap',
+		enforce: 'pre',
+		transform(code, _id) {
+			return code.replace(/\/\/# sourceMappingURL=.+$/gm, '');
+		},
+	};
+}
+
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);
 };
@@ -23,6 +40,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 	fs.writeFileSync('./public/config.js', `window.__env__ = ${JSON.stringify(env, null, 2)} `);
 	return {
 		plugins: [
+			stripSourcemap(), // 消除第三方库缺失 .map 文件的警告
 			visualizer({ open: false }), // 开启可视化分析页面
 			CodeInspectorPlugin({
 				bundler: 'vite',
@@ -81,6 +99,11 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				},
 			},
 			rollupOptions: {
+				onwarn(warning, warn) {
+					// 忽略第三方库缺失 source map 的警告
+					if (warning.code === 'SOURCEMAP_ERROR') return;
+					warn(warning);
+				},
 				output: {
 					chunkFileNames: 'assets/js/[name]-[hash].js', // 引入文件名的名称
 					entryFileNames: 'assets/js/[name]-[hash].js', // 包的入口文件名称

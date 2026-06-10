@@ -48,8 +48,7 @@
 					</div>
 					<!-- echarts 表格 -->
 					<div class="batter_charts">
-						<div id="charts_content" ref="homeLineRef" v-if="isshowing_charts" class="hover_steam_in"></div>
-						<div id="charts_content_EQM" ref="homeLineRef_EQM" v-else class="hover_steam_in"></div>
+						<div id="charts_content" ref="homeLineRef" class="hover_steam_in"></div>
 					</div>
 				</div>
 			</el-col>
@@ -71,7 +70,7 @@
 					<!--  -->
 
 					<div class="center_table">
-						<div v-for="(item, index) in batter_list" :key="index">
+						<div v-for="(item, index) in batter_list" :key="index" :class="{ 'cache-bin-card': item.cacheBinFlag == 1 }">
 							<div class="tops_info">
 								<div style="flex-direction: column">
 									<div class="title">
@@ -86,8 +85,8 @@
 								</div>
 							</div>
 							<div class="tops_info btns">
-								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.chargeStatus != 1 && item.exists == 1 && item.amtLock == 0">移库</el-button>
-								<el-dropdown @command="handleCommand($event, item)">
+								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.exists == 1 && item.amtLock == 0 && (item.cacheBinFlag == 1 || item.chargeStatus != 1)">移库</el-button>
+								<el-dropdown @command="handleCommand($event, item)" v-if="item.cacheBinFlag != 1">
 									<el-button type="primary">
 										操作<el-icon class="el-icon--right"><arrow-down /></el-icon>
 									</el-button>
@@ -96,18 +95,16 @@
 											<el-dropdown-item command="a" v-if="item.chargeStatus != 1">充电启动</el-dropdown-item>
 											<el-dropdown-item command="b" v-if="item.chargeStatus != 1">功率设置</el-dropdown-item>
 											<el-dropdown-item command="c">充电停止</el-dropdown-item>
-											<el-dropdown-item command="f">辅源开</el-dropdown-item>
-											<el-dropdown-item command="e">辅源关</el-dropdown-item>
 											<!-- <el-dropdown-item command="d">详细信息</el-dropdown-item> -->
 										</el-dropdown-menu>
 									</template>
 								</el-dropdown>
 							</div>
-							<div class="info_bottom">
+							<div class="info_bottom" v-if="item.cacheBinFlag != 1">
 								<div>
 									<span>工作状态:</span>
 									<span>
-										<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
+										<el-tag v-if="item.chargeStatus == 0" type="info">待机</el-tag>
 										<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
 										<el-tag v-if="item.chargeStatus == 2" type="danger">无电池</el-tag>
 										<el-tag v-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
@@ -171,8 +168,8 @@
 
 		<el-dialog v-model="dialogFormVisible_power" title="设置充电机功率" width="500">
 			<el-form :model="form_power" ref="ruleFormRef_power">
-				<el-form-item label="充电机功率(KW)" prop="power" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
-					<el-input-number v-model="form_power.power" :min="1" :max="380" />
+				<el-form-item label="充电机功率(%，最大150KW)" prop="power" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
+					<el-input-number v-model="form_power.power" :min="1" :max="100" />
 				</el-form-item>
 			</el-form>
 			<template #footer>
@@ -245,7 +242,6 @@ const table_error_list = ref(null);
 const movedialogVisible = ref(false);
 const dialogFormVisible_power = ref(false);
 const demo_loading = ref(false);
-const isshowing_charts = ref(false);
 const innerVisible = ref(false);
 const moveruleForm = ref({
 	name: undefined,
@@ -275,42 +271,25 @@ const ChooseSpace = ref({
 	chargeSoc: 0,
 });
 const timer = ref(null);
-const timer_charts = ref(null);
 const seven_x_data = ref([]);
-const seven_x_data_EQM = ref([]);
 const seven_y_data_emeterEnergy = ref([]);
-const seven_y_data_emeterEnergyChange = ref([]);
 onMounted(async () => {
 	handle_charge();
 	timer.value = setInterval(() => {
 		handle_charge();
 	}, 4000);
-	timer_charts.value = setInterval(() => {
-		isshowing_charts.value = !isshowing_charts.value;
-		if (isshowing_charts.value) {
-			nextTick(() => {
-				initLineChart();
-			});
-		} else {
-			nextTick(() => {
-				initLineChart_EQM();
-			});
-		}
-	}, 10000);
 	handle_chargeBin();
 	// handle_char_info_table();
 	initEchartsResize();
 	handle_char_count();
 	handle_getsoc();
 	handle_BatteryStatusInfo();
-	handle_apiSevenDaysElectricalEnergyGet();
+			nextTick(() => { initLineChart(); });
 });
 
 onBeforeUnmount(() => {
 	clearInterval(timer.value);
-	clearInterval(timer_charts.value);
 	timer.value = null;
-	timer_charts.value = null;
 });
 // 由于页面缓存原因，keep-alive
 onActivated(() => {
@@ -338,7 +317,7 @@ const handle_getsoc = async () => {
 const handle_chargestatus = async (data) => {
 	switch (data) {
 		case 0:
-			return '未知';
+			return '待机';
 		case 1:
 			return '正在充电';
 		case 2:
@@ -376,36 +355,6 @@ const handle_BatteryStatusInfo = async () => {
 const handle_char_count = async () => {
 	const response = await getAPI(SysChargeMonitorApi).apiGetSwapAndChargingCountData();
 	char_nums_obj.value = response.data.data;
-};
-
-const handle_apiSevenDaysElectricalEnergyGet = async () => {
-	const response = await getAPI(SysChargeMonitorApi).apiSevenDaysElectricalEnergyGet();
-	let str_emeterEnergy = response.data.data?.emeterEnergy;
-	let str_emeterEnergyChange = response.data.data?.emeterEnergyChange;
-	let x_data = [];
-	let x_data_EQM = [];
-	let emeterEnergy_y_data = [];
-	let emeterEnergyChange_y_data = [];
-	if (str_emeterEnergy.length > 0) {
-		for (var i = 0; i < str_emeterEnergy.length; i++) {
-			let uploadTime = new RegExp('00:00:00');
-			x_data.push(str_emeterEnergy[i].uploadTime.replace(uploadTime, ''));
-			// x_data.push(str_emeterEnergy[i].uploadTime);
-			emeterEnergy_y_data.push(str_emeterEnergy[i].value);
-		}
-		for (var i = 0; i < str_emeterEnergyChange.length; i++) {
-			let uploadTime = new RegExp('00:00:00');
-			x_data_EQM.push(str_emeterEnergy[i].uploadTime.replace(uploadTime, ''));
-			emeterEnergyChange_y_data.push(str_emeterEnergy[i].value);
-		}
-	}
-	seven_x_data.value = x_data;
-	seven_x_data_EQM.value = x_data_EQM;
-	seven_y_data_emeterEnergy.value = emeterEnergy_y_data;
-	seven_y_data_emeterEnergyChange.value = emeterEnergyChange_y_data;
-	nextTick(() => {
-		initLineChart_EQM();
-	});
 };
 
 const handle_char_info_table = async () => {
@@ -601,53 +550,6 @@ const initLineChart = () => {
 	};
 	state_chart.value.homeChartOne.setOption(option);
 	state_chart.value.myCharts.push(state_chart.value.homeChartOne);
-};
-
-const initLineChart_EQM = () => {
-	state_chart.value.homeChartTwo = markRaw(echarts.init(homeLineRef_EQM.value, state_chart.value.theme));
-	const option_EQM = {
-		backgroundColor: '',
-		title: {
-			text: '整站七天内交流电能数据',
-			x: 'left',
-			textStyle: { fontSize: '15', color: '#ffffff' },
-		},
-		grid: { top: 70, right: 20, bottom: 30, left: 30 },
-		tooltip: {
-			trigger: 'axis',
-		},
-		legend: { data: ['交流'], right: 0 },
-		xAxis: {
-			data: seven_x_data_EQM.value,
-		},
-		yAxis: [
-			{
-				type: 'value',
-				name: '(kwh)',
-				splitLine: { show: true, lineStyle: { type: 'dashed', color: '#ffffff' } },
-			},
-		],
-		series: [
-			{
-				name: '交流',
-				type: 'line',
-				symbolSize: 6,
-				symbol: 'circle',
-				smooth: true,
-				data: seven_y_data_emeterEnergyChange.value,
-				lineStyle: { color: '#ffffff' },
-				itemStyle: { color: '#ffffff', borderColor: '#ffffff' },
-				areaStyle: {
-					color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-						{ offset: 0, color: '#ffffff' },
-						{ offset: 1, color: '#ffffff' },
-					]),
-				},
-			},
-		],
-	};
-	state_chart.value.homeChartTwo.setOption(option_EQM);
-	state_chart.value.myCharts.push(state_chart.value.homeChartTwo);
 };
 
 const initLineChart_Three = () => {

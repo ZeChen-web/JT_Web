@@ -46,7 +46,7 @@
 			:data="state.data"
 			:border="setBorder"
 			:stripe="setStripe"
-			v-bind="$attrs"
+			v-bind="tableAttrs"
 			row-key="id"
 			default-expand-all
 			style="width: 100%"
@@ -57,7 +57,7 @@
 		>
 			<el-table-column type="selection" :reserve-selection="true" :width="30" v-if="config.isSelection && config.showSelection" />
 			<el-table-column type="index" label="序号" align="center" :width="60" v-if="config.isSerialNo" />
-			<el-table-column v-for="(item, index) in setHeader" :key="index" v-bind="item">
+			<el-table-column v-for="(item, index) in setHeader" :key="index" v-bind="getColumnBindProps(item)">
 				<!-- 自定义列插槽，插槽名为columns属性的prop -->
 				<template #default="scope" v-if="!item.children && $slots[item.prop]">
 					<formatter v-if="item.formatter" :fn="item.formatter(scope.row, scope.column, scope.cellValue, scope.index)"> </formatter>
@@ -80,7 +80,7 @@
 						{{ getProperty(scope.row, item.prop) }}
 					</template>
 				</template>
-				<el-table-column v-for="(childrenItem, childrenIndex) in item.children" :key="childrenIndex" v-bind="childrenItem">
+				<el-table-column v-for="(childrenItem, childrenIndex) in item.children" :key="childrenIndex" v-bind="getColumnBindProps(childrenItem)">
 					<!-- 自定义列插槽，插槽名为columns属性的prop -->
 					<template #default="scope" v-if="$slots[childrenItem.prop]">
 						<formatter v-if="childrenItem.formatter" :fn="childrenItem.formatter(scope.row, scope.column, scope.cellValue, scope.index)"> </formatter>
@@ -129,7 +129,7 @@
 </template>
 
 <script setup lang="ts" name="netxTable">
-import { reactive, computed, nextTick, ref, onMounted } from 'vue';
+import { reactive, computed, nextTick, ref, onMounted, useAttrs } from 'vue';
 import { ElMessage } from 'element-plus';
 import Sortable from 'sortablejs';
 import { storeToRefs } from 'pinia';
@@ -179,6 +179,40 @@ const props = defineProps({
 
 // 定义子组件向父组件传值/事件，pageChange-翻页事件，selectionChange-表格多选事件，可以在父组件处理批量删除/修改等功能，sortHeader-拖拽列顺序事件
 const emit = defineEmits(['pageChange', 'selectionChange', 'sortHeader']);
+
+// 过滤 $attrs，只保留可安全设置为 DOM 属性的原始值，避免对象/数组传递给 setAttribute 导致 "Cannot convert object to primitive value" 错误
+const attrs = useAttrs();
+const tableAttrs = computed(() => {
+	const filtered: Record<string, unknown> = {};
+	for (const key in attrs) {
+		const val = attrs[key];
+		if (val === null || val === undefined) continue;
+		const type = typeof val;
+		if (type === 'string' || type === 'number' || type === 'boolean') {
+			filtered[key] = val;
+		}
+	}
+	return filtered;
+});
+
+// 过滤列属性，只保留 el-table-column 的有效 props，避免自定义属性（如 isCheck、hideCheck、formatter、children 等）被设置为 DOM 属性
+const elTableColumnProps = new Set([
+	'prop', 'label', 'width', 'minWidth', 'maxWidth', 'align', 'headerAlign', 'footerAlign',
+	'sortable', 'sortBy', 'sortOrders', 'resizable', 'reserveSelection', 'fixed',
+	'showOverflowTooltip', 'filterMethod', 'filteredValue', 'filters', 'filterPlacement',
+	'filterMultiple', 'filterClassName', 'selectable', 'type', 'index', 'columnKey',
+	'class', 'className', 'formatter', 'headerCellClass', 'cellClass',
+]);
+
+function getColumnBindProps(item: Record<string, unknown>) {
+	const filtered: Record<string, unknown> = {};
+	for (const key in item) {
+		if (elTableColumnProps.has(key) || key.startsWith('on')) {
+			filtered[key] = item[key];
+		}
+	}
+	return filtered;
+}
 
 // 定义变量内容
 const toolSetRef = ref();

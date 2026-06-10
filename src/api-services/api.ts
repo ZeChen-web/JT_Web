@@ -77,6 +77,6 @@ export * from './apis/sys-equipinfo-api';
 export * from './apis/sys-bty-mode-info-api';
 export * from './apis/sys-charg-capacity-api';
 export * from './apis/sys-charg-manual-api';
-
-
+export * from './apis/sys-battery-info-api';
+export * from './apis/sys-car-info-api';
 

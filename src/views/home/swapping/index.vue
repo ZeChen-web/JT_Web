@@ -40,6 +40,8 @@
 							<el-button class="btn_swap" :disabled="isbatter_btn == 1">自动换电</el-button>
 						</template>
 					</el-popconfirm>
+					<el-button class="btn_swap" @click="handlelocalset(1)" :disabled="issetstatus_loc_re == 1">本地换电</el-button>
+					<el-button class="btn_swap" @click="handlelocalset(2)" :disabled="issetstatus_loc_re == 2">远程换电</el-button>
 				</div>
 			</div>
 			<div class="times_now">
@@ -285,7 +287,7 @@
 									<el-tag type="success" v-if="item.amtLock == 1">锁定</el-tag>
 									<el-tag type="danger" v-else>未锁定</el-tag>
 								</div>
-								<div>
+								<div v-if="item.cacheBinFlag != 1">
 									<span>充电机工作状态：</span>
 									<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
 									<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>

@@ -62,6 +62,15 @@
   color: #fff;
   border: unset !important;
 }
+
+.btn_swap.is-disabled,
+.btn_swap[disabled] {
+  background: #3a5e6e !important;
+  color: #888 !important;
+  box-shadow: none !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .public_flex {
   display: flex;
   align-items: center;

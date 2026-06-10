@@ -115,9 +115,9 @@
 								<span>{{ item.name }}</span>
 								<i class="el-icon-copy-document"></i>
 							</div>
-							<span>功率(kW):{{ (item.power / 1000).toFixed(2) }}</span>
-							<span>当前状态: {{ item.status == 0 ? '禁用' : '启用' }}</span>
-							<el-button class="moving" size="small" type="success" @click="handle_remove(item.no)" v-if="(item.chargeStatus == 2 || item.chargeStatus == 4) && item.exists == 1 && item.amtLock == 0"
+							<span v-if="item.cacheBinFlag != 1">功率(kW):{{ (item.power / 1000).toFixed(2) }}</span>
+							<span v-if="item.cacheBinFlag != 1">当前状态: {{ item.status == 0 ? '禁用' : '启用' }}</span>
+							<el-button class="moving" size="small" type="success" @click="handle_remove(item.no)" v-if="item.exists == 1 && item.amtLock == 0 && (item.cacheBinFlag == 1 || item.chargeStatus == 2 || item.chargeStatus == 4)"
 								>移仓</el-button
 							>
 							<el-popconfirm title="确定要设置禁用吗？" @confirm="dele_handle(item.no)" v-if="item.status == 1">
@@ -154,7 +154,7 @@
 						>
 							<el-table-column type="expand">
 								<template #default="props">
-									<el-row>
+									<el-row v-if="props.row.cacheBinFlag != 1">
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">充电时间:{{ props.row.chargingTime }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">剩余时间:{{ props.row.estimatedRemainingTime }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">充电电量:{{ props.row.onceElectricCharge }}</el-col>
@@ -171,22 +171,27 @@
 							<el-table-column prop="soc" label="当前SOC(%)" align="center"> </el-table-column>
 							<el-table-column label="电池状态" align="center">
 								<template #default="scope">
-									<el-tag v-if="scope.row.chargeStatus == 0"> 未知 </el-tag>
+									<template v-if="scope.row.cacheBinFlag != 1">
+										<el-tag v-if="scope.row.chargeStatus == 0"> 未知 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 1"> 正在充电 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 2"> 默认 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 3"> 禁用 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 4"> 充电完成 </el-tag>
+									</template>
 								</template>
 							</el-table-column>
 							<el-table-column label="充电机是否连接" width="200" align="center">
 								<template v-slot="scope">
-									<el-tag v-if="scope.row.chargeConnectFlag" type="success"> 连接 </el-tag>
+									<template v-if="scope.row.cacheBinFlag != 1">
+										<el-tag v-if="scope.row.chargeConnectFlag" type="success"> 连接 </el-tag>
 									<el-tag v-if="scope.row.chargeConnectFlag == false" type="info"> 未连接 </el-tag>
+									</template>
 								</template>
 							</el-table-column>
 							<el-table-column label="电池操作" width="200" align="center">
 								<template v-slot="scope">
-									<el-popconfirm title="确定要设置启动吗？" @confirm="getSWAPMONITORING_CHARGESTART(scope.row.no)">
+									<template v-if="scope.row.cacheBinFlag != 1">
+										<el-popconfirm title="确定要设置启动吗？" @confirm="getSWAPMONITORING_CHARGESTART(scope.row.no)">
 										<template #reference>
 											<el-button size="small" type="primary">充电启动</el-button>
 										</template>
@@ -196,6 +201,7 @@
 											<el-button size="small" type="danger">充电停止</el-button>
 										</template>
 									</el-popconfirm>
+									</template>
 								</template>
 							</el-table-column>
 						</el-table>

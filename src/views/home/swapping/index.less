@@ -79,6 +79,15 @@
 	// background: #1f34d5;
 	// color: #fff;
 	// margin-right: 15px;
+
+	&.is-disabled,
+	&[disabled] {
+		background: #3a5e6e !important;
+		color: #888 !important;
+		box-shadow: none !important;
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
 }
 
 .public_flex {
