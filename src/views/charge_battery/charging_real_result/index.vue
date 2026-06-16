@@ -56,7 +56,8 @@
 				</el-table-column>
 
 				<el-table-column prop="chargerNo" label="充电机编号" align="center" show-overflow-tooltip />
-				<!-- <el-table-column prop="chargerGunNo" label="充电枪编号" align="center" show-overflow-tooltip /> -->
+				<el-table-column prop="chargerGunNo" label="充电枪编号" align="center" show-overflow-tooltip />
+				<el-table-column prop="no" label="仓位号" align="center" show-overflow-tooltip />
 				<!-- <el-table-column prop="tenantType" label="租户类型" width="100" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.tenantType === 0"> ID隔离 </el-tag>
@@ -102,7 +103,7 @@
 				
 				<el-table-column label="操作" width="150" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" :disabled="scope.row.cmdStatus != 1 && scope.row.cloudReportStatus == 0"> 上报云端 </el-button>
+						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" :disabled="scope.row.cloudReportStatus == 1"> 上报云端 </el-button>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -229,7 +230,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 
 // 上报云端
 const uploadcloud = (row: any) => {
-	ElMessageBox.confirm(`确定上报云端id为【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定上报订单为【${row.sn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

@@ -1,5 +1,5 @@
 window.__env__ = {
-  "VITE_PORT": "9000",
+  "VITE_PORT": "8090",
   "VITE_OPEN": "false",
   "VITE_OPEN_CDN": "false",
   "VITE_PUBLIC_PATH": "",

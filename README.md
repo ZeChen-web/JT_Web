@@ -57,6 +57,7 @@ pnpm install
 
 # 运行项目
 pnpm run dev
+npm run dev
 
 # 打包发布
 pnpm run build

@@ -286,7 +286,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 
 // 上报云端
 const uploadcloud = (row: any) => {
-	ElMessageBox.confirm(`确定上报云端id为【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定上报订单为【${row.sn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

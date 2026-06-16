@@ -23,169 +23,35 @@ import { statusCloudReportStatus } from './statusCloudReportStatus-enum';
 * @interface UpdateReplaceLogInput
 */
 export interface UpdateReplaceLogInput {
-    /**
-        * 
-        *
-        * @type {string}
-        * @memberof UpdateReplaceLogInput
-        */
+
     id?: string | null;
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     sn?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     cloudSn?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     vehicleNo?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     vehicleMac?: string | null;
-    /**
-        * 
-        *
-        * @type {string}
-        * @memberof UpdateReplaceLogInput
-        */
     vehicleEnterTime?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     vehicleLeaveTime?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     vehicleVin?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     swapBeginTime?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     swapEndTime?: string | null;
-
-    /**
-     * 
-     *
-     * @type {statusSwapResult}
-     * @memberof UpdateReplaceLogInput
-     */
     swapResult?: statusSwapResult;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     failReason?: string | null;
-
-    /**
-     * 
-     *
-     * @type {statusCloudReportStatus}
-     * @memberof UpdateReplaceLogInput
-     */
     cloudReportStatus?: statusCloudReportStatus;
-
-    /**
-         * 
-         *
-         * @type {Array}
-         * @memberof UpdateReplaceLogInput
-         */
-    batteryList?: Array<string> | []
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
+    batteryList?: BatteryItem[]
     downBatteryNo?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     downBatteryBinNo?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     downBatterySoc?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     upBatteryNo?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     upBatteryBinNo?: string | null;
-
-    /**
-     * 
-     *
-     * @type {string}
-     * @memberof UpdateReplaceLogInput
-     */
     upBatterySoc?: string | null;
-
-    /**
-   * 
-   *
-   * @type {number}
-   * @memberof UpdateReplaceLogInput
-   */
     swapWay?: number | null;
+}
+
+export interface BatteryItem {
+    downBatteryNo?: string | null
+    downBatteryBinNo?: string | null
+    downBatterySoc?: string | null
+    upBatteryNo?: string | null
+    upBatteryBinNo?: string | null
+    upBatterySoc?: string | null
 }

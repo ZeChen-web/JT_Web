@@ -1,5 +1,5 @@
 ﻿<template>
-	<div style="height: calc(100vh - 100px)">
+	<div style="height: calc(100vh - 70px)">
 		<div class="contents">
 			<!-- 左边 -->
 			<div style="width: 26%">
@@ -127,7 +127,7 @@
 							<span scope="col" style="font-size: 13px">充电总量/kwh</span>
 							<span scope="col" style="font-size: 13px">电池编号</span>
 							<span scope="col" style="font-size: 13px">SOC(%)</span>
-							<span scope="col" style="font-size: 13px; border-right: unset">换电状态</span>
+							<span scope="col" style="font-size: 13px">换电状态</span>
 						</div>
 
 						<div class="eq_box_table">

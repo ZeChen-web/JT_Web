@@ -70,7 +70,7 @@
 						</el-table-column>
 						<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 							<template #default="scope">
-								<!-- <el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button> -->
+								<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button>
 								<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditTenant(scope.row)"> 编辑 </el-button>
 								<el-button icon="el-icon-delete" size="small" text type="primary" @click="delReplace(scope.row)"> 删除 </el-button>
 							</template>
@@ -94,7 +94,7 @@
 					<template #header>
 						<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>订单号:【{{ state.sn }}】
 						<br />
-						<h4 v-if="only_form.length > 0">电池1</h4>
+						<h4 v-if="only_form.length > 0">电池</h4>
 						<div style="padding-left: 10px; box-sizing: border-box" v-if="only_form.length > 0">
 							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Collection /></el-icon>亏电池包编码:【{{ only_form[0].downBatteryNo }}】
 							<br />
@@ -316,7 +316,7 @@ const bacthDelete = () => {
 
 // 上报云端
 const uploadcloud = (row: any) => {
-	ElMessageBox.confirm(`确定上报云端id为【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定上报订单为【${row.sn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',
