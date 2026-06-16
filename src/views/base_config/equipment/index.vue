@@ -33,14 +33,17 @@
 						<el-tag v-if="scope.row.typeCode == 2">水冷</el-tag>
 						<el-tag v-if="scope.row.typeCode == 3">PLC</el-tag>
 						<el-tag v-if="scope.row.typeCode == 4">BMS</el-tag>
+						<el-tag v-if="scope.row.typeCode == 5">温湿度</el-tag>
+						<el-tag v-if="scope.row.typeCode == 7">电表</el-tag>
+						<el-tag v-if="scope.row.typeCode == 8">消防</el-tag>
 					</template>
 				</el-table-column>
-				<el-table-column label="充电模式" align="center" show-overflow-tooltip>
+				<!-- <el-table-column label="充电模式" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.autoCharge == 0" type="info">手动</el-tag>
 						<el-tag v-if="scope.row.autoCharge == 1" type="success">自动</el-tag>
 					</template>
-				</el-table-column>
+				</el-table-column> -->
 				<el-table-column label="设备状态" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.status == 0" type="info">未知</el-tag>
@@ -49,7 +52,7 @@
 						<el-tag v-if="scope.row.status == 3">停用</el-tag>
 					</template>
 				</el-table-column>
-				<el-table-column prop="chargePower" label="充电功率(kwh)" align="center" show-overflow-tooltip />
+				<!-- <el-table-column prop="chargePower" label="充电功率(kwh)" align="center" show-overflow-tooltip /> -->
 				<el-table-column prop="netAddr" label="连接地址" align="center" show-overflow-tooltip />
 				<el-table-column prop="netPort" label="连接端口" align="center" show-overflow-tooltip />
 				<el-table-column prop="destAddr" label="目的地址" align="center" show-overflow-tooltip />
@@ -160,7 +163,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 const delReplace = (row: any) => {
 	// console.log(row, 'row');
 
-	ElMessageBox.confirm(`确定删除id为：【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定删除序号为：【${row.id}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

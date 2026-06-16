@@ -46,8 +46,8 @@
 			<el-table :data="state.tenantData" style="width: 100%" v-loading="state.loading" border ref="tableRef" @selection-change="handleSelectionChange">
 				<el-table-column type="selection" width="55" fixed> </el-table-column>
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
-				<el-table-column prop="sn" label="订单号" align="center" show-overflow-tooltip />
-				<el-table-column prop="batteryNo" label="电池编号" align="center" show-overflow-tooltip />
+				<el-table-column prop="sn" label="订单号"  width="200" align="center" show-overflow-tooltip />
+				<el-table-column prop="batteryNo" label="电池编号"  width="120" align="center" show-overflow-tooltip />
 				<el-table-column prop="cmdStatus" label="启动报文状态" width="100" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-tag v-if="scope.row.cmdStatus === 0"> 初始化 </el-tag>
@@ -69,9 +69,9 @@
 				<el-table-column prop="stopSoc" label="充电结束soc" align="center" show-overflow-tooltip />
 				<el-table-column prop="chargeTimeCount" label="充电时长(分钟)" align="center" show-overflow-tooltip />
 				<el-table-column prop="elecCount" label="充电电量(kwh)" align="center" show-overflow-tooltip />
-				<el-table-column prop="acElecCount" label="交流电表量(kwh)" align="center" show-overflow-tooltip />
-				<el-table-column prop="startAcElec" label="充电开始交流表电量(kwh)" align="center" show-overflow-tooltip />
-				<el-table-column prop="stopAcElec" label="充电结束交流表电量(kwh)" align="center" show-overflow-tooltip />
+				<!-- <el-table-column prop="acElecCount" label="交流电表量(kwh)" align="center" show-overflow-tooltip /> -->
+				<!-- <el-table-column prop="startAcElec" label="充电开始交流表电量(kwh)" align="center" show-overflow-tooltip /> -->
+				<!-- <el-table-column prop="stopAcElec" label="充电结束交流表电量(kwh)" align="center" show-overflow-tooltip /> -->
 				<el-table-column prop="startDcElec" label="充电开始直流表电量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column prop="stopDcElec" label="充电结束直流表电量(kwh)" align="center" show-overflow-tooltip />
 				<el-table-column label="启动类型" align="center" show-overflow-tooltip width="120">
@@ -92,19 +92,19 @@
 				<el-table-column prop="flatElecCount" label="平时段电量" align="center" show-overflow-tooltip />
 				<el-table-column prop="valleyElecCount" label="谷时段电量" align="center" show-overflow-tooltip />
 				<el-table-column prop="elecPriceModelVersion" label="电价版本号" align="center" show-overflow-tooltip />
-				<el-table-column prop="swapOrderSn" label="换电订单编号" width="100" align="center" show-overflow-tooltip />
-				<!-- <el-table-column prop="cloudReportStatus" label="上传云平台状态" width="130" align="center" show-overflow-tooltip>
+				<el-table-column prop="swapOrderSn" label="换电订单编号" width="250" align="center" show-overflow-tooltip />
+				<el-table-column prop="cloudReportStatus" label="上传云平台状态" width="130" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-tag v-if="scope.row.cloudReportStatus === 0"> 未上传 </el-tag>
-						<el-tag v-if="scope.row.cloudReportStatus === 1"> 已上传 </el-tag>
+						<el-tag v-if="scope.row.cloudReportStatus === 0" type="danger" > 未上传 </el-tag>
+						<el-tag v-if="scope.row.cloudReportStatus === 1" type="success" > 已上传 </el-tag>
 					</template>
-				</el-table-column> -->
-				<!-- 
+				</el-table-column>
+				
 				<el-table-column label="操作" width="150" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" :disabled="scope.row.cmdStatus != 1 && scope.row.cloudReportStatus == 0"> 上报云端 </el-button>
 					</template>
-				</el-table-column> -->
+				</el-table-column>
 			</el-table>
 			<el-pagination
 				v-model:currentPage="state.tableParams.pageNum"

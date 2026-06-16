@@ -61,6 +61,9 @@ pnpm run dev
 # 打包发布
 pnpm run build
 ```
+# 或者
+ vite build
+ ```
 
 #### 📚 开发文档
 

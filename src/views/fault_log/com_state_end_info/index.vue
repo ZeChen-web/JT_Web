@@ -54,8 +54,8 @@
 				<el-table-column prop="stopSoc" label="充电结束soc"  width="100" align="center" show-overflow-tooltip />
 				<el-table-column prop="chargeTimeCount" label="充电时长" align="center" show-overflow-tooltip />
 				<el-table-column prop="elecCount" label="充电电量" align="center" show-overflow-tooltip />
-				<el-table-column prop="startAcElec" label="充电开始交流表电量 "  width="130" align="center" show-overflow-tooltip />
-				<el-table-column prop="stopAcElec" label="充电结束交流表电量"  width="130" align="center" show-overflow-tooltip />
+				<!-- <el-table-column prop="startAcElec" label="充电开始交流表电量 "  width="130" align="center" show-overflow-tooltip /> -->
+				<!-- <el-table-column prop="stopAcElec" label="充电结束交流表电量"  width="130" align="center" show-overflow-tooltip /> -->
 				<el-table-column prop="startDcElec" label="充电开始直流表电量"  width="130" align="center" show-overflow-tooltip />
 				<el-table-column prop="stopDcElec" label="充电结束直流表电量"  width="130" align="center" show-overflow-tooltip />
 				<el-table-column prop="stopReason" label="停止原因" align="center" show-overflow-tooltip >

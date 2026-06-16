@@ -234,7 +234,7 @@ const getchargerInfo = async () => {
 // 仓列表
 const getchargerList = async () => {
 	var response = await getAPI(SysHomePageApi).apiGetChargMonitorChargBinData();
-	let alllist = response.data?.data;
+	let alllist = response.data?.data ?? [];
 	zzlist.dataList = [...alllist];
 };
 </script>

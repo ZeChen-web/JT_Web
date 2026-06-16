@@ -8,7 +8,7 @@
 						<el-tag type="info" v-if="item.fChargeStatus == 0">未知</el-tag>
 						<el-tag type="success" v-if="item.fChargeStatus == 1">正在充电</el-tag>
 						<el-tag type="warning" v-if="item.fChargeStatus == 2">无电池</el-tag>
-						<el-tag v-if="item.fChargeStatus == 3">禁用</el-tag>
+						<el-tag type="danger" v-if="item.fChargeStatus == 3">故障</el-tag>
 						<el-tag v-if="item.fChargeStatus == 4">充电完成</el-tag>
 					</td>
 				</tr>

@@ -160,7 +160,7 @@
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">充电电量:{{ props.row.onceElectricCharge }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">需求电压:{{ props.row.bmsNeedVoltage }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">需求电流:{{ props.row.bmsNeedCurrent }}</el-col>
-										<el-col :span="3" style="padding: 3px 0; color: #11559c">电池电流:{{ props.row.totalCurrent }}</el-col>
+										<el-col :span="3" style="padding: 3px 0; color: #11559c">充电电流:{{ props.row.totalCurrent }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">电池最高温度:{{ props.row.cellTemperatureMax }}</el-col>
 										<el-col :span="3" style="padding: 3px 0; color: #11559c">电池最低温度:{{ props.row.cellTemperatureMin }}</el-col>
 									</el-row>
@@ -174,8 +174,8 @@
 									<template v-if="scope.row.cacheBinFlag != 1">
 										<el-tag v-if="scope.row.chargeStatus == 0"> 未知 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 1"> 正在充电 </el-tag>
-									<el-tag v-if="scope.row.chargeStatus == 2"> 默认 </el-tag>
-									<el-tag v-if="scope.row.chargeStatus == 3"> 禁用 </el-tag>
+									<el-tag v-if="scope.row.chargeStatus == 2"> 无电池 </el-tag>
+									<el-tag v-if="scope.row.chargeStatus == 3"> 故障 </el-tag>
 									<el-tag v-if="scope.row.chargeStatus == 4"> 充电完成 </el-tag>
 									</template>
 								</template>

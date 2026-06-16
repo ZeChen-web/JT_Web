@@ -1,6 +1,6 @@
 <template>
 	<div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
-		<!-- <el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onComponentSizeChange">
+		<el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onComponentSizeChange">
 			<div class="layout-navbars-breadcrumb-user-icon">
 				<i class="iconfont icon-ziti" :title="$t('message.user.title0')"></i>
 			</div>
@@ -51,22 +51,10 @@
 			<el-icon title="在线用户">
 				<ele-User />
 			</el-icon>
-		</div> -->
-		<!-- <el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange">
-			<div class="layout-navbars-breadcrumb-user-icon">
-				<i class="iconfont" :class="state.disabledI18n === 'en' ? 'icon-fuhao-yingwen' : 'icon-fuhao-zhongwen'" :title="$t('message.user.title1')"></i>
-			</div>
-			<template #dropdown>
-				<el-dropdown-menu>
-					<el-dropdown-item command="zh-cn" :disabled="state.disabledI18n === 'zh-cn'">简体中文</el-dropdown-item>
-					<el-dropdown-item command="en" :disabled="state.disabledI18n === 'en'">English</el-dropdown-item>
-					<el-dropdown-item command="zh-tw" :disabled="state.disabledI18n === 'zh-tw'">繁體中文</el-dropdown-item>
-				</el-dropdown-menu>
-			</template>
-		</el-dropdown> -->
+		</div>
 		<el-dropdown :show-timeout="70" :hide-timeout="50" @command="onHandleCommandClick">
 			<span class="layout-navbars-breadcrumb-user-link">
-				<!-- <el-tooltip effect="dark" placement="left">
+				<el-tooltip effect="dark" placement="left">
 					<template #content>
 						账号：{{ userInfos.account }}<br />
 						姓名：{{ userInfos.realName }}<br />
@@ -76,17 +64,17 @@
 						职位：{{ userInfos.posName }}<br />
 					</template>
 					<img :src="userInfos.avatar" class="layout-navbars-breadcrumb-user-link-photo mr5" />
-				</el-tooltip> -->
+				</el-tooltip>
 
 				{{ userInfos.realName == '' ? userInfos.account : userInfos.realName }}
-				<!-- <el-icon class="el-icon--right">
+				<el-icon class="el-icon--right">
 					<ele-ArrowDown />
-				</el-icon> -->
+				</el-icon>
 			</span>
 			<template #dropdown>
 				<el-dropdown-menu>
-					<!-- <el-dropdown-item command="/dashboard/home">{{ $t('message.user.dropdown1') }}</el-dropdown-item> -->
-					<!-- <el-dropdown-item command="/system/userCenter">{{ $t('message.user.dropdown2') }}</el-dropdown-item> -->
+					<el-dropdown-item command="/dashboard/home">{{ $t('message.user.dropdown1') }}</el-dropdown-item>
+					<el-dropdown-item command="/system/userCenter">{{ $t('message.user.dropdown2') }}</el-dropdown-item>
 					<el-dropdown-item divided command="logOut">{{ $t('message.user.dropdown5') }}</el-dropdown-item>
 				</el-dropdown-menu>
 			</template>
@@ -97,9 +85,9 @@
 </template>
 
 <script setup lang="ts" name="layoutBreadcrumbUser">
-import { defineAsyncComponent, ref, computed, reactive, onMounted, onUnmounted } from 'vue';
+import { defineAsyncComponent, ref, computed, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
+import { ElMessageBox, ElMessage } from 'element-plus';
 import screenfull from 'screenfull';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
@@ -110,9 +98,7 @@ import mittBus from '/@/utils/mitt';
 import { Local } from '/@/utils/storage';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysNoticeApi } from '/@/api-services/api';
-import Push from 'push.js';
-import { signalR } from '/@/views/system/onlineUser/signalR';
+import { SysAuthApi } from '/@/api-services/api';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -166,37 +152,29 @@ const onLayoutSetingClick = () => {
 // 下拉菜单点击时
 const onHandleCommandClick = (path: string) => {
 	if (path === 'logOut') {
-		ElMessageBox({
-			closeOnClickModal: false,
-			closeOnPressEscape: false,
-			title: t('message.user.logOutTitle'),
-			message: t('message.user.logOutMessage'),
-			type: 'warning',
-			showCancelButton: true,
-			confirmButtonText: t('message.user.logOutConfirm'),
-			cancelButtonText: t('message.user.logOutCancel'),
-			buttonSize: 'default',
-			beforeClose: async (action, instance, done) => {
-				if (action === 'confirm') {
-					instance.confirmButtonLoading = true;
-					instance.confirmButtonText = t('message.user.logOutExit');
-					await getAPI(SysAuthApi).apiSysAuthLogoutPost();
-					instance.confirmButtonLoading = false;
-					done();
-				} else {
-					done();
-				}
-			},
-		})
+		ElMessageBox.confirm(
+			t('message.user.logOutMessage'),
+			t('message.user.logOutTitle'),
+			{
+				confirmButtonText: t('message.user.logOutConfirm'),
+				cancelButtonText: t('message.user.logOutCancel'),
+				type: 'warning',
+			}
+		)
 			.then(async () => {
+				try {
+					await getAPI(SysAuthApi).apiSysAuthLogoutPost();
+				} catch (e) {
+					// 即使后端登出接口失败，前端也要正常清除token退出
+				}
 				clearAccessTokens();
 			})
 			.catch(() => {});
-	} else {
-		router.push(path);
-	}
-};
-// 菜单搜索点击
+		} else {
+			router.push(path);
+		}
+	};
+	// 菜单搜索点击
 const onSearchClick = () => {
 	searchRef.value.openSearch();
 };
@@ -231,54 +209,7 @@ onMounted(async () => {
 		initI18nOrSize('globalComponentSize', 'disabledSize');
 		initI18nOrSize('globalI18n', 'disabledI18n');
 	}
-	// 手动获取用户桌面通知权限
-	if (Push.Permission.GRANTED) {
-		// 判断当前是否有权限，没有则手动获取
-		Push.Permission.request(null, null);
-	}
-	// 监听浏览器 当前系统是否在当前页
-	document.addEventListener('visibilitychange', () => {
-		if (!document.hidden) {
-			// 清空关闭消息通知，
-			Push.clear();
-		}
-	});
-	// 加载未读的站内信
-	// var res = await getAPI(SysNoticeApi).apiSysNoticeUnReadListGet();
-	// state.noticeList = res.data.result ?? [];
-
-	// 接收站内信
-	signalR.on('PublicNotice', receiveNotice);
-
-	// // 处理消息已读
-	// mittBus.on('noticeRead', (id) => {
-	// 	const notice = state.noticeList.find((r: any) => r.id == id);
-	// 	if (notice == undefined) return;
-
-	// 	// 设置已读
-	// 	notice.readStatus = 1;
-	// });
 });
-// // 页面卸载时
-// onUnmounted(() => {
-// 	mittBus.off('noticeRead', () => {});
-// });
-
-const receiveNotice = (msg: any) => {
-	state.noticeList.unshift(msg);
-
-	ElNotification({
-		title: '提示',
-		message: '您有一条新消息...',
-		type: 'info',
-		position: 'bottom-right',
-	});
-	Push.create('提示', {
-		body: '你有一条新的消息',
-		icon: 'logo.png', //public目录下的
-		timeout: 4500, // 通知显示时间，单位为毫秒
-	});
-};
 </script>
 
 <style scoped lang="scss">

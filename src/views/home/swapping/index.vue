@@ -292,8 +292,8 @@
 									<el-tag v-if="item.chargeStatus == 0" type="info">未知</el-tag>
 									<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
 									<el-tag v-if="item.chargeStatus == 2" type="danger">无电池</el-tag>
-									<el-tag v-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
-									<el-tag v-if="item.chargeStatus == 4" type="warning">充电完成</el-tag>
+									<el-tag v-if="item.chargeStatus == 3" type="danger">故障</el-tag>
+									<el-tag v-if="item.chargeStatus == 4" >充电完成</el-tag>
 								</div>
 							</div>
 						</div>
@@ -556,11 +556,20 @@ const handle_charge = async () => {
 };
 
 const handle_isgreen_brder = (index) => {
-	if (index + 1 == mStationSwapTruckField.value.downBatteryBinNo || index + 1 == mStationSwapTruckField.value.upBatteryBinNo) {
-		return 'isborder_green';
-	} else {
+	const truckField = mStationSwapTruckField.value;
+
+	if (!truckField) {
 		return '';
 	}
+
+	if (
+		index + 1 == truckField.downBatteryBinNo ||
+		index + 1 == truckField.upBatteryBinNo
+	) {
+		return 'isborder_green';
+	}
+
+	return '';
 };
 
 const per_dialog_open = async (data) => {

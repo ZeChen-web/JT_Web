@@ -129,7 +129,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 };
 // 删除
 const delReplace = (row: any) => {
-	ElMessageBox.confirm(`确定删除id为：【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定删除换电订单号为：【${row.swapOrderSn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

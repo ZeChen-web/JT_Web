@@ -191,7 +191,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 const delReplace = (row: any) => {
 	// console.log(row, 'row');
 
-	ElMessageBox.confirm(`确定删除id为：【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定删除订单号为：【${row.sn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

@@ -84,11 +84,19 @@ axiosInstance.interceptors.request.use(
 	(error) => {
 		// 处理请求错误
 		if (error.request) {
-			ElMessage.error(error);
+			ElMessage.error(
+	error?.response?.data?.message ||
+	error?.message ||
+	'请求失败'
+);
 		}
 
 		// 请求错误代码及自定义处理
-		ElMessage.error(error);
+		ElMessage.error(
+	error?.response?.data?.message ||
+	error?.message ||
+	'请求失败'
+);
 
 		return Promise.reject(error);
 	}
@@ -158,7 +166,11 @@ axiosInstance.interceptors.response.use(
 		}
 
 		// 响应错误代码及自定义处理
-		ElMessage.error(error);
+		ElMessage.error(error);ElMessage.error(
+	error?.response?.data?.message ||
+	error?.message ||
+	'请求失败'
+);
 
 		return Promise.reject(error);
 	}

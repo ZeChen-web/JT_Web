@@ -27,14 +27,14 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
-					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="充电模式" prop="autoCharge" :rules="[{ required: true, message: '不能为空', trigger: 'change' }]">
 							<el-select v-model="state.ruleForm.autoCharge" placeholder="充电模式" clearable class="w100">
 								<el-option label="手动" :value="0" />
 								<el-option label="自动" :value="1" />
 							</el-select>
 						</el-form-item>
-					</el-col>
+					</el-col> -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="设备状态" prop="status" :rules="[{ required: true, message: '不能为空', trigger: 'change' }]">
 							<el-select v-model="state.ruleForm.status" placeholder="设备状态" clearable class="w100">
@@ -45,11 +45,11 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
-					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="充电功率" prop="chargePower" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.chargePower" placeholder="" clearable />
 						</el-form-item>
-					</el-col>
+					</el-col> -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="连接地址" prop="netAddr" :rules="[{ required: true, message: '不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.netAddr" placeholder="" clearable />

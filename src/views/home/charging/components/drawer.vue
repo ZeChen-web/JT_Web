@@ -107,6 +107,18 @@
 							<span style="color: #82ba71">{{ preVersion_obj.batteryBaseInfoResp ? preVersion_obj.batteryBaseInfoResp.estimatedRemainingTime : '--' }}</span>
 							<span>剩余充电时间(min)</span>
 						</div>
+						<div>
+							<span style="color: #82ba71">{{ preVersion_obj.batteryBaseInfoResp ? preVersion_obj.batteryBaseInfoResp.chargingInterfaceDetectionOneTemp : '--' }}</span>
+							<span>枪温度ºC</span>
+						</div>
+						<div>
+							<span style="color: #82ba71">{{ preVersion_obj.batteryBaseInfoResp ? preVersion_obj.batteryBaseInfoResp.chargingInterfaceDetectionTwoTemp : '--' }}</span>
+							<span>电池最高温度</span>
+						</div>
+						<div>
+							<span style="color: #82ba71">{{ preVersion_obj.batteryBaseInfoResp ? preVersion_obj.batteryBaseInfoResp.soh : '--' }}</span>
+							<span>SOH</span>
+						</div>
 					</div>
 					<div style="background: #28353f; margin-top: 10px; flex: 1">
 						<div class="public_flex">

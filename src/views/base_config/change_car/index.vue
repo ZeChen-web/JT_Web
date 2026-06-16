@@ -49,8 +49,8 @@
 				</el-table-column> -->
 				<el-table-column prop="" label="预约锁定" align="center" show-overflow-tooltip>
 					<template #default="scope">
-						<el-tag v-if="scope.row.amtLock === 0" type="info"> 未锁定 </el-tag>
-						<el-tag v-else type="success"> 锁定 </el-tag>
+						<el-tag v-if="scope.row.amtLock === 0" type="success"> 未锁定 </el-tag>
+						<el-tag v-else type="info"> 锁定 </el-tag>
 					</template>
 				</el-table-column>
 				<!-- <el-table-column prop="soc" label="soc" align="center" show-overflow-tooltip /> -->
@@ -63,7 +63,7 @@
 						<el-tag v-if="scope.row.chargeStatus === 0"> 未知 </el-tag>
 						<el-tag v-else-if="scope.row.chargeStatus === 1"> 正在充电 </el-tag>
 						<el-tag v-else-if="scope.row.chargeStatus === 2" type="info"> 无电池 </el-tag>
-						<el-tag v-else-if="scope.row.chargeStatus === 3" type="danger"> 禁用 </el-tag>
+						<el-tag v-else-if="scope.row.chargeStatus === 3" type="danger"> 故障 </el-tag>
 						<el-tag v-else-if="scope.row.chargeStatus === 4" type="success"> 充电完成 </el-tag>
 						<!-- <el-tag v-else> 禁用 </el-tag> -->
 					</template>
@@ -88,22 +88,22 @@
 						<!-- <el-button icon="ele-Edit" size="small" text type="success" @click="delReplace(scope.row)" v-else> 启用仓位 </el-button> -->
 						<el-popconfirm title="确定要设置换电启用吗？" @confirm="getapiUpdateCanSwapFlagGet(scope.row.id, 1)" v-if="scope.row.canSwapFlag == 0">
 							<template #reference>
-								<el-button size="small" type="success" text>换电启用</el-button>
+								<el-button size="small" type="danger" text>换电启用</el-button>
 							</template>
 						</el-popconfirm>
 						<el-popconfirm title="确定要设置换电禁用吗？" @confirm="getapiUpdateCanSwapFlagGet(scope.row.id, 0)" v-if="scope.row.canSwapFlag == 1">
 							<template #reference>
-								<el-button size="small" type="danger" text>换电禁用</el-button>
+								<el-button size="small" type="success" text>换电禁用</el-button>
 							</template>
 						</el-popconfirm>
 						<el-popconfirm title="确定要设置充电启用吗？" @confirm="getUpdateCanChargeFlagGet(scope.row.id, 1)" v-if="scope.row.canChargeFlag == 0">
 							<template #reference>
-								<el-button size="small" type="success" text>充电启用</el-button>
+								<el-button size="small" type="danger" text>充电启用</el-button>
 							</template>
 						</el-popconfirm>
 						<el-popconfirm title="确定要设置充电禁用吗？" @confirm="getUpdateCanChargeFlagGet(scope.row.id, 0)" v-if="scope.row.canChargeFlag == 1">
 							<template #reference>
-								<el-button size="small" type="danger" text>充电禁用</el-button>
+								<el-button size="small" type="success" text>充电禁用</el-button>
 							</template>
 						</el-popconfirm>
 						<el-popconfirm title="确定要设置预约锁定吗？" @confirm="getapiSetBinInfoMakeAnAppointmentPost(scope.row.no, 1)" v-if="scope.row.amtLock == 0">

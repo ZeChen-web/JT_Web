@@ -107,8 +107,8 @@
 										<el-tag v-if="item.chargeStatus == 0" type="info">待机</el-tag>
 										<el-tag v-if="item.chargeStatus == 1" type="success">正在充电</el-tag>
 										<el-tag v-if="item.chargeStatus == 2" type="danger">无电池</el-tag>
-										<el-tag v-if="item.chargeStatus == 3" type="danger">禁用</el-tag>
-										<el-tag v-if="item.chargeStatus == 4" type="warning">充电完成</el-tag>
+										<el-tag v-if="item.chargeStatus == 3" type="danger">故障</el-tag>
+										<el-tag v-if="item.chargeStatus == 4" >充电完成</el-tag>
 									</span>
 								</div>
 								<div>
@@ -127,20 +127,36 @@
 									<span>{{ item.estimatedRemainingTime }} (min)</span>
 								</div>
 								<div>
-									<span>需求电压:</span>
-									<span>{{ item.bmsNeedVoltage }} (V)</span>
-								</div>
-								<div>
 									<span>需求电流:</span>
 									<span>{{ item.bmsNeedCurrent }} (A)</span>
 								</div>
 								<div>
-									<span>电池电流:</span>
+									<span>需求电压:</span>
+									<span>{{ item.bmsNeedVoltage }} (V)</span>
+								</div>
+								<div>
+									<span>充电电流:</span>
 									<span>{{ item.totalCurrent }} (A)</span>
+								</div>
+								<div>
+									<span>充电电压:</span>
+									<span>{{ item.totalVoltage }} (A)</span>
 								</div>
 								<div>
 									<span> 功率:</span>
 									<span> {{ (item.power / 1000).toFixed(2) }} (KW) </span>
+								</div>
+								<div>
+									<span> 枪温度ºC:</span>
+									<span> {{ item.chargingInterfaceDetectionOneTem }} (ºC) </span>
+								</div>
+								<div>
+									<span> 电池最高温度:</span>
+									<span> {{ item.chargingInterfaceDetectionTwoTem }} (ºC) </span>
+								</div>
+								<div>
+									<span> SOH:</span>
+									<span> {{ item.soh }}</span>
 								</div>
 							</div>
 						</div>
@@ -323,7 +339,7 @@ const handle_chargestatus = async (data) => {
 		case 2:
 			return '无电池';
 		case 3:
-			return '禁用';
+			return '故障';
 		case 4:
 			return '充电停止';
 	}

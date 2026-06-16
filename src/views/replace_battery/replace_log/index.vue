@@ -39,11 +39,11 @@
 					<el-table :data="state.tenantData" style="width: 100%" v-loading="state.loading" border ref="tableRef" @selection-change="handleSelectionChange" @row-click="handleDictType">
 						<el-table-column type="selection" width="55" fixed> </el-table-column>
 						<el-table-column type="index" label="序号" width="55" align="center" fixed />
-						<el-table-column prop="sn" label="订单号" align="center" show-overflow-tooltip width="200" />
-						<!-- <el-table-column prop="cloudSn" label="云平台订单号" align="center" show-overflow-tooltip width="200" /> -->
-						<!-- <el-table-column prop="reportCloudNum" label="上报次数" align="center" show-overflow-tooltip /> -->
+						<el-table-column prop="sn" label="订单号" align="center" show-overflow-tooltip width="250" />
+						<el-table-column prop="cloudSn" label="云平台订单号" align="center" show-overflow-tooltip width="200" />
+						<el-table-column prop="reportCloudNum" label="上报次数" align="center" show-overflow-tooltip /> 
 						<el-table-column prop="vehicleNo" label="车牌号" align="center" show-overflow-tooltip />
-						<el-table-column prop="vehicleVin" label="车辆Vin码" align="center" show-overflow-tooltip width="200" />
+						<el-table-column prop="vehicleVin" label="车辆Vin码" align="center" show-overflow-tooltip width="150" />
 						<el-table-column prop="vehicleEnterTime" label="车辆进场时间" header-align="center" align="center" width="200" show-overflow-tooltip />
 						<el-table-column prop="vehicleLeaveTime" label="车辆离场时间" header-align="center" align="center" width="200" show-overflow-tooltip />
 						<el-table-column prop="swapBeginTime" label="换电开始时间" align="center" width="200" show-overflow-tooltip />
@@ -62,12 +62,12 @@
 							</template>
 						</el-table-column>
 						<el-table-column prop="failReason" label="失败原因" align="center" show-overflow-tooltip />
-						<!-- <el-table-column prop="cloudReportStatus" label="上传云平台状态" align="center" show-overflow-tooltip>
+						<el-table-column prop="cloudReportStatus" label="上传云平台状态" align="center" show-overflow-tooltip>
 							<template #default="scope">
 								<el-tag v-if="scope.row.cloudReportStatus === 0" type="danger"> 未上传 </el-tag>
 								<el-tag v-if="scope.row.cloudReportStatus === 1"> 已上传 </el-tag>
 							</template>
-						</el-table-column> -->
+						</el-table-column>
 						<el-table-column label="操作" width="250" fixed="right" align="center" show-overflow-tooltip>
 							<template #default="scope">
 								<!-- <el-button icon="ele-Edit" size="small" text type="primary" @click="uploadcloud(scope.row)" v-if="scope.row.cloudReportStatus == 0 && scope.row.swapResult == 1 && scope.row.reportCloudNum < 100"> 上报云端 </el-button> -->
@@ -273,7 +273,7 @@ const handleSelectionChange = (data: EmptyObjectType[]) => {
 const delReplace = (row: any) => {
 	// console.log(row, 'row');
 
-	ElMessageBox.confirm(`确定删除id为：【${row.id}】的数据吗?`, '提示', {
+	ElMessageBox.confirm(`确定删除换电订单号为：【${row.sn}】的数据吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',

@@ -5,7 +5,7 @@ import vueSetupExtend from 'vite-plugin-vue-setup-extend-plus';
 import compression from 'vite-plugin-compression2';
 import { buildConfig } from './src/utils/build';
 import vueJsx from '@vitejs/plugin-vue-jsx';
-import { CodeInspectorPlugin } from 'code-inspector-plugin';
+// import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
@@ -42,10 +42,10 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 		plugins: [
 			stripSourcemap(), // 消除第三方库缺失 .map 文件的警告
 			visualizer({ open: false }), // 开启可视化分析页面
-			CodeInspectorPlugin({
-				bundler: 'vite',
-				hotKeys: ['shiftKey'],
-			}),
+			// CodeInspectorPlugin({
+			// 	bundler: 'vite',
+			// 	hotKeys: ['shiftKey'],
+			// }),
 			vue(),
 			vueJsx(),
 			webUpdateNotice({
@@ -76,6 +76,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 		server: {
 			host: '0.0.0.0',
 			port: env.VITE_PORT as unknown as number,
+			strictPort: true,
 			open: JSON.parse(env.VITE_OPEN),
 			hmr: true,
 			proxy: {

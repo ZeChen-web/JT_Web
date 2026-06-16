@@ -101,80 +101,34 @@
 				</el-card>
 			</el-col>
 		</el-row>
-		<!-- <el-row :gutter="20" style="margin-top: 20px">
-			
+		<el-row :gutter="20" style="margin-top: 20px">
 			<el-col :span="12">
 				<el-card>
 					<template #header>
 						<div class="card-header">
-							<span>换电运营模式</span>
+							<span>自动手动充电状态</span>
 						</div>
 					</template>
 					<div class="form-item">
-						<label class="label"> 运营状态变换模式:</label>
-						<el-radio-group v-model="ChooseSpace.stationWay">
-							<el-radio :value="1">自动</el-radio>
-							<el-radio :value="2">手动</el-radio>
+						<label class="label"> 自动充电状态变换:</label>
+						<el-radio-group v-model="ChooseSpace.autoChargeEnabled">
+							<el-radio :value="0">关闭</el-radio>
+							<el-radio :value="1">开启</el-radio>
 						</el-radio-group>
 					</div>
 					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置运营模式吗？" @confirm="SetChooseSpace">
+						<el-popconfirm title="确定要设置自动充电状态吗？" @confirm="SetChooseSpace">
 							<template #reference>
 								<el-button type="primary" style="margin-left: 10px">保存</el-button>
 							</template>
 						</el-popconfirm>
 					</div>
 				</el-card> 
-			</el-col>-->
-			<!-- <el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>是否验证电池编码</span>
-						</div>
-					</template>
-					<div class="form-item">
-						<label class="label"> 验证电池编码:</label>
-						<el-radio-group v-model="ChooseSpace.checkBattery">
-							<el-radio :value="true">是</el-radio>
-							<el-radio :value="false">否</el-radio>
-						</el-radio-group>
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置验证电池编码吗？" @confirm="SetChooseSpace">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
-			</el-col> 
-		</el-row>-->
-
-		<!-- <el-row :gutter="20" style="margin-top: 20px">
-			<el-col :span="12">
-				<el-card>
-					<template #header>
-						<div class="card-header">
-							<span>营业时间段</span>
-						</div>
-					</template>
-					<div class="form-item" style="margin-bottom: 14px">
-						<label class="label">时间:</label>
-						<el-time-picker use24-hours @change="onChange" format="HH:mm" v-model="ChooseSpace.businessStartHours" valueFormat="HH:mm" />
-						<label class="label">—</label>
-						<el-time-picker format="HH:mm" use24-hours @change="onChange" v-model="ChooseSpace.businessEndHours" valueFormat="HH:mm" />
-					</div>
-					<div style="margin-top: 10px">
-						<el-popconfirm title="确定要设置营业时间段吗？" @confirm="SetBusinessTime">
-							<template #reference>
-								<el-button type="primary" style="margin-left: 10px">保存</el-button>
-							</template>
-						</el-popconfirm>
-					</div>
-				</el-card>
 			</el-col>
-		</el-row> -->
+		</el-row>
+		
+
+		
 		<el-card style="margin-top: 20px">
 			<template #header>
 				<div class="card-header">
