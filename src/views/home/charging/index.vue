@@ -140,7 +140,7 @@
 								</div>
 								<div>
 									<span>充电电压:</span>
-									<span>{{ item.totalVoltage }} (A)</span>
+									<span>{{ item.totalVoltage }} (V)</span>
 								</div>
 								<div>
 									<span> 功率:</span>
