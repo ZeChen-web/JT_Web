@@ -40,12 +40,12 @@ export interface BatteryInfoPageInput {
     batteryNo?: string | null;
 
     /**
-     * 电池型号 0:电池型号单一;76:电池容量76;
+     * 电池型号
      *
-     * @type {number}
+     * @type {string}
      * @memberof BatteryInfoPageInput
      */
-    batteryModel?: number | null;
+    batteryModel?: string | null;
 }
 
 /**
@@ -72,12 +72,12 @@ export interface BatteryInfoInput {
     batteryNo?: string | null;
 
     /**
-     * 电池型号 0:电池型号单一;76:电池容量276;
+     * 电池型号
      *
-     * @type {number}
+     * @type {string}
      * @memberof BatteryInfoInput
      */
-    batteryModel?: number | null;
+    batteryModel?: string | null;
 }
 
 /**
@@ -109,7 +109,7 @@ export interface BatteryInfoOutput {
      * @type {number}
      * @memberof BatteryInfoOutput
      */
-    batteryModel?: number;
+    batteryModel?: string | null;
 
     /**
      * 创建时间

@@ -15,14 +15,8 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="电池型号" prop="batteryModel" :rules="[{ required: true, message: '请选择电池型号', trigger: 'change' }]">
-							<el-select v-model="state.ruleForm.batteryModel" placeholder="请选择电池型号" clearable class="w100">
-								<el-option label="电池型号单一" :value="0" />
-								<el-option label="电池容量76" :value="76" />
-								<el-option label="电池容量86" :value="86" />
-								<el-option label="电池容量89" :value="89" />
-								<el-option label="电池容量112" :value="112" />
-							</el-select>
+						<el-form-item label="电池型号" prop="batteryModel" :rules="[{ required: true, message: '请输入电池型号', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.batteryModel" placeholder="请输入电池型号" clearable />
 						</el-form-item>
 					</el-col>
 				</el-row>

@@ -6,13 +6,7 @@
 					<el-input v-model="state.queryParams.batteryNo" placeholder="电池编码" clearable />
 				</el-form-item>
 				<el-form-item label="电池型号">
-					<el-select v-model="state.queryParams.batteryModel" placeholder="电池型号" clearable class="w100">
-						<el-option label="电池型号单一" :value="0" />
-						<el-option label="电池容量76" :value="76" />
-						<el-option label="电池容量86" :value="86" />
-						<el-option label="电池容量89" :value="89" />
-						<el-option label="电池容量112" :value="112" />
-					</el-select>
+					<el-input v-model="state.queryParams.batteryModel" placeholder="电池型号" clearable />
 				</el-form-item>
 				<el-form-item>
 					<el-button-group>
@@ -31,18 +25,7 @@
 				<el-table-column type="selection" width="55" fixed> </el-table-column>
 				<el-table-column type="index" label="序号" width="55" align="center" fixed />
 				<el-table-column prop="batteryNo" label="电池编码" align="center" show-overflow-tooltip />
-				<el-table-column label="电池型号" align="center" show-overflow-tooltip>
-					<template #default="scope">
-						<el-tag v-if="scope.row.batteryModel == 0">电池型号单一</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 76" type="success">电池容量76</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 86" type="success">电池容量86</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 89" type="success">电池容量89</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 112" type="success">电池容量112</el-tag>
-						<el-tag v-else type="info">{{ scope.row.batteryModel }}</el-tag>
-					</template>
-				</el-table-column>
-				<el-table-column prop="createdTime" label="创建时间" align="center" show-overflow-tooltip />
-				<el-table-column prop="updatedTime" label="更新时间" align="center" show-overflow-tooltip />
+				<el-table-column prop="batteryModel" label="电池型号" align="center" show-overflow-tooltip />
 				<el-table-column label="操作" width="180" fixed="right" align="center" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditDialog(scope.row)"> 编辑 </el-button>
