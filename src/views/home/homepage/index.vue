@@ -4,7 +4,7 @@
 			<!-- 左边 -->
 			<div style="width: 26%">
 				<div style="background-color: #28353f; height: 100%; border-radius: 8px; padding-top: 10px">
-					<span style="color: #fff; font-size: 26px; font-weight: 900; padding-left: 20px">吉泰换电站控制平台</span>
+					<span style="color: #fff; font-size: 26px; font-weight: 900; padding-left: 20px">绿象智换换电站控制平台</span>
 					<div class="swapper_order">
 						<div>
 							<el-icon color="#fff"><House /></el-icon>

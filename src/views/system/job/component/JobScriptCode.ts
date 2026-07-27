@@ -16,7 +16,7 @@ using Yitter.IdGenerator;
 
 #endregion
 
-namespace 吉泰.Core;
+namespace 绿象智换.Core;
 
 /// <summary>
 /// 动态作业任务

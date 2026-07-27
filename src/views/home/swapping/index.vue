@@ -109,6 +109,17 @@
 						<div class="bleth_status">
 							<div>
 								<div class="content_status">
+									<span>云站连接状态</span>
+									<div class="public_flex fouth_south">
+										<span :class="cloudIsConnected ? 'blue_tooth_class' : ''">连接</span>
+										<span :class="cloudIsConnected == false ? 'blue_tooth_class' : ''">未连接</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="bleth_status">
+							<div>
+								<div class="content_status">
 									<span>钥匙状态</span>
 									<div class="public_flex fouth_south">
 										<span :class="keyStatus == 2 ? 'blue_tooth_class' : ''">ON</span>
@@ -159,15 +170,15 @@
 							</template>
 						</el-popconfirm>
 
-						<el-popover placement="top" trigger="click">
+						<el-popover ref="popoverRef" placement="top" trigger="click">
 							<template #reference>
 								<el-button class="btn_swap">结束换电</el-button>
 							</template>
 							<div class="flex_center">
 								<h4>请选择操作</h4>
 								<div style="margin-top: 10px">
-									<el-button type="info" @click="per_dialog_open(2)">取消</el-button>
-									<el-button type="success" style="margin-left: unset; margin-top: 5px" v-if="SwapPlcSucc" @click="per_dialog_open(1)">成功</el-button>
+									<el-button type="info" @click="per_dialog_open(2); popoverRef?.hide()">取消</el-button>
+									<el-button type="success" style="margin-left: unset; margin-top: 5px" v-if="SwapPlcSucc" @click="per_dialog_open(1); popoverRef?.hide()">成功</el-button>
 								</div>
 							</div>
 						</el-popover>
@@ -448,6 +459,7 @@ const rfidConnectFlag = ref(false);
 const isanimation = ref(false);
 const deviceLogs = ref([]);
 const check_deviceLogs = ref(0);
+const popoverRef = ref(null);
 onMounted(async () => {
 	// start();
 	updateTime();
@@ -671,6 +683,10 @@ const submit_dialog_per = async () => {
 
 		if (response.data.isSuccess) {
 			ElMessage.success('操作成功');
+			// 结束后立即刷新监控数据，避免依赖轮询延迟
+			handle_SwapMonitorData();
+			handle_GetDeviceState();
+			handle_apiSwapPlcSuccGet();
 		} else {
 			ElMessage.error('操作失败');
 		}
@@ -821,50 +837,38 @@ const handle_check_deviceLogs = (data) => {
 	isanimation.value = true;
 };
 const handle_SwapMonitorData = async () => {
-	const response = await getAPI(SysMonitorApi).apiGetSwapMonitorDataGet();
-	// console.log(response, '数据');
-	if (response.data?.isSuccess) {
-		let obj_data = response.data?.data;
-		stationInLampSts.value = obj_data?.plcSwapModel.stationInLampSts;
-		modelState.value = obj_data?.plcSwapModel.modelState;
-		controlModel.value = obj_data?.plcSwapModel.controlModel;
-		keyStatus.value = obj_data?.vehicleInfo.keyStatus;
-		lockStatus.value = obj_data?.vehicleInfo.lockStatus;
-		mStationSwapTruckField.value = obj_data?.vehicleInfo;
-		batteryInfo.value = obj_data?.batteryInfo;
-		steps_list.value = obj_data.stateInfo;
-		// deviceLogs.value = Object.values(obj_data?.deviceLogs);
-		for (var i = 0; i < steps_list.value.length; i++) {
-			if (steps_list.value[i].status == 1) {
-				isStep_active.value = i + 1;
+	try {
+		const response = await getAPI(SysMonitorApi).apiGetSwapMonitorDataGet();
+		// console.log(response, '数据');
+		if (response.data?.isSuccess) {
+			let obj_data = response.data?.data;
+			if (!obj_data) return;
+			stationInLampSts.value = obj_data.plcSwapModel?.stationInLampSts;
+			modelState.value = obj_data.plcSwapModel?.modelState;
+			controlModel.value = obj_data.plcSwapModel?.controlModel;
+			keyStatus.value = obj_data.vehicleInfo?.keyStatus;
+			lockStatus.value = obj_data.vehicleInfo?.lockStatus;
+			mStationSwapTruckField.value = obj_data?.vehicleInfo;
+			batteryInfo.value = obj_data?.batteryInfo;
+			steps_list.value = obj_data.stateInfo ?? [];
+			// deviceLogs.value = Object.values(obj_data?.deviceLogs);
+			let hasActive = false;
+			for (var i = 0; i < steps_list.value.length; i++) {
+				if (steps_list.value[i]?.status == 1) {
+					isStep_active.value = i + 1;
+					hasActive = true;
+				}
+			}
+			// 结束后无活跃步骤时重置为0，避免步骤条卡在上次状态
+			if (!hasActive) {
+				isStep_active.value = 0;
 			}
 		}
-		//
-		// let check_steps_name = obj_data.stateInfo.filter((item) => item.status == 1);
-		// console.log(check_steps_name, 'check_steps_name');
-		// let str = {
-		// 	name: check_steps_name[check_steps_name.length - 1].stepName,
-		// 	time: check_steps_name[check_steps_name.length - 1].startTime,
-		// };
-		// let array = wind_content_list.value;
-		// if (array.length == 30) {
-		// 	content_list.value.splice(0, 14);
-		// }
-		// if (content_list.value.length == 0) {
-		// 	content_list.value.push(str);
-		// } else {
-		// 	if (content_list.value[content_list.value.length - 1].name != check_steps_name[check_steps_name.length - 1].stepName) {
-		// 		content_list.value.push(str);
-		// 	}
-		// }
-		// storesswappingInfo.setwind_content_list(content_list.value);
-
-		// setTimeout(() => {
-		// 	load();
-		// }, 500);
+	} catch (e) {
+		// 避免单次轮询异常导致 setInterval 停止，后续轮询仍可正常执行
+		console.error('获取换电监控数据失败:', e);
 	}
 };
-
 const moveid_scroll = async () => {
 	const element = document.getElementById('over_dis');
 	let left_scroll = stateInfo.value.stepNo * 250;

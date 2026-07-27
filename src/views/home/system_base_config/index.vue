@@ -123,7 +123,29 @@
 							</template>
 						</el-popconfirm>
 					</div>
-				</el-card> 
+				</el-card>
+			</el-col>
+			<el-col :span="12">
+				<el-card>
+					<template #header>
+						<div class="card-header">
+							<span>充电温度设置</span>
+						</div>
+					</template>
+					<div class="form-item">
+						<label class="label">允许充电温度(℃):</label>
+						<el-input-number v-model="ChooseSpace.canChargeTemp" :min="0" :max="200" />
+						<label class="label">停止充电温度(℃):</label>
+						<el-input-number v-model="ChooseSpace.stopChargeTemp" :min="0" :max="200" />
+					</div>
+					<div style="margin-top: 10px">
+						<el-popconfirm title="确定要设置充电温度吗？" @confirm="SetChooseSpace">
+							<template #reference>
+								<el-button type="primary" style="margin-left: 10px">保存</el-button>
+							</template>
+						</el-popconfirm>
+					</div>
+				</el-card>
 			</el-col>
 		</el-row>
 		

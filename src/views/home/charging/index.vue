@@ -148,11 +148,11 @@
 								</div>
 								<div>
 									<span> 枪温度ºC:</span>
-									<span> {{ item.chargingInterfaceDetectionOneTem }} (ºC) </span>
+									<span> {{ item.chargingInterfaceDetectionOneTemp }} (ºC) </span>
 								</div>
 								<div>
 									<span> 电池最高温度:</span>
-									<span> {{ item.chargingInterfaceDetectionTwoTem }} (ºC) </span>
+									<span> {{ item.chargingInterfaceDetectionTwoTemp }} (ºC) </span>
 								</div>
 								<div>
 									<span> SOH:</span>
@@ -162,7 +162,7 @@
 						</div>
 					</div>
 				</div>
-			</el-col>
+			</el-col>cha
 		</el-row>
 		<el-dialog title="移库选择" v-model="movedialogVisible" width="20%">
 			<div>

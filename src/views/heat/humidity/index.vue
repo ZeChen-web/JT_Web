@@ -6,9 +6,9 @@
 					<el-row class="info" :gutter="20">
 						<el-col class="left" :span="12" v-for="(item,index) in humidity_list" :key="index">
 							<img src="../../../assets/imgs/温湿度.png" alt="" />
-							<div>设备型号：{{ humidity_list == null ? '--' : item.equipmentType }}</div>
+							<div>设备型号：温湿度传感器</div>
 							<!-- <div>传感器位置 -- {{ item.label }}</div> -->
-							<div>湿度(%RH): {{ humidity_list == null ? '--' : item.humidness }}</div>
+							<div>湿度(%RH): {{ humidity_list == null ? '--' : item.humidity }}</div>
 							<div>温度(°C): {{ humidity_list == null ? '--' : item.temperature }}</div>
 						</el-col>
 					</el-row>
@@ -44,8 +44,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 // import EditReplace from '/@/views/charge_battery/charging_real_result/component/editreplace.vue';
 
-import { getAPI } from '/@/utils/axios-utils';
-import { SysChargeMonitorApi } from '/@/api-services/api';
+import service from '/@/utils/request';
 
 const humidity_list = ref(null);
 
@@ -54,9 +53,9 @@ onMounted(async () => {
 });
 
 const handleQuery = async () => {
-	var res = await getAPI(SysChargeMonitorApi).apiGetHumitureGet();
+	var res = await service.get('/api/TemperatureHumidity');
 	// console.log(res, "res")
-	humidity_list.value = res.data;
+	humidity_list.value = [res.data.data];
 };
 </script>
 

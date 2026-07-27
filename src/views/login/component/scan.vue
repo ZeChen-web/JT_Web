@@ -20,7 +20,7 @@ const initQrcode = () => {
 	nextTick(() => {
 		(<HTMLElement>qrcodeRef.value).innerHTML = '';
 		new QRCode(qrcodeRef.value, {
-			text: `https://gitee.com/zuohuaijun/吉泰`,
+			text: `https://gitee.com/zuohuaijun/绿象智换`,
 			width: 260,
 			height: 260,
 			colorDark: '#000000',

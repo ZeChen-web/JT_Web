@@ -103,7 +103,7 @@ const dragRef: any = ref(null);
 const state = reactive({
 	isShowPassword: false,
 	ruleForm: {
-		account: 'jitai',
+		account: 'lxzh',
 		password: '123456',
 	},
 	rules: {
