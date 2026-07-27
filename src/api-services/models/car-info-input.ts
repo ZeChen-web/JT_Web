@@ -96,12 +96,12 @@ export interface AddCarInfoInput {
     vehicleNo?: string | null;
 
     /**
-     * 电池容量 (282 / 350 / 400)
+     * 电池容量
      *
-     * @type {number}
+     * @type {string}
      * @memberof AddCarInfoInput
      */
-    batteryCapacity?: number | null;
+    batteryCapacity?: string | null;
 
     /**
      * 车辆MAC
@@ -120,12 +120,20 @@ export interface AddCarInfoInput {
     status?: number | null;
 
     /**
-     * 电池型号
+     * 电池编码
      *
-     * @type {number}
+     * @type {string}
      * @memberof AddCarInfoInput
      */
-    batteryModel?: number | null;
+    batteryNo?: string | null;
+
+    /**
+     * 车辆型号
+     *
+     * @type {string}
+     * @memberof AddCarInfoInput
+     */
+    carModel?: string | null;
 }
 
 /**
@@ -171,10 +179,10 @@ export interface CarInfoOutput {
     /**
      * 电池容量
      *
-     * @type {number}
+     * @type {string}
      * @memberof CarInfoOutput
      */
-    batteryCapacity?: number | null;
+    batteryCapacity?: string | null;
 
     /**
      * 车牌号
@@ -201,12 +209,20 @@ export interface CarInfoOutput {
     vehicleMac?: string | null;
 
     /**
-     * 电池型号
+     * 电池编码
      *
-     * @type {number}
+     * @type {string}
      * @memberof CarInfoOutput
      */
-    batteryModel?: number | null;
+    batteryNo?: string | null;
+
+    /**
+     * 车辆型号
+     *
+     * @type {string}
+     * @memberof CarInfoOutput
+     */
+    carModel?: string | null;
 
     /**
      * 创建人

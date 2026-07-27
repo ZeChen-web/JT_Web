@@ -26,25 +26,24 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="电池容量" prop="batteryCapacity">
-							<el-select v-model="state.ruleForm.batteryCapacity" placeholder="请选择电池容量" clearable class="w100">
-								<el-option label="76" :value="76" />
-								<el-option label="86" :value="86" />
-								<el-option label="89" :value="89" />
-								<el-option label="112" :value="112" />
-							</el-select>
+							<el-input v-model="state.ruleForm.batteryCapacity" placeholder="请输入电池容量" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="电池型号" prop="batteryModel">
-							<el-select v-model="state.ruleForm.batteryModel" placeholder="请选择电池型号" clearable class="w100">
-								<el-option label="电池型号单一" :value="0" />
-								<el-option label="电池容量76" :value="76" />
-								<el-option label="电池容量86" :value="86" />
-								<el-option label="电池容量89" :value="89" />
-								<el-option label="电池容量112" :value="112" />
-							</el-select>
+						<el-form-item label="电池编码" prop="batteryNo">
+							<el-input v-model="state.ruleForm.batteryNo" placeholder="请输入电池编码" clearable />
 						</el-form-item>
 					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="车辆型号" prop="carModel">
+							<el-select v-model="state.ruleForm.carModel" placeholder="请选择车辆型号" clearable class="w100">
+								<el-option label="重汽王牌" value="1" />
+								<el-option label="潍柴" value="2" />
+								<el-option label="徐工" value="3" />
+								<el-option label="重汽王牌气刹" value="4" />
+							</el-select>
+						</el-form-item>
+						</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="状态" prop="status">
 							<el-select v-model="state.ruleForm.status" placeholder="请选择状态" clearable class="w100">

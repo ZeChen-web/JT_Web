@@ -45,14 +45,14 @@
 				<el-table-column prop="vehicleNo" label="车牌号" align="center" show-overflow-tooltip min-width="120" />
 				<el-table-column prop="vehicleMac" label="车辆MAC" align="center" show-overflow-tooltip min-width="140" />
 				<el-table-column prop="batteryCapacity" label="电池容量" align="center" show-overflow-tooltip min-width="100" />
-				<el-table-column label="电池型号" align="center" show-overflow-tooltip min-width="120">
+				<el-table-column prop="batteryNo" label="电池编码" align="center" show-overflow-tooltip min-width="140" />
+				<el-table-column label="车辆型号" align="center" show-overflow-tooltip min-width="140">
 					<template #default="scope">
-						<el-tag v-if="scope.row.batteryModel == 0">电池型号单一</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 76" type="success">电池容量76</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 86" type="success">电池容量86</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 89" type="success">电池容量89</el-tag>
-						<el-tag v-else-if="scope.row.batteryModel == 112" type="success">电池容量112</el-tag>
-						<el-tag v-else type="info">{{ scope.row.batteryModel }}</el-tag>
+						<el-tag v-if="scope.row.carModel == '1'" type="success">重汽王牌</el-tag>
+						<el-tag v-else-if="scope.row.carModel == '2'" type="success">潍柴</el-tag>
+						<el-tag v-else-if="scope.row.carModel == '3'" type="success">徐工</el-tag>
+						<el-tag v-else-if="scope.row.carModel == '4'" type="success">重汽王牌气刹</el-tag>
+						<el-tag v-else type="info">{{ scope.row.carModel }}</el-tag>
 					</template>
 				</el-table-column>
 				<el-table-column label="状态" align="center" show-overflow-tooltip min-width="80">
