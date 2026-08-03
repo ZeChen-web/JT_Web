@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<div class="content">
 		<div class="title_header">
 			<div class="left_tit">
@@ -167,6 +167,11 @@
 						<el-popconfirm title="确定要设置解锁成功吗？" @confirm="isConfirmUnLockSucc">
 							<template #reference>
 								<el-button class="btn_swap">确认解锁成功</el-button>
+							</template>
+						</el-popconfirm>
+						<el-popconfirm title="确定要继续换电吗？" @confirm="handleContinueBatterySwapping">
+							<template #reference>
+								<el-button class="btn_swap">继续换电</el-button>
 							</template>
 						</el-popconfirm>
 
@@ -715,6 +720,17 @@ const isConfirmUnLockSucc = async () => {
 	isloading_car_lock.value = false;
 };
 
+
+	const handleContinueBatterySwapping = async () => {
+		const response = await getAPI(SysMonitorApi).apiContinueBatterySwappingGet();
+		if (response.data.isSuccess) {
+			ElMessage.success('继续换电操作成功');
+		} else {
+			ElMessage.error(response.data?.msg || '操作失败');
+		}
+	};
+
+	
 // 车辆上锁
 const handle_LockCar = async () => {
 	loading_car_lock.value = true;

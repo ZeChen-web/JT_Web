@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<div style="padding: 10px" class="content">
 		<el-row :gutter="20">
 			<el-col :span="12">
@@ -151,6 +151,32 @@
 		
 
 		
+			<el-row :gutter="20" style="margin-top: 20px">
+				<el-col :span="12">
+					<el-card>
+						<template #header>
+							<div class="card-header">
+								<span>换电电池同容量设置</span>
+							</div>
+						</template>
+						<div class="form-item">
+							<label class="label">是否一定要换同电池容量的电池:</label>
+							<el-radio-group v-model="ChooseSpace.sameCapacity">
+								<el-radio :value="true">是</el-radio>
+								<el-radio :value="false">否</el-radio>
+							</el-radio-group>
+						</div>
+						<div style="margin-top: 10px">
+							<el-popconfirm title="确定要设置同容量换电吗？" @confirm="SetChooseSpace">
+								<template #reference>
+									<el-button type="primary" style="margin-left: 10px">保存</el-button>
+								</template>
+							</el-popconfirm>
+						</div>
+					</el-card>
+				</el-col>
+			</el-row>
+			
 		<el-card style="margin-top: 20px">
 			<template #header>
 				<div class="card-header">
@@ -325,7 +351,8 @@ const ChooseSpace = ref({
 	oid: 0,
 	swapFinishChargeTime: null,
 	stationStatus: null,
-	checkBattery: false
+	checkBattery: false,
+		sameCapacity: false
 });
 const fElecType_list = ref([
 	{
