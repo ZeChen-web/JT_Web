@@ -85,6 +85,7 @@
 								</div>
 							</div>
 							<div class="tops_info btns">
+								<span class="battery-capacity">电池度数：{{ item.batteryCapacity ?? '--' }} kWh</span>
 								<el-button size="small" type="warning" @click="handle_remove(item.no, item.chargeStatus)" v-if="item.exists == 1 && item.amtLock == 0 && (item.cacheBinFlag == 1 || item.chargeStatus != 1)">移库</el-button>
 								<el-dropdown @command="handleCommand($event, item)" v-if="item.cacheBinFlag != 1">
 									<el-button type="primary">

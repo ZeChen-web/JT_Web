@@ -36,14 +36,9 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="车辆型号" prop="carModel">
-							<el-select v-model="state.ruleForm.carModel" placeholder="请选择车辆型号" clearable class="w100">
-								<el-option label="重汽王牌" value="1" />
-								<el-option label="潍柴" value="2" />
-								<el-option label="徐工" value="3" />
-								<el-option label="重汽王牌气刹" value="4" />
-							</el-select>
+							<el-input-number v-model="state.ruleForm.carModel" :min="0" :max="65535" :precision="0" :step="1" placeholder="请输入车辆型号" class="w100" />
 						</el-form-item>
-						</el-col>
+					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="状态" prop="status">
 							<el-select v-model="state.ruleForm.status" placeholder="请选择状态" clearable class="w100">
@@ -84,6 +79,9 @@ const openDialog = (row: any, num: number) => {
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 	state.ruleForm = JSON.parse(JSON.stringify(row));
+	state.ruleForm.carModel = state.ruleForm.carModel === undefined || state.ruleForm.carModel === null || state.ruleForm.carModel === ''
+		? undefined
+		: Number(state.ruleForm.carModel);
 };
 
 const closeDialog = () => {
@@ -98,20 +96,24 @@ const cancel = () => {
 const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
+		const payload = {
+			...state.ruleForm,
+			carModel: state.ruleForm.carModel === undefined || state.ruleForm.carModel === null ? null : String(state.ruleForm.carModel),
+		};
 
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
-			const response = await getAPI(SysCarInfoApi).apiCarInfoUpdatePost(state.ruleForm);
+			const response = await getAPI(SysCarInfoApi).apiCarInfoUpdatePost(payload);
 			if (response.data.isSuccess) {
 				ElMessage.success('修改成功');
 			} else {
-				ElMessage.error('修改失败');
+				ElMessage.error(response.data.msg || '修改失败');
 			}
 		} else if (props.title == '添加') {
-			const response = await getAPI(SysCarInfoApi).apiCarInfoAddPost(state.ruleForm);
+			const response = await getAPI(SysCarInfoApi).apiCarInfoAddPost(payload);
 			if (response.data.isSuccess) {
 				ElMessage.success('添加成功');
 			} else {
-				ElMessage.error('添加失败');
+				ElMessage.error(response.data.msg || '添加失败');
 			}
 		}
 		closeDialog();

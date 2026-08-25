@@ -168,6 +168,7 @@
 							</el-table-column>
 							<el-table-column label="仓位" align="center" type="index" width="100"></el-table-column>
 							<el-table-column prop="batteryNo" label="电池编号" align="center"> </el-table-column>
+							<el-table-column prop="batteryCapacity" label="电池度数(kWh)" align="center"> </el-table-column>
 							<el-table-column prop="soc" label="当前SOC(%)" align="center"> </el-table-column>
 							<el-table-column label="电池状态" align="center">
 								<template #default="scope">

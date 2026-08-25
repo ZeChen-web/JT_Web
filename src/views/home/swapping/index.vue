@@ -249,8 +249,8 @@
 							</div>
 
 							<div>
-								<span>车辆Mac:</span>
-								<span>{{ mStationSwapTruckField != null ? mStationSwapTruckField.velMac : '--' }}</span>
+								<span>电池度数:</span>
+								<span>{{ mStationSwapTruckField?.batteryCapacity ?? '--' }} kWh</span>
 							</div>
 						</div>
 					</div>

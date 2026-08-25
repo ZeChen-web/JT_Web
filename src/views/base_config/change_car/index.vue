@@ -197,7 +197,7 @@ const state = reactive({
 	},
 	tableParams: {
 		pageNum: 1,
-		pageSize: 10,
+		pageSize: 20,
 	},
 	toTal: 0 as any,
 	editTenantTitle: '',

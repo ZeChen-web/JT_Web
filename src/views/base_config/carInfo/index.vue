@@ -46,15 +46,7 @@
 				<el-table-column prop="vehicleMac" label="车辆MAC" align="center" show-overflow-tooltip min-width="140" />
 				<el-table-column prop="batteryCapacity" label="电池容量" align="center" show-overflow-tooltip min-width="100" />
 				<el-table-column prop="batteryNo" label="电池编码" align="center" show-overflow-tooltip min-width="140" />
-				<el-table-column label="车辆型号" align="center" show-overflow-tooltip min-width="140">
-					<template #default="scope">
-						<el-tag v-if="scope.row.carModel == '1'" type="success">重汽王牌</el-tag>
-						<el-tag v-else-if="scope.row.carModel == '2'" type="success">潍柴</el-tag>
-						<el-tag v-else-if="scope.row.carModel == '3'" type="success">徐工</el-tag>
-						<el-tag v-else-if="scope.row.carModel == '4'" type="success">重汽王牌气刹</el-tag>
-						<el-tag v-else type="info">{{ scope.row.carModel }}</el-tag>
-					</template>
-				</el-table-column>
+				<el-table-column prop="carModel" label="车辆型号" align="center" show-overflow-tooltip min-width="140" />
 				<el-table-column label="状态" align="center" show-overflow-tooltip min-width="80">
 					<template #default="scope">
 						<el-tag v-if="scope.row.status == 0" type="success">正常</el-tag>
