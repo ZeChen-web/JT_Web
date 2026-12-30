@@ -81,8 +81,18 @@ onMounted(() => {
 			setingsRef.value.openDrawer();
 		});
 		// 获取缓存中的布局配置
-		if (Local.get('themeConfig')) {
-			storesThemeConfig.setThemeConfig({ themeConfig: Local.get('themeConfig') });
+		const cachedTheme = Local.get('themeConfig');
+		if (cachedTheme) {
+			// 只迁移旧品牌默认值，保留用户自定义的水印和布局。
+			let updated = false;
+			for (const key of ['globalTitle', 'globalViceTitle', 'watermarkText'] as const) {
+				if (cachedTheme[key] === '睿思智能') {
+					cachedTheme[key] = themeConfig.value[key];
+					updated = true;
+				}
+			}
+			if (updated) Local.set('themeConfig', cachedTheme);
+			storesThemeConfig.setThemeConfig({ themeConfig: cachedTheme });
 			document.documentElement.style.cssText = Local.get('themeConfigStyle');
 		}
 		// 获取缓存中的全屏配置
