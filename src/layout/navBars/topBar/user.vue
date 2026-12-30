@@ -79,6 +79,13 @@
 				</el-dropdown-menu>
 			</template>
 		</el-dropdown>
+		<el-dialog v-model="logoutVisible" :title="$t('message.user.logOutTitle')" width="min(420px, 90vw)" append-to-body>
+			{{ $t('message.user.logOutMessage') }}
+			<template #footer>
+				<el-button @click="logoutVisible = false">{{ $t('message.user.logOutCancel') }}</el-button>
+				<el-button type="primary" @click="confirmLogout">{{ $t('message.user.logOutConfirm') }}</el-button>
+			</template>
+		</el-dialog>
 		<Search ref="searchRef" />
 		<OnlineUser ref="onlineUserRef" />
 	</div>
@@ -87,7 +94,7 @@
 <script setup lang="ts" name="layoutBreadcrumbUser">
 import { defineAsyncComponent, ref, computed, reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessageBox, ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus';
 import screenfull from 'screenfull';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
@@ -106,7 +113,7 @@ const Search = defineAsyncComponent(() => import('/@/layout/navBars/topBar/searc
 const OnlineUser = defineAsyncComponent(() => import('/@/views/system/onlineUser/index.vue'));
 
 // 定义变量内容
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 const router = useRouter();
 const stores = useUserInfo();
 const storesThemeConfig = useThemeConfig();
@@ -150,31 +157,25 @@ const onLayoutSetingClick = () => {
 	mittBus.emit('openSetingsDrawer');
 };
 // 下拉菜单点击时
+const logoutVisible = ref(false);
 const onHandleCommandClick = (path: string) => {
 	if (path === 'logOut') {
-		ElMessageBox.confirm(
-			t('message.user.logOutMessage'),
-			t('message.user.logOutTitle'),
-			{
-				confirmButtonText: t('message.user.logOutConfirm'),
-				cancelButtonText: t('message.user.logOutCancel'),
-				type: 'warning',
-			}
-		)
-			.then(async () => {
-				try {
-					await getAPI(SysAuthApi).apiSysAuthLogoutPost();
-				} catch (e) {
-					// 即使后端登出接口失败，前端也要正常清除token退出
-				}
-				clearAccessTokens();
-			})
-			.catch(() => {});
-		} else {
-			router.push(path);
-		}
-	};
-	// 菜单搜索点击
+		logoutVisible.value = true;
+		return;
+	}
+	router.push(path);
+};
+
+const confirmLogout = async () => {
+	logoutVisible.value = false;
+	try {
+		await getAPI(SysAuthApi).apiSysAuthLogoutPost({ timeout: 3000 });
+	} catch {
+		// 服务不可用时仍退出本地会话
+	}
+	clearAccessTokens();
+};
+// 菜单搜索点击
 const onSearchClick = () => {
 	searchRef.value.openSearch();
 };
