@@ -1,4 +1,5 @@
 import { RouteRecordRaw } from 'vue-router';
+import { LICENSE_SETUP_PATH } from '/@/api/license';
 
 /**
  * 建议：路由 path 路径与文件夹名称相同，找文件可浏览器地址找，方便定位文件位置
@@ -123,6 +124,12 @@ export const notFoundAndNoPower = [
  * @returns 返回路由菜单数据
  */
 export const staticRoutes: Array<RouteRecordRaw> = [
+	{
+		path: LICENSE_SETUP_PATH,
+		name: 'licenseSetup',
+		component: () => import('/@/views/home/system_base_config/licenseSetup.vue'),
+		meta: { title: '设备授权' },
+	},
 	{
 		path: '/login',
 		name: 'login',

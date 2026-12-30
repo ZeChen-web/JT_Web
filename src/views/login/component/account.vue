@@ -78,6 +78,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, InputInstance } from 'element-plus';
 import { useI18n } from 'vue-i18n';
 import { initBackEndControlRoutes } from '/@/router/backEnd';
+import { LICENSE_SETUP_PATH, licenseStatus, refreshLicenseStatus } from '/@/api/license';
 import { Local, Session } from '/@/utils/storage';
 import { formatAxis } from '/@/utils/formatTime';
 import { NextLoading } from '/@/utils/loading';
@@ -174,7 +175,12 @@ const onSignIn = async () => {
 			// await saveTokenAndInitRoutes(res.data.result?.accessToken);
 			// console.log('执行了',res);
 
-			await saveTokenAndInitRoutes(res.data.data?.token);
+			const token = res.data.data?.token;
+			if (!token) {
+				ElMessage.error('登录失败，未收到登录凭证');
+				return;
+			}
+			await saveTokenAndInitRoutes(token);
 		} finally {
 			state.loading.signIn = false;
 		}
@@ -187,7 +193,12 @@ const saveTokenAndInitRoutes = async (token: string | any) => {
 	Local.set(accessTokenKey, token);
 	// Local.set(refreshAccessTokenKey, refreshAccessToken);
 	Session.set('token', token);
-	// console.log('执行了');
+	// 未授权时业务接口会返回 423，先进入授权页再加载用户信息和菜单。
+	await refreshLicenseStatus();
+	if (!licenseStatus.value?.isAuthorized) {
+		await router.replace(LICENSE_SETUP_PATH);
+		return;
+	}
 
 	// 添加完动态路由再进行router跳转，否则可能报错 No match found for location with path "/"
 	const isNoPower = await initBackEndControlRoutes();

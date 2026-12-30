@@ -7,6 +7,7 @@ import { useKeepALiveNames } from '/@/stores/keepAliveNames';
 import { useRoutesList } from '/@/stores/routesList';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { Session } from '/@/utils/storage';
+import { LICENSE_SETUP_PATH, licenseStatus, refreshLicenseStatus } from '/@/api/license';
 import { staticRoutes, notFoundAndNoPower } from '/@/router/route';
 import { initFrontEndControlRoutes } from '/@/router/frontEnd';
 import { initBackEndControlRoutes } from '/@/router/backEnd';
@@ -105,6 +106,8 @@ router.beforeEach(async (to, from, next) => {
 			next(`/login?redirect=${to.path}&params=${JSON.stringify(to.query ? to.query : to.params)}`);
 			Session.clear();
 			NProgress.done();
+		} else if (to.path === LICENSE_SETUP_PATH) {
+			next();
 		} else if (token && to.path === '/login') {
 			// next('/dashboard/home');
 			next('/dashboard/swapping');
@@ -113,6 +116,8 @@ router.beforeEach(async (to, from, next) => {
 			const storesRoutesList = useRoutesList(pinia);
 			const { routesList } = storeToRefs(storesRoutesList);
 			if (routesList.value.length === 0) {
+				await refreshLicenseStatus();
+				if (!licenseStatus.value?.isAuthorized) return next(LICENSE_SETUP_PATH);
 				if (isRequestRoutes) {
 					// 后端控制路由：路由数据初始化，防止刷新时丢失
 					await initBackEndControlRoutes();
