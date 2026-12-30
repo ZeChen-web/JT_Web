@@ -12,7 +12,7 @@
 						</div>
 						<div style="color: #fff">
 							<div class="left_titzz" style="display: flex">
-								<span>
+								<span v-if="showBrandLogo">
 									<img :src="logoImage" alt="Logo" style="width: 110px; height: 80px; margin-top: 10px" />
 									<!-- <el-image :src="imgs_url" style="width: 150px; height: 80px;  margin-top: 10px" :alt="$t('message.stop.swapStationImage')" /> -->
 								</span>
@@ -170,6 +170,7 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n';
+import { showBrandLogo } from '/@/utils/brand';
 import logoImage from '/@/assets/imgs/logo_only.png';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysHomePageApi } from '/@/api-services/api';

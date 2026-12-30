@@ -2,7 +2,7 @@
 	<div style="" class="content">
 		<div class="header_titles">
 			<div>
-				<span></span>
+				<span v-if="showBrandLogo" class="brand-logo"></span>
 				<span>绿象智换换电站控制平台</span>
 			</div>
 			<div class="back_gopush" @click="router.go(-1)">返回</div>
@@ -260,6 +260,7 @@
 <script setup>
 import { onMounted, reactive, ref, markRaw, onActivated, nextTick, watch, onBeforeUnmount } from 'vue';
 import * as echarts from 'echarts';
+import { showBrandLogo } from '/@/utils/brand';
 import { useRoute, useRouter } from 'vue-router';
 const props = defineProps({
 	modelValue: {
@@ -547,7 +548,7 @@ const initLineChart_three = () => {
 	> div:first-child {
 		display: flex;
 		align-items: center;
-		> span:first-child {
+		> .brand-logo {
 			width: 60px;
 			height: 60px;
 			background: url('../../../../assets/imgs/logo_only.png') no-repeat center;

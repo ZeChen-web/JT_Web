@@ -2,7 +2,7 @@
 	<div class="login-container flex">
 		<div class="login-left flex-margin">
 			<div class="login-left-logo">
-				<img :src="logoMini" />
+				<img v-if="showBrandLogo" :src="logoMini" />
 				<div class="login-left-logo-text">
 					<span>{{ getThemeConfig.globalViceTitle }}</span>
 					<span class="login-left-logo-text-msg">{{ getThemeConfig.globalViceTitleMsg }}</span>
@@ -59,6 +59,7 @@ import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { NextLoading } from '/@/utils/loading';
 // import logoMini from '/@/assets/logo-mini.svg';
+import { showBrandLogo } from '/@/utils/brand';
 import logoMini from '/@/assets/imgs/logo.png';
 import loginIconTwo from '/@/assets/imgs/bg_1.jpg';
 // import loginIconTwo1 from '/@/assets/imgs/bg_2.jpg';

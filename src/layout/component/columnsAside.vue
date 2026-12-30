@@ -1,6 +1,6 @@
 <template>
 	<div class="layout-columns-aside">
-		<div class="layout-logo"><img :src="logoMini" class="layout-logo-medium-img" /></div>
+		<div v-if="showBrandLogo" class="layout-logo"><img :src="logoMini" class="layout-logo-medium-img" /></div>
 		<el-scrollbar>
 			<ul @mouseleave="onColumnsAsideMenuMouseleave()">
 				<li
@@ -45,6 +45,7 @@ import { useRoutesList } from '/@/stores/routesList';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import mittBus from '/@/utils/mitt';
 // import logoMini from '/@/assets/logo-mini.svg';
+import { showBrandLogo } from '/@/utils/brand';
 import logoMini from '/@/assets/imgs/logo_only.png';
 
 // 定义变量内容
@@ -325,7 +326,7 @@ watch(
 	}
 }
 
-:deep(.el-scrollbar) {
+.layout-logo + :deep(.el-scrollbar) {
 	height: calc(100% - 50px);
 }
 </style>

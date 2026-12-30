@@ -1,4 +1,5 @@
 window.__env__ = {
+  "VITE_SHOW_BRAND_LOGO": "true",
   "VITE_PORT": "8090",
   "VITE_OPEN": "false",
   "VITE_OPEN_CDN": "false",
